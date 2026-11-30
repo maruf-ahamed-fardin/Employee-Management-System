@@ -19,14 +19,14 @@ export function Avatar({
   const sizeClasses = {
     sm: 'size-8 text-xs',
     md: 'size-10 text-sm',
-    lg: 'size-16 text-lg font-bold',
-    xl: 'size-24 text-2xl font-bold',
+    lg: 'size-16 text-lg',
+    xl: 'size-24 text-2xl',
   };
 
   return (
     <div
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-sm bg-indigo-800 text-white font-semibold ring-2 ring-white dark:ring-slate-900 shadow-sm',
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-indigo-100 text-indigo-800 font-semibold dark:bg-indigo-500/20 dark:text-indigo-200',
         sizeClasses[size],
         className
       )}
@@ -58,7 +58,7 @@ export function AvatarFallback({
   return (
     <span
       className={cn(
-        'flex size-full items-center justify-center rounded-sm bg-indigo-800 text-orange-500 font-bold',
+        'flex size-full items-center justify-center rounded-full bg-indigo-100 text-indigo-800 font-semibold dark:bg-indigo-500/20 dark:text-indigo-200',
         className
       )}
     >

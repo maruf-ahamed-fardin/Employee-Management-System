@@ -82,13 +82,13 @@ export function DialogContent({
     <div className={cn('fixed inset-0 z-50 flex items-center justify-center p-4', containerClassName)}>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-slate-950/50 transition-opacity"
         onClick={() => context.onOpenChange(false)}
       />
       {/* Modal Dialog */}
       <div
         className={cn(
-          'relative z-50 w-full max-w-lg rounded-md border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-800 dark:bg-slate-900 sm:rounded-md',
+          'relative z-50 w-full max-w-lg rounded-md border bg-popover p-6 text-popover-foreground shadow-lg',
           className
         )}
       >
@@ -126,7 +126,7 @@ export function DialogTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn('text-lg font-bold leading-none tracking-tight text-slate-900 dark:text-slate-100', className)}
+      className={cn('text-base font-semibold leading-tight text-foreground', className)}
       {...props}
     />
   );
@@ -138,7 +138,7 @@ export function DialogDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn('text-sm text-slate-500 dark:text-slate-400 mt-1', className)}
+      className={cn('text-sm text-muted-foreground mt-1', className)}
       {...props}
     />
   );
@@ -150,7 +150,7 @@ export function DialogFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 pt-4 border-t border-slate-100 dark:border-slate-800', className)}
+      className={cn('flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 pt-4 border-t', className)}
       {...props}
     />
   );

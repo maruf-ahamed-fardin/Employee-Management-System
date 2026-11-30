@@ -36,7 +36,7 @@ export function AlertDialogContent({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-slate-950/50 transition-opacity"
         onClick={() => onOpenChange(false)}
       />
       <div
@@ -56,7 +56,7 @@ export function AlertDialogHeader({ className, ...props }: React.HTMLAttributes<
 }
 
 export function AlertDialogTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 className={cn('text-lg font-bold text-foreground', className)} {...props} />;
+  return <h2 className={cn('text-base font-semibold text-foreground', className)} {...props} />;
 }
 
 export function AlertDialogDescription({

@@ -34,28 +34,21 @@ export function confirmDialog(options: ConfirmOptions): Promise<boolean> {
   return new Promise<boolean>((resolve) => useConfirmStore.setState({ options, resolve }));
 }
 
-const TONES: Record<ConfirmTone, { icon: LucideIcon; halo: string; badge: string; button: string; glow: string }> = {
+const TONES: Record<ConfirmTone, { icon: LucideIcon; badge: string; button: string }> = {
   primary: {
     icon: HelpCircle,
-    halo: 'bg-primary/15',
-    badge: 'bg-primary text-primary-foreground',
-    button: 'bg-primary text-primary-foreground hover:brightness-110 focus-visible:ring-ring',
-    glow: 'bg-primary/25',
+    badge: 'bg-indigo-50 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300',
+    button: 'bg-primary text-primary-foreground hover:bg-indigo-900 dark:hover:bg-indigo-600 focus-visible:ring-ring',
   },
   warning: {
     icon: LogOut,
-    halo: 'bg-brand-orange/15',
-    badge: 'bg-amber-400 text-white',
-    button:
-      'bg-amber-500 text-white hover:brightness-110 focus-visible:ring-brand-orange',
-    glow: 'bg-brand-orange/25',
+    badge: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
+    button: 'bg-amber-600 text-white hover:bg-amber-700 focus-visible:ring-amber-500',
   },
   danger: {
     icon: Trash2,
-    halo: 'bg-destructive/15',
-    badge: 'bg-rose-500 text-white',
-    button: 'bg-rose-500 text-white hover:brightness-110 focus-visible:ring-destructive',
-    glow: 'bg-destructive/25',
+    badge: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
+    button: 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-destructive',
   },
 };
 
@@ -107,41 +100,37 @@ export function ConfirmHost() {
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-end justify-center p-4 sm:items-center">
-      <div className="animate-confirm-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-md" onClick={() => close(false)} />
+      <div className="animate-confirm-backdrop fixed inset-0 bg-slate-950/50" onClick={() => close(false)} />
 
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={options.description ? descriptionId : undefined}
-        className="animate-confirm-panel relative isolate w-full max-w-sm overflow-hidden rounded-md border border-white/10 bg-popover text-popover-foreground shadow-lg"
+        className="animate-confirm-panel relative isolate w-full max-w-sm overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg"
       >
-        {/* Brand hairline and ambient glow */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px" style={{ background: 'var(--brand-gradient)' }} />
-
-        <div className="flex flex-col items-center px-6 pb-6 pt-8 text-center">
-          <div className={cn('flex size-20 items-center justify-center rounded-full', tone.halo)}>
-            <div className={cn('flex size-14 items-center justify-center rounded-full shadow-lg', tone.badge)}>
-              <Icon className="size-6" aria-hidden />
-            </div>
+        <div className="flex gap-4 p-5">
+          <div className={cn('flex size-9 shrink-0 items-center justify-center rounded-md', tone.badge)}>
+            <Icon className="size-4.5" aria-hidden />
           </div>
-
-          <h2 id={titleId} className="mt-5 text-lg font-semibold tracking-tight text-foreground">
-            {options.title}
-          </h2>
-          {options.description && (
-            <p id={descriptionId} className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {options.description}
-            </p>
-          )}
+          <div className="min-w-0 pt-0.5">
+            <h2 id={titleId} className="text-base font-semibold text-foreground">
+              {options.title}
+            </h2>
+            {options.description && (
+              <p id={descriptionId} className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {options.description}
+              </p>
+            )}
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 border-t border-border/60 bg-muted/30 p-4">
+        <div className="flex justify-end gap-2 border-t bg-muted/40 px-5 py-3">
           <button
             ref={cancelRef}
             type="button"
             onClick={() => close(false)}
-            className="h-11 cursor-pointer rounded-md border bg-background text-sm font-semibold text-foreground transition-all hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-9 cursor-pointer rounded-md border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {options.cancelLabel || 'Cancel'}
           </button>
@@ -150,7 +139,7 @@ export function ConfirmHost() {
             type="button"
             onClick={() => close(true)}
             className={cn(
-              'h-11 cursor-pointer rounded-md text-sm font-semibold shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-popover',
+              'h-9 cursor-pointer rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-popover',
               tone.button
             )}
           >
