@@ -27,7 +27,7 @@ export function MobileNav() {
       />
 
       {/* Drawer */}
-      <div className="relative z-50 flex h-full w-72 max-w-[85vw] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg">
+      <div className="dark sidebar-brand relative z-50 flex h-full w-72 max-w-[85vw] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg">
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-sidebar-border pl-5 pr-3">
           <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} aria-label="SeloraX EMS home">
             <SeloraLogo size="sm" subtitle="EMS Enterprise" />
