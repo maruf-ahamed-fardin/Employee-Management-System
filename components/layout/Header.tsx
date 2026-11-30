@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useUIStore } from '@/stores/ui.store';
 import { useAuth } from '@/hooks/useAuth';
 import { Breadcrumb } from './Breadcrumb';
@@ -15,7 +16,8 @@ const iconButton =
   'inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer';
 
 export function Header() {
-  const { setMobileMenuOpen, theme, toggleTheme } = useUIStore();
+  const { setMobileMenuOpen, theme, toggleTheme, syncTheme } = useUIStore();
+  useEffect(syncTheme, [syncTheme]);
   const { user, signOut } = useAuth();
 
   return (
