@@ -77,7 +77,7 @@ export function LeaveRequestModal({
               value={formData.leaveTypeId}
               onChange={(e) => setFormData({ ...formData, leaveTypeId: e.target.value })}
               required
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {leaveTypes.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -118,7 +118,7 @@ export function LeaveRequestModal({
               required
               rows={3}
               placeholder="Provide reason or context for this leave..."
-              className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             />
           </div>
 

@@ -101,16 +101,16 @@ export default async function TeamProfileCardPage({
       </nav>
 
       {/* Main Digital Card Article */}
-      <article className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xl shadow-primary/5 transition-all">
+      <article className="overflow-hidden rounded-md border border-border/80 bg-card shadow-md transition-all">
         {/* SeloraX Brand Gradient Ribbon Bar */}
-        <div aria-hidden className="h-3 w-full bg-gradient-to-r from-[#252175] via-[#5b4bff] to-[#F37021]" />
+        <div aria-hidden className="h-3 w-full bg-indigo-800" />
 
         <div className="flex flex-col items-center px-6 pt-8 pb-7 sm:px-8">
           {/* Avatar */}
           <div className="relative">
-            <Avatar className="size-28 ring-4 ring-card shadow-2xl bg-card">
+            <Avatar className="size-28 ring-4 ring-card shadow-lg bg-card">
               {emp.photoUrl && <AvatarImage src={emp.photoUrl} alt={fullName} />}
-              <AvatarFallback className="bg-[#252175] text-[#F37021] font-extrabold text-2xl">
+              <AvatarFallback className="bg-indigo-800 text-orange-500 font-semibold text-2xl">
                 {getInitials(fullName)}
               </AvatarFallback>
             </Avatar>
@@ -121,7 +121,7 @@ export default async function TeamProfileCardPage({
           </div>
 
           {/* Name & Headline */}
-          <h1 className="mt-4 text-center text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="mt-4 text-center text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {fullName}
           </h1>
 
@@ -133,14 +133,14 @@ export default async function TeamProfileCardPage({
 
           {/* Badge Pills */}
           <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-            <span className="rounded-full bg-accent px-3.5 py-1 text-xs font-semibold text-accent-foreground border border-primary/20">
+            <span className="rounded-sm bg-accent px-3.5 py-1 text-xs font-semibold text-accent-foreground border border-primary/20">
               {emp.position?.title || 'Team Member'}
             </span>
-            <span className="rounded-full bg-secondary px-3 py-1 font-mono text-xs font-medium text-muted-foreground">
+            <span className="rounded-sm bg-secondary px-3 py-1 font-mono text-xs font-medium text-muted-foreground">
               {emp.employeeCode}
             </span>
             {emp.bloodGroup && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-700 dark:text-rose-400 border border-rose-500/20">
+              <span className="inline-flex items-center gap-1 rounded-sm bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-700 dark:text-rose-400 border border-rose-500/20">
                 <Droplet className="size-3 text-rose-600 fill-rose-600" />
                 {emp.bloodGroup}
               </span>
@@ -148,10 +148,10 @@ export default async function TeamProfileCardPage({
           </div>
 
           {/* Contact Information Block */}
-          <div className="mt-6 w-full rounded-2xl border border-border/80 bg-secondary/30 p-2 divide-y divide-border/60">
+          <div className="mt-6 w-full rounded-md border border-border/80 bg-secondary/30 p-2 divide-y divide-border/60">
             {/* Email */}
             <div className="flex items-center gap-3.5 px-3 py-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
+              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
                 <Mail className="size-4.5 text-primary" />
               </span>
               <div className="min-w-0 flex-1">
@@ -169,8 +169,8 @@ export default async function TeamProfileCardPage({
             {/* Business Phone */}
             {tp?.businessPhone && (
               <div className="flex items-center gap-3.5 px-3 py-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
-                  <Phone className="size-4.5 text-[#F37021]" />
+                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
+                  <Phone className="size-4.5 text-orange-500" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <a
@@ -187,7 +187,7 @@ export default async function TeamProfileCardPage({
             {/* Personal Phone (if allowed) */}
             {tp?.showPersonalPhone !== false && emp.phone && (
               <div className="flex items-center gap-3.5 px-3 py-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
+                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
                   <Phone className="size-4.5 text-primary" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -204,7 +204,7 @@ export default async function TeamProfileCardPage({
 
             {/* Department */}
             <div className="flex items-center gap-3.5 px-3 py-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
+              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
                 <Building2 className="size-4.5 text-primary" />
               </span>
               <div className="min-w-0 flex-1">
@@ -221,7 +221,7 @@ export default async function TeamProfileCardPage({
 
             {/* Location & Joining */}
             <div className="flex items-center gap-3.5 px-3 py-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
+              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
                 <MapPin className="size-4.5 text-primary" />
               </span>
               <div className="min-w-0 flex-1">

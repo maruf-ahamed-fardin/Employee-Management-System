@@ -211,16 +211,16 @@ export function AttendanceClient({
       {/* ─── 2. Attendance Pulse Strip (4 KPI Metric Cards) ────────────────── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Present Today */}
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-4 sm:p-5 shadow-sm transition-all hover:border-emerald-500/40">
+        <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm transition-all hover:border-emerald-500/40">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Present Today
             </span>
-            <div className="size-8 sm:size-9 rounded-xl flex items-center justify-center bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+            <div className="size-8 sm:size-9 rounded-md flex items-center justify-center bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
               <UserCheck className="size-4 sm:size-4.5" />
             </div>
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-semibold font-mono text-slate-900 dark:text-white">
             {pulseMetrics.presentCount}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -229,16 +229,16 @@ export function AttendanceClient({
         </div>
 
         {/* Late Arrivals */}
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-4 sm:p-5 shadow-sm transition-all hover:border-amber-500/40">
+        <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm transition-all hover:border-amber-500/40">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Late Arrivals
             </span>
-            <div className="size-8 sm:size-9 rounded-xl flex items-center justify-center bg-amber-500/10 text-amber-500 border border-amber-500/20">
+            <div className="size-8 sm:size-9 rounded-md flex items-center justify-center bg-amber-500/10 text-amber-500 border border-amber-500/20">
               <Clock className="size-4 sm:size-4.5" />
             </div>
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-black font-mono text-amber-600 dark:text-amber-400">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-semibold font-mono text-amber-600 dark:text-amber-400">
             {pulseMetrics.lateCount}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -247,16 +247,16 @@ export function AttendanceClient({
         </div>
 
         {/* On Leave */}
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-4 sm:p-5 shadow-sm transition-all hover:border-indigo-500/40">
+        <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm transition-all hover:border-indigo-500/40">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               On Approved Leave
             </span>
-            <div className="size-8 sm:size-9 rounded-xl flex items-center justify-center bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+            <div className="size-8 sm:size-9 rounded-md flex items-center justify-center bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
               <CalendarDays className="size-4 sm:size-4.5" />
             </div>
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-black font-mono text-indigo-600 dark:text-indigo-400">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-semibold font-mono text-indigo-600 dark:text-indigo-400">
             {pulseMetrics.onLeaveCount}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -265,16 +265,16 @@ export function AttendanceClient({
         </div>
 
         {/* Average Worked Time */}
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-4 sm:p-5 shadow-sm transition-all hover:border-[#F37021]/40">
+        <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm transition-all hover:border-orange-500/40">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Avg Shift Length
             </span>
-            <div className="size-8 sm:size-9 rounded-xl flex items-center justify-center bg-orange-500/10 text-[#F37021] border border-orange-500/20">
+            <div className="size-8 sm:size-9 rounded-md flex items-center justify-center bg-orange-500/10 text-orange-500 border border-orange-500/20">
               <Timer className="size-4 sm:size-4.5" />
             </div>
           </div>
-          <p className="mt-2.5 text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-semibold font-mono text-slate-900 dark:text-white">
             {pulseMetrics.avgHoursStr}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -284,13 +284,13 @@ export function AttendanceClient({
       </div>
 
       {/* ─── 3. Modern Interactive Toolbar (Date Stepper + Filters + Export) ─── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         {/* Left: Quick Date Stepper (< Yesterday | Date Picker | Today | Tomorrow >) */}
         <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
           <button
             type="button"
             onClick={() => handleStepDay(-1)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all cursor-pointer active:scale-95"
+            className="p-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all cursor-pointer"
             title="Previous Day"
           >
             <ChevronLeft className="size-4" />
@@ -302,14 +302,14 @@ export function AttendanceClient({
               type="date"
               value={selectedDate}
               onChange={(e) => handleDateChange(e.target.value)}
-              className="h-10 pl-8 pr-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F37021]"
+              className="h-10 pl-8 pr-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500"
             />
           </div>
 
           <button
             type="button"
             onClick={() => handleStepDay(1)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all cursor-pointer active:scale-95"
+            className="p-2 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all cursor-pointer"
             title="Next Day"
           >
             <ChevronRight className="size-4" />
@@ -319,7 +319,7 @@ export function AttendanceClient({
             <button
               type="button"
               onClick={handleJumpToday}
-              className="px-3 h-10 rounded-xl bg-[#F37021]/10 hover:bg-[#F37021]/20 text-[#F37021] text-xs font-bold transition-all border border-[#F37021]/30 cursor-pointer active:scale-95"
+              className="px-3 h-10 rounded-md bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 text-xs font-bold transition-all border border-orange-500/30 cursor-pointer"
             >
               Today
             </button>
@@ -336,7 +336,7 @@ export function AttendanceClient({
               placeholder="Search staff..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 pl-8 pr-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F37021]"
+              className="w-full h-10 pl-8 pr-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
             />
           </div>
 
@@ -344,7 +344,7 @@ export function AttendanceClient({
           <select
             value={departmentId}
             onChange={(e) => handleDepartmentChange(e.target.value)}
-            className="h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
+            className="h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
           >
             <option value="">All Departments</option>
             {departments.map((d) => (
@@ -358,7 +358,7 @@ export function AttendanceClient({
           <select
             value={statusFilter}
             onChange={(e) => handleStatusChange(e.target.value)}
-            className="h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
+            className="h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
           >
             <option value="">All Statuses</option>
             <option value="PRESENT">Present</option>
@@ -368,12 +368,12 @@ export function AttendanceClient({
           </select>
 
           {/* View Mode Toggle (Desktop & Tablet) */}
-          <div className="hidden sm:flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div className="hidden sm:flex items-center p-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <button
               type="button"
               onClick={() => setViewMode('table')}
               className={cn(
-                'p-1.5 rounded-lg text-xs transition-all cursor-pointer',
+                'p-1.5 rounded-sm text-xs transition-all cursor-pointer',
                 viewMode === 'table'
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm font-bold'
                   : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -386,7 +386,7 @@ export function AttendanceClient({
               type="button"
               onClick={() => setViewMode('grid')}
               className={cn(
-                'p-1.5 rounded-lg text-xs transition-all cursor-pointer',
+                'p-1.5 rounded-sm text-xs transition-all cursor-pointer',
                 viewMode === 'grid'
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm font-bold'
                   : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -401,10 +401,10 @@ export function AttendanceClient({
           <button
             type="button"
             onClick={handleExportCSV}
-            className="h-10 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+            className="h-10 px-3.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
             title="Download CSV attendance sheet"
           >
-            <Download className="size-3.5 text-[#F37021]" />
+            <Download className="size-3.5 text-orange-500" />
             <span className="hidden md:inline">Export CSV</span>
           </button>
 
@@ -420,7 +420,7 @@ export function AttendanceClient({
       {/* ─── 4. Attendance Records Display ──────────────────────────────────── */}
       {/* 4A. Desktop Table View (visible when viewMode === 'table') */}
       <div className={cn('hidden md:block', viewMode !== 'table' && 'md:hidden')}>
-        <div className="rounded-3xl border border-slate-200/80 bg-white dark:bg-[#0c1222] dark:border-slate-800 overflow-hidden shadow-sm">
+        <div className="rounded-md border border-slate-200/80 bg-white dark:bg-slate-900 dark:border-slate-800 overflow-hidden shadow-sm">
           <Table>
             <TableHeader className="bg-slate-50/70 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
               <TableRow>
@@ -472,7 +472,7 @@ export function AttendanceClient({
                   return (
                     <TableRow
                       key={item.id}
-                      className="border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/60 dark:hover:bg-[#111827]/70 transition-colors"
+                      className="border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/60 dark:hover:bg-slate-900/70 transition-colors"
                     >
                       {/* Employee Profile */}
                       <TableCell className="pl-6 py-4">
@@ -483,10 +483,10 @@ export function AttendanceClient({
                             className="ring-2 ring-slate-100 dark:ring-slate-800"
                           />
                           <div>
-                            <p className="font-bold text-slate-900 dark:text-white text-xs hover:text-[#F37021] transition-colors">
+                            <p className="font-bold text-slate-900 dark:text-white text-xs hover:text-orange-500 transition-colors">
                               {fullName || 'Staff Member'}
                             </p>
-                            <span className="font-mono text-[10px] text-slate-400">
+                            <span className="font-mono text-[11px] text-slate-400">
                               {item.employee?.employeeCode}
                             </span>
                           </div>
@@ -500,7 +500,7 @@ export function AttendanceClient({
 
                       {/* First In */}
                       <TableCell>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                           <span
                             className={cn(
                               'size-1.5 rounded-full',
@@ -513,7 +513,7 @@ export function AttendanceClient({
 
                       {/* Last Out */}
                       <TableCell>
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-slate-100/60 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-sm font-mono text-xs font-bold bg-slate-100/60 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300">
                           {formatTime(item.lastOutAt)}
                         </span>
                       </TableCell>
@@ -522,16 +522,16 @@ export function AttendanceClient({
                       <TableCell>
                         <div className="space-y-1.5 max-w-[140px]">
                           <div className="flex items-baseline justify-between text-xs">
-                            <span className="font-mono font-black text-emerald-600 dark:text-emerald-400">
+                            <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
                               {formatDuration(workedMin)}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-[11px] text-slate-400 font-mono">
                               {shiftPercent}%
                             </span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                          <div className="h-1.5 w-full rounded-sm bg-slate-100 dark:bg-slate-800 overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-[#F37021]"
+                              className="h-full rounded-sm bg-emerald-500"
                               style={{ width: `${Math.max(shiftPercent, 6)}%` }}
                             />
                           </div>
@@ -550,7 +550,7 @@ export function AttendanceClient({
                               ? 'default'
                               : 'destructive'
                           }
-                          className="font-bold text-[10px] px-2 py-0.5 rounded-md"
+                          className="font-bold text-[11px] px-2 py-0.5 rounded-sm"
                         >
                           {item.status}
                         </Badge>
@@ -574,7 +574,7 @@ export function AttendanceClient({
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="size-8 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#F37021] hover:bg-[#F37021]/10 transition-colors"
+                              className="size-8 rounded-sm text-slate-600 dark:text-slate-300 hover:text-orange-500 hover:bg-orange-500/10 transition-colors"
                               title="Edit / Correct Time"
                             >
                               <Pencil className="size-3.5" />
@@ -602,7 +602,7 @@ export function AttendanceClient({
         )}
       >
         {filteredList.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-8 text-center text-slate-400">
+          <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-slate-400">
             <Clock className="size-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
             <p className="font-bold text-sm text-slate-700 dark:text-slate-300">
               No attendance records found
@@ -621,7 +621,7 @@ export function AttendanceClient({
             return (
               <div
                 key={item.id}
-                className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-4 shadow-sm hover:border-[#F37021]/40 transition-all"
+                className="rounded-md border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm hover:border-orange-500/40 transition-all"
               >
                 {/* Card Top: Avatar, Name & Status */}
                 <div className="flex items-start justify-between gap-3 mb-3">
@@ -631,7 +631,7 @@ export function AttendanceClient({
                       <p className="font-bold text-xs text-slate-900 dark:text-white truncate">
                         {fullName || 'Staff Member'}
                       </p>
-                      <p className="text-[10px] text-slate-400 font-mono truncate">
+                      <p className="text-[11px] text-slate-400 font-mono truncate">
                         {item.employee?.employeeCode} · {item.employee?.department?.name || 'General'}
                       </p>
                     </div>
@@ -647,16 +647,16 @@ export function AttendanceClient({
                         ? 'default'
                         : 'destructive'
                     }
-                    className="shrink-0 text-[10px] font-bold px-2 py-0.5"
+                    className="shrink-0 text-[11px] font-bold px-2 py-0.5"
                   >
                     {item.status}
                   </Badge>
                 </div>
 
                 {/* Timestamps Row */}
-                <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 text-center mb-3">
+                <div className="grid grid-cols-2 gap-2 p-2.5 rounded-md bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 text-center mb-3">
                   <div>
-                    <span className="text-[9px] font-bold uppercase text-slate-400 block">
+                    <span className="text-[11px] font-bold uppercase text-slate-400 block">
                       First In
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
@@ -664,7 +664,7 @@ export function AttendanceClient({
                     </span>
                   </div>
                   <div>
-                    <span className="text-[9px] font-bold uppercase text-slate-400 block">
+                    <span className="text-[11px] font-bold uppercase text-slate-400 block">
                       Last Out
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
@@ -683,9 +683,9 @@ export function AttendanceClient({
                       {formatDuration(workedMin)} ({shiftPercent}%)
                     </span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div className="h-1.5 w-full rounded-sm bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-[#F37021]"
+                      className="h-full rounded-sm bg-emerald-500"
                       style={{ width: `${Math.max(shiftPercent, 6)}%` }}
                     />
                   </div>
@@ -708,7 +708,7 @@ export function AttendanceClient({
                     trigger={
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F37021] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-orange-500 hover:underline cursor-pointer"
                       >
                         <Pencil className="size-3" />
                         <span>Edit Punch Log</span>

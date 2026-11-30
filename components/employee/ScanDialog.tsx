@@ -58,7 +58,7 @@ export function ScanDialog({
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-md p-6 bg-card border-border shadow-2xl">
+        <DialogContent className="sm:max-w-md p-6 bg-card border-border shadow-lg">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
               <ScanLine className="size-5 text-primary" />
@@ -81,9 +81,9 @@ export function ScanDialog({
               />
             </div>
 
-            <div className="rounded-xl border border-dashed border-border/80 p-5 text-center bg-secondary/30">
+            <div className="rounded-md border border-dashed border-border/80 p-5 text-center bg-secondary/30">
               <div className="mx-auto size-12 rounded-full bg-accent/60 flex items-center justify-center text-primary mb-2">
-                <ScanLine className="size-6 text-[#F37021]" />
+                <ScanLine className="size-6 text-orange-500" />
               </div>
               <p className="text-xs font-medium text-foreground">Have a physical NFC card or badge?</p>
               <p className="text-[11px] text-muted-foreground mt-0.5">

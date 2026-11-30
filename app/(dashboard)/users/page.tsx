@@ -52,11 +52,11 @@ export default async function UsersPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-[#252175]/10 dark:bg-[#252175]/30">
-              <UsersRound className="size-6 text-[#252175] dark:text-[#F37021]" />
+            <div className="p-2 rounded-md bg-indigo-800/10 dark:bg-indigo-800/30">
+              <UsersRound className="size-6 text-indigo-800 dark:text-orange-500" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#252175] dark:text-white">
+              <h1 className="text-2xl font-bold tracking-tight text-indigo-800 dark:text-white">
                 User Management & Access Control
               </h1>
               <p className="text-sm text-muted-foreground">

@@ -442,8 +442,8 @@ export function AttendanceChart({
     if (selectedDay && !selectedDay.isToday) {
       return {
         label: `${selectedDay.rate >= 95 ? 'Optimal' : 'Standard'} Compliance (${selectedDay.present}/${selectedDay.total})`,
-        badgeClass: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-600 dark:text-cyan-400',
-        dotColor: 'bg-cyan-500',
+        badgeClass: 'bg-blue-500/15 border-blue-500/30 text-blue-600 dark:text-blue-400',
+        dotColor: 'bg-blue-500',
       };
     }
 
@@ -457,8 +457,8 @@ export function AttendanceChart({
     if (clampedTargetRate >= 60) {
       return {
         label: 'Moderate Shift Attendance',
-        badgeClass: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-600 dark:text-cyan-400',
-        dotColor: 'bg-cyan-500',
+        badgeClass: 'bg-blue-500/15 border-blue-500/30 text-blue-600 dark:text-blue-400',
+        dotColor: 'bg-blue-500',
       };
     }
     if (clampedTargetRate >= 25) {
@@ -510,24 +510,20 @@ export function AttendanceChart({
   };
 
   return (
-    <div className="col-span-full lg:col-span-8 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#090d16]/95 backdrop-blur-2xl p-5 sm:p-7 shadow-2xl shadow-slate-950/20 flex flex-col justify-between relative overflow-hidden group">
-      {/* Background ambient orbs */}
-      <div className="pointer-events-none absolute -top-24 -left-20 size-80 rounded-full bg-cyan-500/10 dark:bg-cyan-500/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-20 size-80 rounded-full bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl" />
+    <div className="col-span-full lg:col-span-8 rounded-md border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-950/95 p-5 sm:p-7 shadow-lg flex flex-col justify-between relative overflow-hidden group">
 
       {/* ─── 1. Header Bar: Title, Shift Info & Quick Superadmin Link ─────── */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-200/80 dark:border-white/10 relative z-10">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div className="size-10 sm:size-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-400 p-0.5 shadow-lg shadow-cyan-500/25 ring-1 ring-white/20 shrink-0 flex items-center justify-center text-white">
+          <div className="size-10 sm:size-11 rounded-md bg-indigo-500 p-0.5 shadow-lg ring-1 ring-white/20 shrink-0 flex items-center justify-center text-white">
             <Gauge className="size-5 sm:size-5.5 text-white" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm sm:text-base lg:text-lg font-black tracking-tight text-slate-900 dark:text-white">
+              <h3 className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
                 Workforce Velocity & Attendance Dial
               </h3>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap shrink-0">
-                <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap shrink-0">
                 Shift 1 Active
               </span>
             </div>
@@ -545,7 +541,7 @@ export function AttendanceChart({
             <button
               type="button"
               onClick={resetToToday}
-              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-[11px] sm:text-xs font-bold text-cyan-400 transition-all cursor-pointer shadow-sm"
+              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-[11px] sm:text-xs font-bold text-blue-400 transition-all cursor-pointer shadow-sm"
               title="Return to today's live team overview"
             >
               <RotateCcw className="size-3" />
@@ -556,14 +552,14 @@ export function AttendanceChart({
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-[11px] sm:text-xs font-bold text-indigo-600 dark:text-indigo-400 transition-all cursor-pointer shadow-sm"
+            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-[11px] sm:text-xs font-bold text-indigo-600 dark:text-indigo-400 transition-all cursor-pointer shadow-sm"
           >
             <Maximize2 className="size-3.5" />
             <span>Full Roster Audit</span>
           </button>
           <Link
             href="/attendance"
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 transition-all cursor-pointer"
+            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 transition-all cursor-pointer"
           >
             <span>Punch Terminal</span>
             <ChevronRight className="size-3.5 text-slate-400" />
@@ -574,8 +570,8 @@ export function AttendanceChart({
       {/* ─── 2. Speedometer Gauge & Telemetry Metric Breakdown ────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 my-6 relative z-10 items-center">
         {/* Left: Speedometer Semi-circle Dial with Real-time Animation */}
-        <div className="md:col-span-5 flex flex-col items-center justify-center p-5 rounded-3xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5 relative overflow-hidden transition-all">
-          <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-transparent to-transparent pointer-events-none" />
+        <div className="md:col-span-5 flex flex-col items-center justify-center p-5 rounded-md bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5 relative overflow-hidden transition-all">
+          <div className="absolute inset-0 bg-blue-500/5 pointer-events-none" />
 
           {/* Dynamic Top Label */}
           <div className="flex items-center gap-1.5 mb-2">
@@ -587,12 +583,12 @@ export function AttendanceChart({
                 : 'Operational Presence Velocity'}
             </span>
             {selectedStaff && (
-              <span className="text-[9px] font-mono px-1.5 rounded bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/30">
+              <span className="text-[11px] font-mono px-1.5 rounded bg-blue-500/20 text-blue-300 font-bold border border-blue-500/30">
                 Staff
               </span>
             )}
             {selectedDay && !selectedDay.isToday && (
-              <span className="text-[9px] font-mono px-1.5 rounded bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">
+              <span className="text-[11px] font-mono px-1.5 rounded bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">
                 {selectedDay.day}
               </span>
             )}
@@ -640,13 +636,13 @@ export function AttendanceChart({
               />
 
               {/* Tick Markers */}
-              <text x="25" y="134" className="text-[10px] font-mono fill-slate-400 font-bold" textAnchor="middle">
+              <text x="25" y="134" className="text-[11px] font-mono fill-slate-400 font-bold" textAnchor="middle">
                 0%
               </text>
-              <text x="120" y="18" className="text-[10px] font-mono fill-slate-400 font-bold" textAnchor="middle">
+              <text x="120" y="18" className="text-[11px] font-mono fill-slate-400 font-bold" textAnchor="middle">
                 50%
               </text>
-              <text x="215" y="134" className="text-[10px] font-mono fill-slate-400 font-bold" textAnchor="middle">
+              <text x="215" y="134" className="text-[11px] font-mono fill-slate-400 font-bold" textAnchor="middle">
                 100%
               </text>
 
@@ -658,7 +654,7 @@ export function AttendanceChart({
                 fill="#ffffff"
                 stroke="#10b981"
                 strokeWidth="3"
-                className="drop-shadow-[0_0_10px_#10b981] transition-all duration-700 ease-out"
+                className="transition-all duration-700 ease-out"
               />
               <circle
                 cx={pointerX}
@@ -671,7 +667,7 @@ export function AttendanceChart({
 
             {/* Readout Overlay with Smooth Numeric Ticker */}
             <div className="absolute inset-0 flex flex-col items-center justify-end pb-1 text-center pointer-events-none">
-              <span className="text-3xl sm:text-4xl font-black font-mono tracking-tight text-slate-900 dark:text-white transition-all">
+              <span className="text-3xl sm:text-4xl font-semibold font-mono tracking-tight text-slate-900 dark:text-white transition-all">
                 {animatedRate.toFixed(1)}%
               </span>
               <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide truncate max-w-[200px]">
@@ -687,11 +683,11 @@ export function AttendanceChart({
           {/* Dynamic Status Badge */}
           <div
             className={cn(
-              'mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold font-mono transition-all',
+              'mt-3 flex items-center gap-1.5 px-3 py-1 rounded-sm border text-xs font-bold font-mono transition-all',
               healthStatus.badgeClass
             )}
           >
-            <span className={cn('size-2 rounded-full animate-pulse', healthStatus.dotColor)} />
+            <span className={cn('size-2 rounded-full', healthStatus.dotColor)} />
             <span>{healthStatus.label}</span>
           </div>
 
@@ -699,61 +695,61 @@ export function AttendanceChart({
           <div className="grid grid-cols-3 gap-2 w-full mt-4 pt-3 border-t border-slate-200/80 dark:border-white/5 text-center text-xs">
             {selectedStaff ? (
               <>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">In Time</span>
-                  <span className="text-emerald-500 font-mono font-black text-xs">
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">In Time</span>
+                  <span className="text-emerald-500 font-mono font-semibold text-xs">
                     {selectedStaff.firstInAt || 'Not In'}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Worked</span>
-                  <span className="text-cyan-400 font-mono font-black text-xs">
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Worked</span>
+                  <span className="text-blue-400 font-mono font-semibold text-xs">
                     {selectedStaff.workedFormatted || '--'}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Punctual</span>
-                  <span className="text-indigo-400 font-mono font-black text-xs">
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Punctual</span>
+                  <span className="text-indigo-400 font-mono font-semibold text-xs">
                     {selectedStaff.punctualityScore}%
                   </span>
                 </div>
               </>
             ) : selectedDay && !selectedDay.isToday ? (
               <>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Present</span>
-                  <span className="text-emerald-500 font-mono font-black text-sm">
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Present</span>
+                  <span className="text-emerald-500 font-mono font-semibold text-sm">
                     {selectedDay.present}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">On-Time</span>
-                  <span className="text-cyan-400 font-mono font-black text-sm">
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">On-Time</span>
+                  <span className="text-blue-400 font-mono font-semibold text-sm">
                     {selectedDay.onTime}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Late</span>
-                  <span className="text-amber-500 font-mono font-black text-sm">
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Late</span>
+                  <span className="text-amber-500 font-mono font-semibold text-sm">
                     {selectedDay.late}
                   </span>
                 </div>
               </>
             ) : (
               <>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Present</span>
-                  <span className="text-emerald-600 dark:text-emerald-400 font-mono font-black text-sm">
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Present</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-mono font-semibold text-sm">
                     {arrivedCount}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Pending</span>
-                  <span className="text-indigo-400 font-mono font-black text-sm">{pendingCount}</span>
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Pending</span>
+                  <span className="text-indigo-400 font-mono font-semibold text-sm">{pendingCount}</span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-xl">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Late</span>
-                  <span className="text-amber-500 font-mono font-black text-sm">{lateCount}</span>
+                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
+                  <span className="text-[11px] text-slate-400 font-bold uppercase block">Late</span>
+                  <span className="text-amber-500 font-mono font-semibold text-sm">{lateCount}</span>
                 </div>
               </>
             )}
@@ -764,64 +760,64 @@ export function AttendanceChart({
         <div className="md:col-span-7 flex flex-col justify-between space-y-4">
           {/* Top 3 Micro Telemetry Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
+            <div className="p-3.5 rounded-md bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
               <div className="flex items-center justify-between text-slate-400 text-[11px] font-bold uppercase">
                 <span>Punctuality</span>
-                <span className="text-emerald-500 font-mono text-[10px] bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                <span className="text-emerald-500 font-mono text-[11px] bg-emerald-500/10 px-1.5 py-0.5 rounded">
                   {arrivedCount > 0 ? `${Math.round(((arrivedCount - lateCount) / arrivedCount) * 100)}%` : '100%'}
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="text-xl font-black font-mono text-slate-900 dark:text-white">
+                <span className="text-xl font-semibold font-mono text-slate-900 dark:text-white">
                   {Math.max(0, arrivedCount - lateCount)}
                 </span>
                 <span className="text-xs text-slate-400 font-medium">On-Time Today</span>
               </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full w-[92%]" />
+              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-sm overflow-hidden">
+                <div className="h-full bg-emerald-500 rounded-sm w-[92%]" />
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
+            <div className="p-3.5 rounded-md bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
               <div className="flex items-center justify-between text-slate-400 text-[11px] font-bold uppercase">
                 <span>Earliest Punch</span>
-                <span className="text-cyan-500 font-mono text-[10px] bg-cyan-500/10 px-1.5 py-0.5 rounded">
+                <span className="text-blue-500 font-mono text-[11px] bg-blue-500/10 px-1.5 py-0.5 rounded">
                   {arrivedCount > 0 ? 'Recorded' : 'Awaiting'}
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="text-xl font-black font-mono text-cyan-500">
+                <span className="text-xl font-semibold font-mono text-blue-500">
                   {roster.find((r) => r.firstInAt)?.firstInAt || '09:00'}
                 </span>
                 <span className="text-xs text-slate-400 font-medium">BST</span>
               </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full w-[85%]" />
+              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-sm overflow-hidden">
+                <div className="h-full bg-blue-500 rounded-sm w-[85%]" />
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
+            <div className="p-3.5 rounded-md bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
               <div className="flex items-center justify-between text-slate-400 text-[11px] font-bold uppercase">
                 <span>Staff Pending</span>
-                <span className="text-indigo-400 font-mono text-[10px] bg-indigo-500/10 px-1.5 py-0.5 rounded">
+                <span className="text-indigo-400 font-mono text-[11px] bg-indigo-500/10 px-1.5 py-0.5 rounded">
                   {pendingCount} of {totalCount}
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="text-xl font-black font-mono text-indigo-500">{pendingCount}</span>
+                <span className="text-xl font-semibold font-mono text-indigo-500">{pendingCount}</span>
                 <span className="text-xs text-slate-400 font-medium">Not In Yet</span>
               </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-sm overflow-hidden">
                 <div
                   style={{ width: `${Math.round((pendingCount / totalCount) * 100)}%` }}
-                  className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
+                  className="h-full bg-indigo-500 rounded-sm"
                 />
               </div>
             </div>
           </div>
 
           {/* 5-Day Weekly Attendance Rhythm Capsules (Mon–Fri) */}
-          <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
+          <div className="p-4 rounded-md bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                 <Calendar className="size-3.5 text-indigo-500" />
@@ -852,27 +848,27 @@ export function AttendanceChart({
                       setSelectedDay(day);
                     }}
                     className={cn(
-                      'flex flex-col items-center justify-between p-2.5 rounded-xl border text-center transition-all cursor-pointer select-none relative group/day',
+                      'flex flex-col items-center justify-between p-2.5 rounded-md border text-center transition-all cursor-pointer select-none relative group/day',
                       isSelected
-                        ? 'bg-indigo-500/15 dark:bg-indigo-500/25 border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg shadow-indigo-500/20 scale-[1.03]'
+                        ? 'bg-indigo-500/15 dark:bg-indigo-500/25 border-indigo-500 ring-2 ring-indigo-500/30 shadow-sm'
                         : 'bg-white dark:bg-white/5 border-slate-200/80 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/20'
                     )}
                   >
-                    <span className="text-xs font-black text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                       {day.day}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono">{day.date}</span>
+                    <span className="text-[11px] text-slate-400 font-mono">{day.date}</span>
 
                     {/* Mini Fill Indicator */}
-                    <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-full my-2 overflow-hidden">
+                    <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-sm my-2 overflow-hidden">
                       <div
                         style={{ width: `${day.rate}%` }}
                         className={cn(
-                          'h-full rounded-full transition-all',
+                          'h-full rounded-sm transition-all',
                           day.rate >= 98
                             ? 'bg-emerald-500'
                             : day.rate >= 95
-                            ? 'bg-cyan-500'
+                            ? 'bg-blue-500'
                             : 'bg-amber-500'
                         )}
                       />
@@ -883,7 +879,7 @@ export function AttendanceChart({
                     </span>
 
                     {day.isToday && (
-                      <span className="mt-1 text-[8px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+                      <span className="mt-1 text-[8px] font-semibold uppercase px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
                         Today
                       </span>
                     )}
@@ -900,14 +896,14 @@ export function AttendanceChart({
         {/* Sub-Header with Controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="size-2 rounded-full bg-emerald-500" />
             <div>
               <div className="flex items-center gap-2">
                 <h4 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                   Live Office Arrivals & Punch Times
                 </h4>
                 {selectedStaff && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 flex items-center gap-1">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-sm bg-blue-500/15 text-blue-400 border border-blue-500/30 flex items-center gap-1">
                     <span>Active: {selectedStaff.firstName}</span>
                     <button
                       type="button"
@@ -937,7 +933,7 @@ export function AttendanceChart({
                 placeholder="Search staff / dept..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-7 pr-2.5 py-1 text-xs rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 w-36 sm:w-44"
+                className="pl-7 pr-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 w-36 sm:w-44"
               />
               {searchQuery && (
                 <button
@@ -951,12 +947,12 @@ export function AttendanceChart({
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-[11px]">
+            <div className="flex items-center p-0.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-[11px]">
               <button
                 type="button"
                 onClick={() => setStatusFilter('ALL')}
                 className={cn(
-                  'px-2 py-1 rounded-lg font-bold transition-all cursor-pointer',
+                  'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
                   statusFilter === 'ALL'
                     ? 'bg-slate-900 text-white dark:bg-white/20'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -968,7 +964,7 @@ export function AttendanceChart({
                 type="button"
                 onClick={() => setStatusFilter('ARRIVED')}
                 className={cn(
-                  'px-2 py-1 rounded-lg font-bold transition-all cursor-pointer',
+                  'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
                   statusFilter === 'ARRIVED'
                     ? 'bg-emerald-600 text-white'
                     : 'text-slate-500 hover:text-emerald-500'
@@ -980,7 +976,7 @@ export function AttendanceChart({
                 type="button"
                 onClick={() => setStatusFilter('PENDING')}
                 className={cn(
-                  'px-2 py-1 rounded-lg font-bold transition-all cursor-pointer',
+                  'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
                   statusFilter === 'PENDING'
                     ? 'bg-indigo-600 text-white'
                     : 'text-slate-500 hover:text-indigo-400'
@@ -993,7 +989,7 @@ export function AttendanceChart({
                   type="button"
                   onClick={() => setStatusFilter('LATE')}
                   className={cn(
-                    'px-2 py-1 rounded-lg font-bold transition-all cursor-pointer',
+                    'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
                     statusFilter === 'LATE'
                       ? 'bg-amber-600 text-white'
                       : 'text-slate-500 hover:text-amber-400'
@@ -1005,12 +1001,12 @@ export function AttendanceChart({
             </div>
 
             {/* View Switcher: Cards vs Table */}
-            <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+            <div className="flex items-center p-0.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setViewMode('cards')}
                 className={cn(
-                  'p-1.5 rounded-lg transition-all cursor-pointer',
+                  'p-1.5 rounded-sm transition-all cursor-pointer',
                   viewMode === 'cards'
                     ? 'bg-slate-900 text-white dark:bg-white/20'
                     : 'text-slate-400 hover:text-white'
@@ -1023,7 +1019,7 @@ export function AttendanceChart({
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={cn(
-                  'p-1.5 rounded-lg transition-all cursor-pointer',
+                  'p-1.5 rounded-sm transition-all cursor-pointer',
                   viewMode === 'table'
                     ? 'bg-slate-900 text-white dark:bg-white/20'
                     : 'text-slate-400 hover:text-white'
@@ -1056,17 +1052,17 @@ export function AttendanceChart({
                     }
                   }}
                   className={cn(
-                    'flex items-center justify-between gap-3 p-3 rounded-2xl border transition-all cursor-pointer select-none group/card',
+                    'flex items-center justify-between gap-3 p-3 rounded-md border transition-all cursor-pointer select-none group/card',
                     isSelected
-                      ? 'bg-cyan-500/10 dark:bg-cyan-500/15 border-cyan-500 ring-2 ring-cyan-500/30 shadow-lg shadow-cyan-500/20 scale-[1.02]'
-                      : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200/60 dark:border-white/5 hover:border-cyan-500/40 hover:bg-slate-100/60 dark:hover:bg-white/[0.04]'
+                      ? 'bg-blue-500/10 dark:bg-blue-500/15 border-blue-500 ring-2 ring-blue-500/30 shadow-lg scale-[1.02]'
+                      : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200/60 dark:border-white/5 hover:border-blue-500/40 hover:bg-slate-100/60 dark:hover:bg-white/[0.04]'
                   )}
                 >
                   {/* Left: Avatar & Info */}
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={cn(
-                        'size-9 rounded-xl border flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-sm transition-transform group-hover/card:scale-105',
+                        'size-9 rounded-md border flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-sm',
                         person.hasPunchedIn
                           ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                           : 'bg-slate-200 dark:bg-white/5 text-slate-500 border-slate-300 dark:border-white/10'
@@ -1079,11 +1075,11 @@ export function AttendanceChart({
                         <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                           {person.fullName}
                         </p>
-                        <span className="text-[9px] font-mono text-slate-400 shrink-0">
+                        <span className="text-[11px] font-mono text-slate-400 shrink-0">
                           {person.employeeCode}
                         </span>
                       </div>
-                      <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                      <p className="text-[11px] text-slate-400 truncate mt-0.5">
                         {person.deptName} · {person.position}
                       </p>
                     </div>
@@ -1097,7 +1093,7 @@ export function AttendanceChart({
                           <LogIn className="size-3 text-emerald-500" />
                           <span>{person.firstInAt}</span>
                         </div>
-                        <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400 mt-0.5">
+                        <div className="flex items-center gap-1 text-[11px] font-mono text-slate-400 mt-0.5">
                           {person.hasPunchedOut ? (
                             <>
                               <LogOut className="size-2.5 text-slate-400" />
@@ -1105,7 +1101,6 @@ export function AttendanceChart({
                             </>
                           ) : (
                             <span className="text-emerald-500 font-semibold flex items-center gap-1">
-                              <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
                               In Office
                             </span>
                           )}
@@ -1117,7 +1112,7 @@ export function AttendanceChart({
                           <Clock className="size-3 text-slate-500" />
                           <span>Pending</span>
                         </span>
-                        <span className="text-[9px] font-mono text-indigo-400 bg-indigo-500/10 px-1.5 py-0.2 rounded mt-0.5">
+                        <span className="text-[11px] font-mono text-indigo-400 bg-indigo-500/10 px-1.5 py-0.2 rounded mt-0.5">
                           Not In Yet
                         </span>
                       </>
@@ -1131,10 +1126,10 @@ export function AttendanceChart({
 
         {/* ─── Table View: High-Density Superadmin Roster ──────────────────── */}
         {viewMode === 'table' && (
-          <div className="rounded-2xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.01] overflow-hidden">
+          <div className="rounded-md border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.01] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100 dark:bg-white/[0.03] text-slate-400 uppercase text-[10px] font-bold border-b border-slate-200/80 dark:border-white/5">
+                <thead className="bg-slate-100 dark:bg-white/[0.03] text-slate-400 uppercase text-[11px] font-bold border-b border-slate-200/80 dark:border-white/5">
                   <tr>
                     <th className="py-2.5 px-3">Staff Member</th>
                     <th className="py-2.5 px-3">Department & Role</th>
@@ -1165,20 +1160,20 @@ export function AttendanceChart({
                         className={cn(
                           'transition-colors cursor-pointer select-none',
                           isSelected
-                            ? 'bg-cyan-500/15 dark:bg-cyan-500/20 text-white font-medium'
+                            ? 'bg-blue-500/15 dark:bg-blue-500/20 text-white font-medium'
                             : 'hover:bg-slate-100/60 dark:hover:bg-white/[0.03]'
                         )}
                       >
                         <td className="py-2.5 px-3">
                           <div className="flex items-center gap-2">
-                            <div className="size-6 rounded-md bg-indigo-500/15 text-indigo-400 font-mono font-bold flex items-center justify-center text-[10px]">
+                            <div className="size-6 rounded-sm bg-indigo-500/15 text-indigo-400 font-mono font-bold flex items-center justify-center text-[11px]">
                               {initials}
                             </div>
                             <div>
                               <span className="font-bold text-slate-900 dark:text-white block">
                                 {person.fullName}
                               </span>
-                              <span className="text-[10px] font-mono text-slate-400">
+                              <span className="text-[11px] font-mono text-slate-400">
                                 {person.employeeCode}
                               </span>
                             </div>
@@ -1188,7 +1183,7 @@ export function AttendanceChart({
                           <span className="text-slate-700 dark:text-slate-300 font-medium block">
                             {person.deptName}
                           </span>
-                          <span className="text-[10px] text-slate-400">{person.position}</span>
+                          <span className="text-[11px] text-slate-400">{person.position}</span>
                         </td>
                         <td className="py-2.5 px-3 font-mono font-semibold">
                           {person.firstInAt ? (
@@ -1207,7 +1202,7 @@ export function AttendanceChart({
                               {person.lastOutAt}
                             </span>
                           ) : person.hasPunchedIn ? (
-                            <span className="text-emerald-500 font-semibold text-[10px]">Active Now</span>
+                            <span className="text-emerald-500 font-semibold text-[11px]">Active Now</span>
                           ) : (
                             <span className="text-slate-400">--:--</span>
                           )}
@@ -1215,25 +1210,24 @@ export function AttendanceChart({
                         <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300">
                           {person.workedFormatted || '--'}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-cyan-400">
+                        <td className="py-2.5 px-3 font-mono font-bold text-blue-400">
                           {person.personalRate}%
                         </td>
                         <td className="py-2.5 px-3">
                           {person.statusKey === 'COMPLETED' ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                            <span className="px-2 py-0.5 rounded-sm text-[11px] font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
                               Completed ({person.workedFormatted || 'Shift'})
                             </span>
                           ) : person.statusKey === 'IN_OFFICE' ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 w-fit">
-                              <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
+                            <span className="px-2 py-0.5 rounded-sm text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 w-fit">
                               In Office
                             </span>
                           ) : person.statusKey === 'LATE' ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            <span className="px-2 py-0.5 rounded-sm text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
                               Late (+{person.lateMinutes}m)
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-white/10 text-slate-500">
+                            <span className="px-2 py-0.5 rounded-sm text-[11px] font-bold bg-slate-200 dark:bg-white/10 text-slate-500">
                               Pending Arrival
                             </span>
                           )}
@@ -1257,15 +1251,15 @@ export function AttendanceChart({
       {/* ─── 4. SUPERADMIN FULL AUDIT MODAL DIALOG (Portaled to Body) ─────── */}
       {mounted && isModalOpen && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 pb-16 md:pb-6 bg-black/85 backdrop-blur-md animate-fadeIn">
-          <div className="w-full max-w-5xl h-[84dvh] sm:h-[85vh] max-h-[740px] rounded-2xl sm:rounded-3xl border border-white/15 bg-[#090d16] shadow-2xl flex flex-col overflow-hidden relative">
+          <div className="w-full max-w-5xl h-[84dvh] sm:h-[85vh] max-h-[740px] rounded-md sm:rounded-md border border-white/15 bg-slate-950 shadow-lg flex flex-col overflow-hidden relative">
             {/* Modal Header */}
-            <div className="p-3.5 sm:p-6 pb-3 sm:pb-4 border-b border-white/10 shrink-0 flex items-center justify-between bg-[#090d16]">
+            <div className="p-3.5 sm:p-6 pb-3 sm:pb-4 border-b border-white/10 shrink-0 flex items-center justify-between bg-slate-950">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div className="size-9 sm:size-10 rounded-xl sm:rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+                <div className="size-9 sm:size-10 rounded-md sm:rounded-md bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
                   <ShieldCheck className="size-4.5 sm:size-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm sm:text-lg font-black text-white truncate sm:whitespace-normal">
+                  <h3 className="text-sm sm:text-lg font-semibold text-white truncate sm:whitespace-normal">
                     Superadmin Attendance & Punch Telemetry
                   </h3>
                   <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate sm:whitespace-normal">
@@ -1276,7 +1270,7 @@ export function AttendanceChart({
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="size-8 sm:size-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
+                className="size-8 sm:size-9 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
               >
                 <X className="size-4" />
               </button>
@@ -1291,7 +1285,7 @@ export function AttendanceChart({
                   placeholder="Search by name, ID or department..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 />
               </div>
 
@@ -1299,14 +1293,14 @@ export function AttendanceChart({
                 <button
                   type="button"
                   onClick={exportRosterCSV}
-                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-400 transition-all cursor-pointer"
+                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-400 transition-all cursor-pointer"
                 >
                   <FileSpreadsheet className="size-3.5" />
                   <span>Export CSV Log</span>
                 </button>
                 <Link
                   href="/attendance"
-                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-all cursor-pointer"
+                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-all cursor-pointer"
                 >
                   <span>Terminal</span>
                   <ExternalLink className="size-3.5" />
@@ -1316,9 +1310,9 @@ export function AttendanceChart({
 
             {/* Modal Table Container - Scrollable area */}
             <div className="flex-1 min-h-0 overflow-y-auto overflow-x-auto p-3 sm:p-6">
-              <div className="rounded-xl sm:rounded-2xl border border-white/10 bg-white/[0.01] overflow-hidden">
+              <div className="rounded-md sm:rounded-md border border-white/10 bg-white/[0.01] overflow-hidden">
                 <table className="w-full min-w-[760px] text-left text-xs">
-                  <thead className="bg-white/[0.04] text-slate-400 uppercase text-[10px] font-bold border-b border-white/10 sticky top-0 backdrop-blur-md">
+                  <thead className="bg-white/[0.04] text-slate-400 uppercase text-[11px] font-bold border-b border-white/10 sticky top-0 backdrop-blur-md">
                     <tr>
                       <th className="py-3 px-4 min-w-[170px]">Employee</th>
                       <th className="py-3 px-4 min-w-[130px]">Department</th>
@@ -1339,12 +1333,12 @@ export function AttendanceChart({
                         <tr key={person.id} className="hover:bg-white/[0.02] transition-colors">
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-2.5">
-                              <div className="size-7 rounded-lg bg-indigo-500/20 text-indigo-300 font-mono font-bold flex items-center justify-center text-xs shrink-0">
+                              <div className="size-7 rounded-sm bg-indigo-500/20 text-indigo-300 font-mono font-bold flex items-center justify-center text-xs shrink-0">
                                 {initials}
                               </div>
                               <div className="min-w-0">
                                 <span className="font-bold text-white block truncate">{person.fullName}</span>
-                                <span className="text-[10px] font-mono text-slate-400">
+                                <span className="text-[11px] font-mono text-slate-400">
                                   {person.employeeCode}
                                 </span>
                               </div>
@@ -1352,7 +1346,7 @@ export function AttendanceChart({
                           </td>
                           <td className="py-3 px-4">
                             <span className="text-slate-300 font-medium block">{person.deptName}</span>
-                            <span className="text-[10px] text-slate-500">{person.position}</span>
+                            <span className="text-[11px] text-slate-500">{person.position}</span>
                           </td>
                           <td className="py-3 px-4 font-mono font-semibold">
                             {person.firstInAt ? (
@@ -1372,7 +1366,6 @@ export function AttendanceChart({
                               </span>
                             ) : person.hasPunchedIn ? (
                               <span className="text-emerald-400 font-bold text-[11px] flex items-center gap-1">
-                                <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
                                 Active Shift
                               </span>
                             ) : (
@@ -1382,24 +1375,24 @@ export function AttendanceChart({
                           <td className="py-3 px-4 font-mono text-slate-300">
                             {person.workedFormatted || '--'}
                           </td>
-                          <td className="py-3 px-4 font-mono font-bold text-cyan-400">
+                          <td className="py-3 px-4 font-mono font-bold text-blue-400">
                             {person.personalRate}%
                           </td>
                           <td className="py-3 px-4">
                             {person.statusKey === 'COMPLETED' ? (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                              <span className="px-2.5 py-0.5 rounded-sm text-[11px] font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
                                 Completed ({person.workedFormatted || 'Shift'})
                               </span>
                             ) : person.statusKey === 'IN_OFFICE' ? (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              <span className="px-2.5 py-0.5 rounded-sm text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                                 In Office
                               </span>
                             ) : person.statusKey === 'LATE' ? (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                              <span className="px-2.5 py-0.5 rounded-sm text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
                                 Late (+{person.lateMinutes}m)
                               </span>
                             ) : (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-slate-400">
+                              <span className="px-2.5 py-0.5 rounded-sm text-[11px] font-bold bg-white/10 text-slate-400">
                                 Pending Arrival
                               </span>
                             )}
@@ -1422,13 +1415,13 @@ export function AttendanceChart({
             </div>
 
             {/* Modal Footer Summary - Fixed and NEVER clipped! */}
-            <div className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-t border-white/10 bg-[#060a12] shrink-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-3 text-[11px] sm:text-xs text-slate-400">
+            <div className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-t border-white/10 bg-slate-950 shrink-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-3 text-[11px] sm:text-xs text-slate-400">
               <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                 <span className="text-emerald-400 font-bold whitespace-nowrap">● {arrivedCount} Arrived</span>
                 <span className="text-indigo-400 font-bold whitespace-nowrap">● {pendingCount} Pending</span>
                 <span className="text-amber-400 font-bold whitespace-nowrap">● {lateCount} Late</span>
               </div>
-              <span className="font-mono text-slate-400 whitespace-nowrap text-[10px] sm:text-xs">
+              <span className="font-mono text-slate-400 whitespace-nowrap text-[11px] sm:text-xs">
                 Shift: 09:00 AM – 06:00 PM BST
               </span>
             </div>

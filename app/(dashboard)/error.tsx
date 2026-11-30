@@ -17,8 +17,8 @@ export default function DashboardError({
   }, [error]);
 
   return (
-    <div className="flex min-h-[400px] flex-col items-center justify-center gap-6 rounded-2xl border bg-card p-8 text-center shadow-sm">
-      <div className="flex size-16 items-center justify-center rounded-2xl bg-destructive/10">
+    <div className="flex min-h-[400px] flex-col items-center justify-center gap-6 rounded-md border bg-card p-8 text-center shadow-sm">
+      <div className="flex size-16 items-center justify-center rounded-md bg-destructive/10">
         <AlertTriangle className="size-8 text-destructive" aria-hidden />
       </div>
       <div>

@@ -75,9 +75,9 @@ export function SecurityForms() {
   return (
     <div className="space-y-6">
       {/* Change Password Card */}
-      <section className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6">
+      <section className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6">
         <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-          <div className="size-10 rounded-xl bg-accent text-accent-foreground flex items-center justify-center">
+          <div className="size-10 rounded-md bg-accent text-accent-foreground flex items-center justify-center">
             <KeyRound className="size-5 text-primary" />
           </div>
           <div>
@@ -161,9 +161,9 @@ export function SecurityForms() {
       </section>
 
       {/* Active Sessions & Remote Revocation Card */}
-      <section className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6">
+      <section className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6">
         <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-          <div className="size-10 rounded-xl bg-accent text-accent-foreground flex items-center justify-center">
+          <div className="size-10 rounded-md bg-accent text-accent-foreground flex items-center justify-center">
             <Shield className="size-5 text-primary" />
           </div>
           <div>
@@ -176,15 +176,15 @@ export function SecurityForms() {
 
         <div className="space-y-3">
           {/* Current Session */}
-          <div className="flex items-center justify-between p-4 rounded-2xl border border-primary/20 bg-accent/40">
+          <div className="flex items-center justify-between p-4 rounded-md border border-primary/20 bg-accent/40">
             <div className="flex items-center gap-3.5">
-              <span className="size-10 rounded-xl bg-card border border-border flex items-center justify-center text-primary">
+              <span className="size-10 rounded-md bg-card border border-border flex items-center justify-center text-primary">
                 <Laptop className="size-5" />
               </span>
               <div>
                 <div className="flex items-center gap-2">
                   <p className="text-xs font-bold text-foreground">Current Active Session</p>
-                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="rounded-sm bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                     This Device
                   </span>
                 </div>

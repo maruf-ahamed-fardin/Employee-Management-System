@@ -16,13 +16,13 @@ export function Header() {
   const { user, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 w-full items-center justify-between border-b border-slate-200/80 bg-white/80 px-4 md:px-6 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#090d16]/80">
+    <header className="sticky top-0 z-20 flex h-16 w-full items-center justify-between border-b border-slate-200/80 bg-white/80 px-4 md:px-6 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80">
       {/* Left: Mobile hamburger & Breadcrumb */}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="md:hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          className="md:hidden rounded-sm p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
         >
           <Menu className="size-5" />
           <span className="sr-only">Toggle navigation</span>
@@ -46,7 +46,7 @@ export function Header() {
           type="button"
           onClick={toggleTheme}
           title="Toggle Theme"
-          className="rounded-xl p-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors cursor-pointer"
+          className="rounded-md p-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors cursor-pointer"
         >
           {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
           <span className="sr-only">Toggle theme</span>
@@ -60,7 +60,7 @@ export function Header() {
         {/* User Profile Menu */}
         <Dropdown>
           <DropdownTrigger>
-            <div className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <div className="flex items-center gap-2.5 p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
               <Avatar
                 initials={user?.employeeName ? user.employeeName.slice(0, 2).toUpperCase() : 'AD'}
                 size="sm"
@@ -70,7 +70,7 @@ export function Header() {
                 <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
                   {user?.employeeName || user?.email || 'Super Admin'}
                 </p>
-                <p className="text-[10px] font-semibold text-slate-400 capitalize">
+                <p className="text-[11px] font-semibold text-slate-400 capitalize">
                   {user?.role || 'admin'}
                 </p>
               </div>

@@ -117,7 +117,7 @@ export function AddAssetModal({
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-slate-900 border-slate-800 text-slate-100">
         <DialogHeader>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <div className="w-10 h-10 rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Laptop className="w-5 h-5" />
             </div>
             <div>
@@ -144,7 +144,7 @@ export function AddAssetModal({
                     key={cat.value}
                     type="button"
                     onClick={() => setCategory(cat.value)}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-all text-left ${
+                    className={`flex items-center gap-2 p-2.5 rounded-md border text-xs font-medium transition-all text-left ${
                       isSelected
                         ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-300 shadow-sm shadow-indigo-500/10'
                         : 'bg-slate-800/50 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
@@ -162,7 +162,7 @@ export function AddAssetModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-400 mb-1">
-                Asset Name <span className="text-red-400">*</span>
+                Asset Name <span className="text-rose-400">*</span>
               </label>
               <Input
                 placeholder="e.g. MacBook Pro 16'' M3 Max"
@@ -260,7 +260,7 @@ export function AddAssetModal({
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg bg-slate-950/60 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500"
+                className="w-full h-10 px-3 rounded-sm bg-slate-950/60 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500"
               >
                 {CONDITIONS.map((c) => (
                   <option key={c.value} value={c.value}>
@@ -287,7 +287,7 @@ export function AddAssetModal({
           </div>
 
           {/* Assignment Dropdown */}
-          <div className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-800/80">
+          <div className="p-3.5 rounded-md bg-slate-800/40 border border-slate-800/80">
             <label className="block text-xs font-semibold text-slate-300 mb-1">
               Assign to Employee (Optional)
             </label>
@@ -299,7 +299,7 @@ export function AddAssetModal({
               <select
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
-                className="w-full h-10 pl-9 pr-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500"
+                className="w-full h-10 pl-9 pr-3 rounded-sm bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500"
               >
                 <option value="">Keep in IT Stock (Available)</option>
                 {employees.map((emp) => (
@@ -321,7 +321,7 @@ export function AddAssetModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Includes original 140W charger, USB-C cable, and laptop case."
-              className="w-full p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-indigo-500 resize-none"
+              className="w-full p-2.5 rounded-sm bg-slate-950/60 border border-slate-800 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-indigo-500 resize-none"
             />
           </div>
 
@@ -337,7 +337,7 @@ export function AddAssetModal({
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg"
             >
               {submitting ? 'Registering...' : 'Register Asset'}
             </Button>

@@ -68,7 +68,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${inter.className} min-h-screen bg-background text-foreground antialiased selection:bg-[#f97316]/20 selection:text-[#ea580c] dark:selection:bg-[#fb923c]/30 dark:selection:text-[#fb923c]`}
+        className={`${inter.className} min-h-screen bg-background text-foreground antialiased selection:bg-orange-500/20 selection:text-orange-600 dark:selection:bg-orange-400/30 dark:selection:text-orange-400`}
       >
         {children}
         <ConfirmHost />
@@ -78,7 +78,7 @@ export default function RootLayout({
           toastOptions={{
             classNames: {
               toast:
-                'rounded-2xl! border! border-border! bg-popover/95! text-popover-foreground! shadow-[var(--shadow-card)]! backdrop-blur-xl! px-4! py-3.5! gap-3!',
+                'rounded-md! border! border-border! bg-popover/95! text-popover-foreground! shadow-[var(--shadow-card)]! px-4! py-3.5! gap-3!',
               title: 'text-sm! font-semibold! text-foreground!',
               description: 'text-xs! text-muted-foreground!',
               icon: 'flex! size-8! m-0! shrink-0 items-center! justify-center! rounded-full! [&>svg]:size-4!',

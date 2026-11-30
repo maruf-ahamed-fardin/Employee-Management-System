@@ -177,25 +177,25 @@ export function LeaveClient({
       />
 
       {/* ─── 2. Smart Interactive Control & Filter Toolbar ──────────────────── */}
-      <div className="flex flex-col gap-4 p-4 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] shadow-sm">
+      <div className="flex flex-col gap-4 p-4 rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         {/* Top Row: Section Heading, Status Pill Tabs & Primary Action */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
               <span>Leave Applications</span>
-              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[#F37021]/15 text-[#F37021]">
+              <span className="px-2 py-0.5 rounded-sm text-xs font-mono font-bold bg-orange-500/15 text-orange-500">
                 {filteredRequests.length}
               </span>
             </h2>
           </div>
 
           {/* Status Tabs Filter */}
-          <div className="flex items-center p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 overflow-x-auto max-w-full">
+          <div className="flex items-center p-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 overflow-x-auto max-w-full">
             <button
               type="button"
               onClick={() => setStatusFilter('ALL')}
               className={cn(
-                'px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
+                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
                 statusFilter === 'ALL'
                   ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -207,20 +207,20 @@ export function LeaveClient({
               type="button"
               onClick={() => setStatusFilter('PENDING')}
               className={cn(
-                'px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5',
+                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5',
                 statusFilter === 'PENDING'
                   ? 'bg-amber-500 text-white shadow-sm'
                   : 'text-slate-500 hover:text-amber-600 dark:hover:text-amber-400'
               )}
             >
-              <span className="size-1.5 rounded-full bg-amber-400 animate-pulse" />
+              <span className="size-1.5 rounded-full bg-amber-400" />
               <span>Pending ({counts.pending})</span>
             </button>
             <button
               type="button"
               onClick={() => setStatusFilter('APPROVED')}
               className={cn(
-                'px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
+                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
                 statusFilter === 'APPROVED'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400'
@@ -232,7 +232,7 @@ export function LeaveClient({
               type="button"
               onClick={() => setStatusFilter('REJECTED')}
               className={cn(
-                'px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
+                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
                 statusFilter === 'REJECTED'
                   ? 'bg-rose-600 text-white shadow-sm'
                   : 'text-slate-500 hover:text-rose-600 dark:hover:text-rose-400'
@@ -245,7 +245,7 @@ export function LeaveClient({
           {/* Primary Action Button */}
           <Button
             onClick={() => setRequestOpen(true)}
-            className="h-10 px-5 rounded-2xl bg-gradient-to-r from-[#F37021] to-[#ff8838] hover:from-[#e06114] hover:to-[#f37021] text-white font-bold text-xs shadow-md shadow-orange-500/20 active:scale-95 cursor-pointer shrink-0"
+            className="h-10 px-5 rounded-md bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md cursor-pointer shrink-0"
           >
             <Plus className="size-4 mr-1.5" />
             Apply for Leave
@@ -263,7 +263,7 @@ export function LeaveClient({
                 placeholder="Search by staff, ID or reason..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-9 pl-8 pr-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F37021]"
+                className="w-full h-9 pl-8 pr-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
             </div>
 
@@ -271,7 +271,7 @@ export function LeaveClient({
             <select
               value={leaveTypeFilter}
               onChange={(e) => setLeaveTypeFilter(e.target.value)}
-              className="h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
+              className="h-9 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
             >
               <option value="">All Leave Types</option>
               {leaveTypes.map((t) => (
@@ -286,10 +286,10 @@ export function LeaveClient({
           <button
             type="button"
             onClick={handleExportCSV}
-            className="h-9 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0 self-end sm:self-auto"
+            className="h-9 px-3.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 self-end sm:self-auto"
             title="Download CSV leave report"
           >
-            <Download className="size-3.5 text-[#F37021]" />
+            <Download className="size-3.5 text-orange-500" />
             <span>Export CSV</span>
           </button>
         </div>
@@ -298,7 +298,7 @@ export function LeaveClient({
       {/* ─── 3. Leave Applications Display (Desktop Table + Mobile Cards) ─────── */}
       {/* 3A. Desktop Table View */}
       <div className="hidden md:block">
-        <div className="rounded-3xl border border-slate-200/80 bg-white dark:bg-[#0c1222] dark:border-slate-800 overflow-hidden shadow-sm">
+        <div className="rounded-md border border-slate-200/80 bg-white dark:bg-slate-900 dark:border-slate-800 overflow-hidden shadow-sm">
           <Table>
             <TableHeader className="bg-slate-50/70 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
               <TableRow>
@@ -350,7 +350,7 @@ export function LeaveClient({
                   return (
                     <TableRow
                       key={req.id}
-                      className="border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/60 dark:hover:bg-[#111827]/70 transition-colors"
+                      className="border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/60 dark:hover:bg-slate-900/70 transition-colors"
                     >
                       {/* Employee Profile */}
                       <TableCell className="pl-6 py-4">
@@ -364,7 +364,7 @@ export function LeaveClient({
                             <p className="font-bold text-slate-900 dark:text-white text-xs">
                               {fullName || 'Staff Member'}
                             </p>
-                            <span className="font-mono text-[10px] text-slate-400">
+                            <span className="font-mono text-[11px] text-slate-400">
                               {req.employee?.employeeCode}
                             </span>
                           </div>
@@ -373,7 +373,7 @@ export function LeaveClient({
 
                       {/* Leave Type */}
                       <TableCell>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                           {req.leaveType?.name || 'General'}
                         </span>
                       </TableCell>
@@ -381,7 +381,7 @@ export function LeaveClient({
                       {/* Period */}
                       <TableCell>
                         <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                          <Calendar className="size-3.5 text-[#F37021] shrink-0" />
+                          <Calendar className="size-3.5 text-orange-500 shrink-0" />
                           <span>
                             {formatDate(req.startDate)} – {formatDate(req.endDate)}
                           </span>
@@ -390,7 +390,7 @@ export function LeaveClient({
 
                       {/* Duration */}
                       <TableCell>
-                        <span className="font-mono text-xs font-black text-slate-900 dark:text-white">
+                        <span className="font-mono text-xs font-semibold text-slate-900 dark:text-white">
                           {req.duration || 1} {req.duration === 1 ? 'day' : 'days'}
                         </span>
                       </TableCell>
@@ -412,7 +412,7 @@ export function LeaveClient({
                               ? 'warning'
                               : 'destructive'
                           }
-                          className="font-bold text-[10px] px-2.5 py-0.5 rounded-md"
+                          className="font-bold text-[11px] px-2.5 py-0.5 rounded-sm"
                         >
                           {req.status}
                         </Badge>
@@ -464,7 +464,7 @@ export function LeaveClient({
       {/* 3B. Mobile Cards View (Zero Horizontal Scroll on Phone Screens) */}
       <div className="block md:hidden space-y-3">
         {filteredRequests.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-8 text-center text-slate-400">
+          <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-slate-400">
             <Clock className="size-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
             <p className="font-bold text-sm text-slate-700 dark:text-slate-300">
               No leave applications found
@@ -481,7 +481,7 @@ export function LeaveClient({
             return (
               <div
                 key={req.id}
-                className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-4 shadow-sm space-y-3 hover:border-[#F37021]/40 transition-all"
+                className="rounded-md border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-3 hover:border-orange-500/40 transition-all"
               >
                 {/* Header: Avatar, Name & Status */}
                 <div className="flex items-start justify-between gap-3">
@@ -491,7 +491,7 @@ export function LeaveClient({
                       <p className="font-bold text-xs text-slate-900 dark:text-white truncate">
                         {fullName || 'Staff Member'}
                       </p>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-[11px] text-slate-400 font-mono">
                         {req.employee?.employeeCode}
                       </span>
                     </div>
@@ -505,25 +505,25 @@ export function LeaveClient({
                         ? 'warning'
                         : 'destructive'
                     }
-                    className="shrink-0 text-[10px] font-bold px-2 py-0.5"
+                    className="shrink-0 text-[11px] font-bold px-2 py-0.5"
                   >
                     {req.status}
                   </Badge>
                 </div>
 
                 {/* Details Strip */}
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 space-y-1.5 text-xs">
+                <div className="p-2.5 rounded-md bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-800 dark:text-slate-200">
                       {req.leaveType?.name || 'Leave'}
                     </span>
-                    <span className="font-mono font-black text-[#F37021]">
+                    <span className="font-mono font-semibold text-orange-500">
                       {req.duration || 1} {req.duration === 1 ? 'day' : 'days'}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-[11px]">
-                    <Calendar className="size-3 text-[#F37021] shrink-0" />
+                    <Calendar className="size-3 text-orange-500 shrink-0" />
                     <span>
                       {formatDate(req.startDate)} – {formatDate(req.endDate)}
                     </span>
@@ -544,7 +544,7 @@ export function LeaveClient({
                       size="sm"
                       disabled={reviewingId === req.id}
                       onClick={() => handleReview(req.id, 'APPROVED')}
-                      className="flex-1 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                      className="flex-1 h-9 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
                     >
                       <Check className="size-3.5 mr-1" />
                       Approve
@@ -554,7 +554,7 @@ export function LeaveClient({
                       variant="outline"
                       disabled={reviewingId === req.id}
                       onClick={() => handleReview(req.id, 'REJECTED')}
-                      className="flex-1 h-9 rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 border-rose-500/30 font-bold text-xs"
+                      className="flex-1 h-9 rounded-md text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 border-rose-500/30 font-bold text-xs"
                     >
                       <X className="size-3.5 mr-1" />
                       Reject

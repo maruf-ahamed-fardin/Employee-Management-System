@@ -39,7 +39,7 @@ const ACCEPT_PATTERN = /\.(pdf|png|jpe?g|webp|docx?)$/i;
 
 const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 const selectClass =
-  'h-10 w-full appearance-none rounded-xl border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
 
 const formatSize = (bytes: number) =>
   bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -120,7 +120,7 @@ export function UploadDocumentModal({ employees, documentTypes, currentEmployeeI
 
   return (
     <>
-      <Button onClick={() => setOpen(true)} size={size} className="gap-2 shadow-md shadow-primary/25">
+      <Button onClick={() => setOpen(true)} size={size} className="gap-2 shadow-md">
         <UploadCloud className={size === 'sm' ? 'size-3.5' : 'size-4'} />
         Upload Document
       </Button>
@@ -137,7 +137,7 @@ export function UploadDocumentModal({ employees, documentTypes, currentEmployeeI
             </DialogHeader>
 
             {error && (
-              <div role="alert" className="flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+              <div role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                 <AlertCircle className="mt-0.5 size-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -157,7 +157,7 @@ export function UploadDocumentModal({ employees, documentTypes, currentEmployeeI
                   chooseFile(e.dataTransfer.files?.[0]);
                 }}
                 className={cn(
-                  'rounded-2xl border-2 border-dashed transition-colors',
+                  'rounded-md border-2 border-dashed transition-colors',
                   dragging ? 'border-primary bg-primary/10' : file ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-border bg-muted/20 hover:border-primary/50'
                 )}
               >
@@ -171,14 +171,14 @@ export function UploadDocumentModal({ employees, documentTypes, currentEmployeeI
                 />
                 {file ? (
                   <div className="flex items-center gap-3 p-4">
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                       <FileCheck2 className="size-5" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-foreground">{file.name}</p>
                       <p className="text-xs text-muted-foreground">{formatSize(file.size)}</p>
                     </div>
-                    <label htmlFor="doc-file-input" className="cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold text-brand-blue hover:bg-primary/10">
+                    <label htmlFor="doc-file-input" className="cursor-pointer rounded-sm px-2 py-1 text-xs font-semibold text-brand-blue hover:bg-primary/10">
                       Replace
                     </label>
                     <button
@@ -188,14 +188,14 @@ export function UploadDocumentModal({ employees, documentTypes, currentEmployeeI
                         if (inputRef.current) inputRef.current.value = '';
                       }}
                       aria-label="Remove file"
-                      className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      className="rounded-sm p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
                       <X className="size-4" />
                     </button>
                   </div>
                 ) : (
                   <label htmlFor="doc-file-input" className="flex cursor-pointer flex-col items-center px-4 py-7 text-center">
-                    <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-brand-blue">
+                    <div className="flex size-12 items-center justify-center rounded-md bg-primary/10 text-brand-blue">
                       <UploadCloud className="size-6" />
                     </div>
                     <span className="mt-3 text-sm font-semibold text-foreground">
@@ -274,7 +274,7 @@ export function UploadDocumentModal({ employees, documentTypes, currentEmployeeI
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-xl border bg-muted/20 p-3">
+              <label className="flex cursor-pointer items-start gap-3 rounded-md border bg-muted/20 p-3">
                 <input
                   type="checkbox"
                   checked={isSensitive}

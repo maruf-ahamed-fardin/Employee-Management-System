@@ -207,7 +207,7 @@ export function EmployeeForm({
               name="gender"
               value={formData.gender}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="MALE">Male</option>
               <option value="FEMALE">Female</option>
@@ -220,7 +220,7 @@ export function EmployeeForm({
               name="bloodGroup"
               value={formData.bloodGroup}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
                 <option key={bg} value={bg}>
@@ -246,7 +246,7 @@ export function EmployeeForm({
               value={formData.departmentId}
               onChange={handleChange}
               required
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {departments.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -262,7 +262,7 @@ export function EmployeeForm({
               value={formData.positionId}
               onChange={handleChange}
               required
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {positions.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -277,7 +277,7 @@ export function EmployeeForm({
               name="managerId"
               value={formData.managerId}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="">None (Self / Executive)</option>
               {managers.map((m) => (
@@ -304,7 +304,7 @@ export function EmployeeForm({
               name="employmentType"
               value={formData.employmentType}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="FULL_TIME">Full Time</option>
               <option value="PART_TIME">Part Time</option>
@@ -339,7 +339,7 @@ export function EmployeeForm({
               name="status"
               value={formData.status}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="ACTIVE">Active</option>
               <option value="PROBATION">Probation</option>

@@ -196,7 +196,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-6">
         {/* Brand header */}
         <div className="flex flex-col items-center justify-center text-center space-y-2">
-          <div className="p-3.5 rounded-2xl bg-card border border-border shadow-xl shadow-[#252175]/5 dark:shadow-black/40">
+          <div className="p-3.5 rounded-md bg-card border border-border shadow-md">
             <SeloraLogo size="lg" subtitle="EMS Enterprise" />
           </div>
           <p className="text-xs text-muted-foreground font-medium pt-1">
@@ -206,7 +206,7 @@ export default function LoginPage() {
 
         {/* Warning if Firebase env is missing */}
         {!hasFirebaseConfig && (
-          <div className="p-3 text-xs bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-700 dark:text-amber-400 flex items-start gap-2.5">
+          <div className="p-3 text-xs bg-amber-500/10 border border-amber-500/20 rounded-md text-amber-700 dark:text-amber-400 flex items-start gap-2.5">
             <ShieldAlert className="size-4 shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold">Firebase config missing</p>
@@ -217,17 +217,17 @@ export default function LoginPage() {
           </div>
         )}
 
-        <Card className="border-border shadow-xl bg-card">
+        <Card className="border-border shadow-md bg-card">
           <CardHeader className="pb-3">
             {/* Mode Tabs */}
-            <div className="flex rounded-xl p-1 bg-muted/60 mb-2 border border-border/50">
+            <div className="flex rounded-md p-1 bg-muted/60 mb-2 border border-border/50">
               <button
                 type="button"
                 onClick={() => {
                   setMode('signin');
                   setNeedsVerification(false);
                 }}
-                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-2 text-xs font-bold rounded-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === 'signin'
                     ? 'bg-card text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
@@ -242,7 +242,7 @@ export default function LoginPage() {
                   setMode('signup');
                   setNeedsVerification(false);
                 }}
-                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-2 text-xs font-bold rounded-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === 'signup'
                     ? 'bg-card text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
@@ -266,7 +266,7 @@ export default function LoginPage() {
           <CardContent className="space-y-4">
             {/* Verification Notice Banner */}
             {needsVerification && (
-              <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs space-y-2">
+              <div className="p-3 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs space-y-2">
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="size-4 shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
                   <div>
@@ -287,7 +287,7 @@ export default function LoginPage() {
                     Resend link
                   </Button>
                   {verificationSent && (
-                    <span className="text-[10px] text-blue-600 dark:text-blue-400 font-medium">
+                    <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
                       Link sent!
                     </span>
                   )}
@@ -366,7 +366,7 @@ export default function LoginPage() {
                   {mode === 'signin' && (
                     <Link
                       href="/forgot-password"
-                      className="text-[11px] font-semibold text-primary hover:text-[#f37021] dark:hover:text-[#fb923c] transition-colors hover:underline"
+                      className="text-[11px] font-semibold text-primary hover:text-orange-500 dark:hover:text-orange-400 transition-colors hover:underline"
                     >
                       Forgot password?
                     </Link>
@@ -403,8 +403,8 @@ export default function LoginPage() {
                       minLength={6}
                     />
                   </div>
-                  <div className="mt-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-border text-[11px] text-muted-foreground flex items-start gap-1.5">
-                    <AlertCircle className="size-3.5 text-[#f37021] shrink-0 mt-0.5" />
+                  <div className="mt-2.5 p-2 rounded-sm bg-slate-50 dark:bg-slate-800/40 border border-border text-[11px] text-muted-foreground flex items-start gap-1.5">
+                    <AlertCircle className="size-3.5 text-orange-500 shrink-0 mt-0.5" />
                     <span>
                       Self-service registration assigns the standard <strong>Employee</strong> role. Elevated permissions require an administrator.
                     </span>
@@ -428,41 +428,41 @@ export default function LoginPage() {
             {/* Quick Demo Logins for Testing */}
             <div className="pt-4 border-t border-border">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-2">
-                <Sparkles className="size-3 text-[#f37021]" />
+                <Sparkles className="size-3 text-orange-500" />
                 <span>Quick Demo Accounts</span>
               </div>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 <button
                   type="button"
                   onClick={() => fillDemo('superadmin@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
+                  className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">Super Admin</p>
-                  <p className="text-[10px] text-muted-foreground">Full system control</p>
+                  <p className="text-[11px] text-muted-foreground">Full system control</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('hr@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
+                  className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">HR Admin</p>
-                  <p className="text-[10px] text-muted-foreground">Staff & payroll</p>
+                  <p className="text-[11px] text-muted-foreground">Staff & payroll</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('manager@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
+                  className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">Manager</p>
-                  <p className="text-[10px] text-muted-foreground">Team approvals</p>
+                  <p className="text-[11px] text-muted-foreground">Team approvals</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('employee@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
+                  className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">Employee</p>
-                  <p className="text-[10px] text-muted-foreground">Self service & card</p>
+                  <p className="text-[11px] text-muted-foreground">Self service & card</p>
                 </button>
               </div>
             </div>

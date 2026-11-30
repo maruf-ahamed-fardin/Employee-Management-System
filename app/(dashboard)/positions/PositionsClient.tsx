@@ -50,14 +50,14 @@ const LEVELS = ['Intern', 'Junior', 'Mid-Level', 'Senior', 'Lead / Staff', 'Dire
 
 const LEVEL_STYLES: Record<string, string> = {
   Intern: 'bg-slate-500/10 text-slate-600 ring-slate-500/20 dark:text-slate-300',
-  Junior: 'bg-sky-500/10 text-sky-700 ring-sky-500/25 dark:text-sky-300',
+  Junior: 'bg-blue-500/10 text-blue-700 ring-blue-500/25 dark:text-blue-300',
   'Mid-Level': 'bg-primary/10 text-brand-blue ring-primary/25',
-  Senior: 'bg-violet-500/10 text-violet-700 ring-violet-500/25 dark:text-violet-300',
+  Senior: 'bg-indigo-500/10 text-indigo-700 ring-indigo-500/25 dark:text-indigo-300',
   'Lead / Staff': 'bg-amber-500/10 text-amber-700 ring-amber-500/25 dark:text-amber-300',
   'Director / Head': 'bg-brand-orange/10 text-brand-orange-hover ring-brand-orange/30 dark:text-brand-orange',
 };
 
-const DEPT_DOTS = ['bg-brand-blue', 'bg-emerald-400', 'bg-amber-400', 'bg-sky-400', 'bg-rose-400', 'bg-violet-400', 'bg-teal-400', 'bg-brand-orange'];
+const DEPT_DOTS = ['bg-brand-blue', 'bg-emerald-400', 'bg-amber-400', 'bg-blue-400', 'bg-rose-400', 'bg-indigo-400', 'bg-blue-400', 'bg-brand-orange'];
 
 type SortKey = 'title' | 'level' | 'salary' | 'headcount';
 interface StaffMember {
@@ -79,13 +79,13 @@ const isArchived = (p: PositionItem) => p.isActive === false;
 const sameTitle = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 const selectClass =
-  'h-10 w-full appearance-none rounded-xl border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
 
 function LevelBadge({ level }: { level: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset whitespace-nowrap',
+        'inline-flex items-center rounded-sm px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset whitespace-nowrap',
         LEVEL_STYLES[level] || LEVEL_STYLES['Mid-Level']
       )}
     >
@@ -117,7 +117,7 @@ function Headcount({ count, onClick }: { count: number; onClick?: () => void }) 
       type="button"
       onClick={onClick}
       title="View assigned staff"
-      className="-mx-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-brand-blue"
+      className="-mx-2 inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-brand-blue"
     >
       {content}
       <ChevronRight className="size-3 text-muted-foreground" />
@@ -424,7 +424,7 @@ export function PositionsClient({
 
   const emptyState = (
     <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
-      <div className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+      <div className="flex size-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
         {hasFilters ? <SearchX className="size-5" /> : showArchived ? <Archive className="size-5" /> : <Briefcase className="size-5" />}
       </div>
       <div>
@@ -462,20 +462,20 @@ export function PositionsClient({
       {/* Summary Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {statTiles.map(({ label, value, icon: Icon, tone }) => (
-          <div key={label} className="flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-[var(--shadow-panel)]">
-            <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl', tone)}>
+          <div key={label} className="flex items-center gap-3 rounded-md border bg-card p-4 shadow-[var(--shadow-panel)]">
+            <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-md', tone)}>
               <Icon className="size-5" />
             </div>
             <div className="min-w-0">
               <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-              <p className="text-xl font-black tracking-tight text-foreground tabular-nums">{value}</p>
+              <p className="text-xl font-semibold tracking-tight text-foreground tabular-nums">{value}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Filter and Actions Toolbar */}
-      <div className="rounded-2xl border bg-card p-3 shadow-[var(--shadow-panel)] space-y-3">
+      <div className="rounded-md border bg-card p-3 shadow-[var(--shadow-panel)] space-y-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
@@ -490,7 +490,7 @@ export function PositionsClient({
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <X className="size-3.5" />
               </button>
@@ -515,7 +515,7 @@ export function PositionsClient({
           </div>
 
           <div className="flex items-center gap-3 sm:ml-auto">
-            <div className="hidden md:flex items-center rounded-xl border bg-background p-1">
+            <div className="hidden md:flex items-center rounded-md border bg-background p-1">
               {([
                 { key: 'table', icon: List, label: 'List view' },
                 { key: 'grid', icon: LayoutGrid, label: 'Grid view' },
@@ -528,7 +528,7 @@ export function PositionsClient({
                   aria-pressed={view === key}
                   title={label}
                   className={cn(
-                    'rounded-lg p-1.5 transition-colors',
+                    'rounded-sm p-1.5 transition-colors',
                     view === key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                   )}
                 >
@@ -548,7 +548,7 @@ export function PositionsClient({
 
         {/* Seniority quick filters */}
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5 -mx-1 px-1">
-          <div className="flex shrink-0 items-center rounded-full border bg-background p-0.5">
+          <div className="flex shrink-0 items-center rounded-sm border bg-background p-0.5">
             {[
               { archived: false, label: 'Active', count: activePositions.length },
               { archived: true, label: 'Archived', count: archivedCount },
@@ -562,7 +562,7 @@ export function PositionsClient({
                 }}
                 aria-pressed={showArchived === archived}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors',
+                  'inline-flex items-center gap-1.5 rounded-sm px-3 py-1 text-xs font-semibold transition-colors',
                   showArchived === archived ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
@@ -581,7 +581,7 @@ export function PositionsClient({
                 onClick={() => setSelectedLevel(lvl)}
                 aria-pressed={active}
                 className={cn(
-                  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
+                  'inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-3 py-1 text-xs font-semibold transition-colors',
                   active
                     ? 'border-transparent bg-primary text-primary-foreground'
                     : 'border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground'
@@ -611,11 +611,11 @@ export function PositionsClient({
       </div>
 
       {filteredPositions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed bg-card">{emptyState}</div>
+        <div className="rounded-md border border-dashed bg-card">{emptyState}</div>
       ) : (
         <>
           {/* Table (desktop list view) */}
-          <div className={cn('rounded-2xl border bg-card overflow-hidden shadow-[var(--shadow-panel)]', view === 'table' ? 'hidden md:block' : 'hidden')}>
+          <div className={cn('rounded-md border bg-card overflow-hidden shadow-[var(--shadow-panel)]', view === 'table' ? 'hidden md:block' : 'hidden')}>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="border-b bg-muted/40">
@@ -639,7 +639,7 @@ export function PositionsClient({
                     <tr key={pos.id} className="group hover:bg-muted/30 transition-colors">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="size-9 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center text-brand-blue">
+                          <div className="size-9 shrink-0 rounded-md bg-primary/10 flex items-center justify-center text-brand-blue">
                             <Briefcase className="size-4" />
                           </div>
                           <span className={cn('font-semibold', isArchived(pos) ? 'text-muted-foreground' : 'text-foreground')}>
@@ -665,9 +665,9 @@ export function PositionsClient({
                             {formatCurrency(salaryOf(pos))}
                             <span className="ml-1 text-xs font-normal text-muted-foreground">/ mo</span>
                           </p>
-                          <div className="mt-1.5 h-1 rounded-full bg-muted">
+                          <div className="mt-1.5 h-1 rounded-sm bg-muted">
                             <div
-                              className="h-full rounded-full bg-emerald-500/70"
+                              className="h-full rounded-sm bg-emerald-500/70"
                               style={{ width: `${Math.max(6, (salaryOf(pos) / maxSalary) * 100)}%` }}
                             />
                           </div>
@@ -691,10 +691,10 @@ export function PositionsClient({
             {filteredPositions.map((pos) => (
               <div
                 key={pos.id}
-                className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-[var(--shadow-panel)] transition-colors hover:border-primary/40"
+                className="flex flex-col gap-4 rounded-md border bg-card p-4 shadow-[var(--shadow-panel)] transition-colors hover:border-primary/40"
               >
                 <div className="flex items-start gap-3">
-                  <div className="size-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center text-brand-blue">
+                  <div className="size-10 shrink-0 rounded-md bg-primary/10 flex items-center justify-center text-brand-blue">
                     <Briefcase className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -806,7 +806,7 @@ export function PositionsClient({
                         onClick={() => setForm({ ...form, level: lvl })}
                         aria-pressed={form.level === lvl}
                         className={cn(
-                          'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
+                          'rounded-sm border px-3 py-1.5 text-xs font-semibold transition-colors',
                           form.level === lvl
                             ? 'border-transparent bg-primary text-primary-foreground'
                             : 'border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground'
@@ -859,7 +859,7 @@ export function PositionsClient({
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-                  <span className="flex size-9 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+                  <span className="flex size-9 items-center justify-center rounded-md bg-destructive/10 text-destructive">
                     <AlertTriangle className="size-4" />
                   </span>
                   Delete position?
@@ -936,7 +936,7 @@ export function PositionsClient({
                     <li key={emp.id}>
                       <Link
                         href={`/employees/${emp.id}`}
-                        className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted"
+                        className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-muted"
                       >
                         <Avatar size="sm" src={emp.photoUrl} initials={`${emp.firstName[0] || ''}${emp.lastName[0] || ''}`} />
                         <div className="min-w-0 flex-1">
@@ -948,7 +948,7 @@ export function PositionsClient({
                           </p>
                         </div>
                         {emp.status !== 'ACTIVE' && (
-                          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          <span className="shrink-0 rounded-sm bg-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                             {emp.status}
                           </span>
                         )}

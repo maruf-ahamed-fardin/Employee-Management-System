@@ -45,7 +45,7 @@ interface LinearTaskModalProps {
 
 const STATUS_OPTIONS = [
   { id: 'TODO', label: 'To Do', color: 'text-slate-400', icon: Circle, bg: 'bg-slate-500/10' },
-  { id: 'IN_PROGRESS', label: 'In Progress', color: 'text-[#f37021]', icon: Clock, bg: 'bg-[#f37021]/15' },
+  { id: 'IN_PROGRESS', label: 'In Progress', color: 'text-orange-500', icon: Clock, bg: 'bg-orange-500/15' },
   { id: 'DONE', label: 'Completed', color: 'text-emerald-500', icon: CheckCircle2, bg: 'bg-emerald-500/15' },
 ];
 
@@ -184,19 +184,19 @@ export function LinearTaskModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         hideCloseButton
-        className="sm:max-w-2xl p-0 overflow-visible bg-[#0d121f] text-slate-100 border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-2xl rounded-2xl"
+        className="sm:max-w-2xl p-0 overflow-visible bg-slate-900 text-slate-100 border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] rounded-md"
       >
         <div onKeyDown={handleKeyDown} className="focus:outline-none">
         {/* Linear Header Bar */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/8 text-xs">
           <div className="flex items-center gap-2 text-muted-foreground">
-            <span className="flex size-5 items-center justify-center rounded-md bg-[#252175]/80 text-[#f37021] text-[10px] font-black ring-1 ring-white/15">
+            <span className="flex size-5 items-center justify-center rounded-sm bg-indigo-800/80 text-orange-500 text-[11px] font-semibold ring-1 ring-white/15">
               SX
             </span>
             <span className="text-slate-400 font-medium">SeloraX</span>
             <span className="text-white/20">/</span>
             <span className="text-slate-200 font-semibold flex items-center gap-1.5">
-              <Sparkles className="size-3 text-[#f37021]" />
+              <Sparkles className="size-3 text-orange-500" />
               New Task
             </span>
           </div>
@@ -207,7 +207,7 @@ export function LinearTaskModal({
             </span>
             <button
               onClick={() => onOpenChange(false)}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1 rounded-sm text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
             >
               <X className="size-4" />
             </button>
@@ -246,7 +246,7 @@ export function LinearTaskModal({
                 onClick={() =>
                   setActiveDropdown(activeDropdown === 'status' ? null : 'status')
                 }
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-medium transition-all border ${
                   activeDropdown === 'status'
                     ? 'border-primary bg-primary/20 text-white'
                     : 'border-white/10 bg-white/5 hover:bg-white/10 text-slate-300'
@@ -258,8 +258,8 @@ export function LinearTaskModal({
               </button>
 
               {activeDropdown === 'status' && (
-                <div className="absolute left-0 top-full mt-1.5 w-44 rounded-xl border border-white/15 bg-[#141b2d] shadow-2xl backdrop-blur-2xl z-50 p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="absolute left-0 top-full mt-1.5 w-44 rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100">
+                  <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Status
                   </div>
                   {STATUS_OPTIONS.map((opt) => (
@@ -270,7 +270,7 @@ export function LinearTaskModal({
                         setStatus(opt.id as any);
                         setActiveDropdown(null);
                       }}
-                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/10 text-slate-200 transition-colors text-left"
+                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-xs hover:bg-white/10 text-slate-200 transition-colors text-left"
                     >
                       <div className="flex items-center gap-2">
                         <opt.icon className={`size-3.5 ${opt.color}`} />
@@ -290,7 +290,7 @@ export function LinearTaskModal({
                 onClick={() =>
                   setActiveDropdown(activeDropdown === 'priority' ? null : 'priority')
                 }
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-medium transition-all border ${
                   activeDropdown === 'priority'
                     ? 'border-primary bg-primary/20 text-white'
                     : 'border-white/10 bg-white/5 hover:bg-white/10 text-slate-300'
@@ -299,19 +299,19 @@ export function LinearTaskModal({
                 {/* Linear Signal Bars icon */}
                 <span className="flex items-end gap-0.5 h-3">
                   <span
-                    className={`w-0.5 rounded-full ${
+                    className={`w-0.5 rounded-sm ${
                       selectedPriority.barCount >= 1 ? selectedPriority.color : 'bg-white/20'
                     }`}
                     style={{ height: '35%' }}
                   />
                   <span
-                    className={`w-0.5 rounded-full ${
+                    className={`w-0.5 rounded-sm ${
                       selectedPriority.barCount >= 2 ? selectedPriority.color : 'bg-white/20'
                     }`}
                     style={{ height: '70%' }}
                   />
                   <span
-                    className={`w-0.5 rounded-full ${
+                    className={`w-0.5 rounded-sm ${
                       selectedPriority.barCount >= 3 ? selectedPriority.color : 'bg-white/20'
                     }`}
                     style={{ height: '100%' }}
@@ -322,8 +322,8 @@ export function LinearTaskModal({
               </button>
 
               {activeDropdown === 'priority' && (
-                <div className="absolute left-0 top-full mt-1.5 w-44 rounded-xl border border-white/15 bg-[#141b2d] shadow-2xl backdrop-blur-2xl z-50 p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="absolute left-0 top-full mt-1.5 w-44 rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100">
+                  <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Priority
                   </div>
                   {PRIORITY_OPTIONS.map((opt) => (
@@ -334,7 +334,7 @@ export function LinearTaskModal({
                         setPriority(opt.id as any);
                         setActiveDropdown(null);
                       }}
-                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/10 text-slate-200 transition-colors text-left"
+                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-xs hover:bg-white/10 text-slate-200 transition-colors text-left"
                     >
                       <div className="flex items-center gap-2">
                         <span className={`size-2 rounded-full ${opt.color.replace('text-', 'bg-')}`} />
@@ -354,7 +354,7 @@ export function LinearTaskModal({
                 onClick={() =>
                   setActiveDropdown(activeDropdown === 'assignee' ? null : 'assignee')
                 }
-                className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                className={`flex items-center gap-2 px-2.5 py-1.5 rounded-sm text-xs font-medium transition-all border ${
                   activeDropdown === 'assignee'
                     ? 'border-primary bg-primary/20 text-white'
                     : 'border-white/10 bg-white/5 hover:bg-white/10 text-slate-300'
@@ -366,7 +366,7 @@ export function LinearTaskModal({
                       {selectedEmployee.photoUrl && (
                         <AvatarImage src={selectedEmployee.photoUrl} alt={selectedEmployee.firstName} />
                       )}
-                      <AvatarFallback className="bg-[#252175] text-[#f37021] text-[9px] font-bold">
+                      <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
                         {getInitials(selectedEmployee.firstName, selectedEmployee.lastName)}
                       </AvatarFallback>
                     </Avatar>
@@ -384,7 +384,7 @@ export function LinearTaskModal({
               </button>
 
               {activeDropdown === 'assignee' && (
-                <div className="absolute left-0 top-full mt-1.5 w-64 max-w-[calc(100vw-3.5rem)] rounded-xl border border-white/15 bg-[#141b2d] shadow-2xl backdrop-blur-2xl z-50 p-2 space-y-1.5 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute left-0 top-full mt-1.5 w-64 max-w-[calc(100vw-3.5rem)] rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-2 space-y-1.5 animate-in fade-in zoom-in-95 duration-100">
                   <div className="relative">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3 text-slate-400" />
                     <input
@@ -392,7 +392,7 @@ export function LinearTaskModal({
                       placeholder="Search member or department..."
                       value={assigneeSearch}
                       onChange={(e) => setAssigneeSearch(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-2.5 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-primary"
+                      className="w-full bg-white/5 border border-white/10 rounded-sm pl-8 pr-2.5 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-primary"
                     />
                   </div>
 
@@ -405,14 +405,14 @@ export function LinearTaskModal({
                           setEmployeeId(emp.id);
                           setActiveDropdown(null);
                         }}
-                        className={`w-full flex items-center justify-between p-2 rounded-lg text-xs transition-colors ${
+                        className={`w-full flex items-center justify-between p-2 rounded-sm text-xs transition-colors ${
                           employeeId === emp.id ? 'bg-primary/25 text-white' : 'hover:bg-white/10 text-slate-200'
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <Avatar className="size-5 shrink-0 ring-1 ring-white/15">
                             {emp.photoUrl && <AvatarImage src={emp.photoUrl} alt={emp.firstName} />}
-                            <AvatarFallback className="bg-[#252175] text-[#f37021] text-[9px] font-bold">
+                            <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
                               {getInitials(emp.firstName, emp.lastName)}
                             </AvatarFallback>
                           </Avatar>
@@ -420,7 +420,7 @@ export function LinearTaskModal({
                             <p className="font-semibold truncate">
                               {emp.firstName} {emp.lastName}
                             </p>
-                            <p className="text-[10px] text-slate-400 truncate">
+                            <p className="text-[11px] text-slate-400 truncate">
                               {emp.departmentName || 'Staff'} · {emp.employeeCode}
                             </p>
                           </div>
@@ -438,7 +438,7 @@ export function LinearTaskModal({
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'date' ? null : 'date')}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-medium transition-all border ${
                   activeDropdown === 'date'
                     ? 'border-primary bg-primary/20 text-white'
                     : 'border-white/10 bg-white/5 hover:bg-white/10 text-slate-300'
@@ -452,8 +452,8 @@ export function LinearTaskModal({
               </button>
 
               {activeDropdown === 'date' && (
-                <div className="absolute left-0 top-full mt-1.5 w-52 max-w-[calc(100vw-3.5rem)] rounded-xl border border-white/15 bg-[#141b2d] shadow-2xl backdrop-blur-2xl z-50 p-2.5 space-y-2 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="absolute left-0 top-full mt-1.5 w-52 max-w-[calc(100vw-3.5rem)] rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-2.5 space-y-2 animate-in fade-in zoom-in-95 duration-100">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Set Due Date
                   </div>
                   <input
@@ -463,7 +463,7 @@ export function LinearTaskModal({
                       setDueDate(e.target.value);
                       setActiveDropdown(null);
                     }}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full bg-white/5 border border-white/10 rounded-sm px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                   {dueDate && (
                     <button
@@ -486,7 +486,7 @@ export function LinearTaskModal({
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'category' ? null : 'category')}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-medium transition-all border ${
                   activeDropdown === 'category'
                     ? 'border-primary bg-primary/20 text-white'
                     : 'border-white/10 bg-white/5 hover:bg-white/10 text-slate-300'
@@ -498,8 +498,8 @@ export function LinearTaskModal({
               </button>
 
               {activeDropdown === 'category' && (
-                <div className="absolute left-0 top-full mt-1.5 w-48 max-w-[calc(100vw-3.5rem)] rounded-xl border border-white/15 bg-[#141b2d] shadow-2xl backdrop-blur-2xl z-50 p-2 space-y-1.5 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="absolute left-0 top-full mt-1.5 w-48 max-w-[calc(100vw-3.5rem)] rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-2 space-y-1.5 animate-in fade-in zoom-in-95 duration-100">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Category Tag
                   </div>
                   <input
@@ -507,7 +507,7 @@ export function LinearTaskModal({
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                     placeholder="Custom category..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full bg-white/5 border border-white/10 rounded-sm px-2 py-1 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                   <div className="flex flex-wrap gap-1 pt-1">
                     {QUICK_CATEGORIES.map((cat) => (
@@ -518,7 +518,7 @@ export function LinearTaskModal({
                           setCategory(cat);
                           setActiveDropdown(null);
                         }}
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded-md transition-colors ${
+                        className={`text-[11px] font-mono px-2 py-0.5 rounded-sm transition-colors ${
                           category === cat ? 'bg-primary text-white' : 'bg-white/5 hover:bg-white/10 text-slate-300'
                         }`}
                       >
@@ -533,14 +533,14 @@ export function LinearTaskModal({
         </div>
 
         {/* Linear Bottom Footer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-white/8 bg-[#090e18]/80 rounded-b-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-white/8 bg-slate-950/80 rounded-b-md">
           {/* Create More toggle */}
           <label className="flex items-center gap-2 cursor-pointer select-none text-xs text-slate-400 hover:text-slate-200 transition-colors">
             <input
               type="checkbox"
               checked={createMore}
               onChange={(e) => setCreateMore(e.target.checked)}
-              className="rounded bg-white/10 border-white/20 text-[#252175] focus:ring-0 focus:ring-offset-0 size-3.5"
+              className="rounded bg-white/10 border-white/20 text-indigo-800 focus:ring-0 focus:ring-offset-0 size-3.5"
             />
             <span>Create more</span>
           </label>
@@ -550,7 +550,7 @@ export function LinearTaskModal({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
             >
               Cancel
             </button>
@@ -559,10 +559,10 @@ export function LinearTaskModal({
               type="button"
               disabled={isSubmitting || !title.trim()}
               onClick={() => handleSubmit()}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#252175] via-[#352f9c] to-[#4338ca] hover:from-[#1e1a5f] hover:to-[#3730a3] text-white shadow-lg shadow-[#252175]/40 ring-1 ring-white/15 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold bg-indigo-800 hover:bg-indigo-900 text-white shadow-lg ring-1 ring-white/15 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               <span>{isSubmitting ? 'Creating...' : 'Create Task'}</span>
-              <kbd className="hidden sm:inline-block rounded bg-white/20 px-1.5 py-0.2 text-[10px] font-mono text-white/90">
+              <kbd className="hidden sm:inline-block rounded bg-white/20 px-1.5 py-0.2 text-[11px] font-mono text-white/90">
                 ↵
               </kbd>
             </button>

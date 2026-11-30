@@ -75,14 +75,14 @@ export default async function AuditLogDetailPage({
       </nav>
 
       {/* Header Card */}
-      <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm space-y-4">
+      <div className="rounded-md border border-border/80 bg-card p-6 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-primary/10 px-2.5 py-1 text-sm font-mono font-bold text-primary">
+              <span className="rounded-sm bg-primary/10 px-2.5 py-1 text-sm font-mono font-bold text-primary">
                 {log.action}
               </span>
-              <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold uppercase text-muted-foreground">
+              <span className="rounded-sm bg-secondary px-2.5 py-0.5 text-xs font-semibold uppercase text-muted-foreground">
                 {log.entityType}
               </span>
             </div>
@@ -134,7 +134,7 @@ export default async function AuditLogDetailPage({
       </div>
 
       {/* Field-by-Field Diff Comparison */}
-      <div className="rounded-3xl border border-border/80 bg-card overflow-hidden shadow-sm">
+      <div className="rounded-md border border-border/80 bg-card overflow-hidden shadow-sm">
         <div className="border-b border-border/60 bg-muted/40 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Layers className="size-4 text-primary" />
@@ -166,12 +166,12 @@ export default async function AuditLogDetailPage({
                   <div className="font-mono text-xs font-bold text-foreground">
                     {key}
                     {isChanged && (
-                      <span className="ml-1.5 inline-block size-1.5 rounded-full bg-[#F37021]" />
+                      <span className="ml-1.5 inline-block size-1.5 rounded-full bg-orange-500" />
                     )}
                   </div>
 
                   {/* Before */}
-                  <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-2.5 font-mono text-xs text-rose-700 dark:text-rose-300 overflow-x-auto">
+                  <div className="rounded-md border border-rose-500/20 bg-rose-500/5 p-2.5 font-mono text-xs text-rose-700 dark:text-rose-300 overflow-x-auto">
                     {beforeVal !== undefined ? (
                       typeof beforeVal === 'object' ? (
                         JSON.stringify(beforeVal)
@@ -186,7 +186,7 @@ export default async function AuditLogDetailPage({
                   <ArrowRight className="hidden md:block size-4 text-muted-foreground mx-auto" />
 
                   {/* After */}
-                  <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-2.5 font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
+                  <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-2.5 font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
                     {afterVal !== undefined ? (
                       typeof afterVal === 'object' ? (
                         JSON.stringify(afterVal)
@@ -206,16 +206,16 @@ export default async function AuditLogDetailPage({
 
       {/* Raw JSON Payloads */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-border/80 bg-card p-4 space-y-2">
+        <div className="rounded-md border border-border/80 bg-card p-4 space-y-2">
           <p className="text-xs font-bold text-rose-600 dark:text-rose-400">Raw Before Snapshot</p>
-          <pre className="p-3 rounded-xl bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
+          <pre className="p-3 rounded-md bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
             {JSON.stringify(beforeObj, null, 2) || '// null (creation event)'}
           </pre>
         </div>
 
-        <div className="rounded-2xl border border-border/80 bg-card p-4 space-y-2">
+        <div className="rounded-md border border-border/80 bg-card p-4 space-y-2">
           <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Raw After Snapshot</p>
-          <pre className="p-3 rounded-xl bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
+          <pre className="p-3 rounded-md bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
             {JSON.stringify(afterObj, null, 2) || '// null (deletion event)'}
           </pre>
         </div>

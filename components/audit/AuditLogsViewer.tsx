@@ -37,7 +37,7 @@ export interface AuditItem {
 const ENTITY_BADGES: Record<string, string> = {
   employee: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20',
   leave: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20',
-  department: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20',
+  department: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20',
   role: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
   user: 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/20',
 };
@@ -91,7 +91,7 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
   return (
     <div className="space-y-5">
       {/* Search & Filter Bar */}
-      <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-xs space-y-3">
+      <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
@@ -108,7 +108,7 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
               <button
                 key={ent}
                 onClick={() => setEntityFilter(ent)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`px-3 py-1.5 rounded-sm text-xs font-semibold whitespace-nowrap transition-all ${
                   entityFilter === ent
                     ? 'bg-primary text-primary-foreground shadow-xs'
                     : 'bg-secondary/70 text-muted-foreground hover:bg-secondary hover:text-foreground'
@@ -122,7 +122,7 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
       </div>
 
       {/* Audit Log Entries List */}
-      <div className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs">
+      <div className="overflow-hidden rounded-md border border-border/80 bg-card shadow-xs">
         <div className="border-b border-border/60 bg-muted/40 px-5 py-3 flex items-center justify-between text-xs text-muted-foreground font-semibold">
           <div className="flex items-center gap-2">
             <ShieldCheck className="size-4 text-primary" />
@@ -152,7 +152,7 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
                   className="group relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 sm:px-6 hover:bg-muted/30 transition-colors"
                 >
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground font-bold text-xs">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground font-bold text-xs">
                       {log.actor.name.charAt(0).toUpperCase()}
                     </span>
 
@@ -160,11 +160,11 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-bold text-sm text-foreground">{log.actor.name}</span>
                         <span className="text-xs text-muted-foreground font-medium">performed</span>
-                        <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-mono font-bold text-primary">
+                        <span className="rounded-sm bg-primary/10 px-2 py-0.5 text-xs font-mono font-bold text-primary">
                           {log.action}
                         </span>
                         <span
-                          className={`rounded-full border px-2 py-0.2 text-[11px] font-semibold ${badgeClass}`}
+                          className={`rounded-sm border px-2 py-0.2 text-[11px] font-semibold ${badgeClass}`}
                         >
                           {log.entityType}
                         </span>

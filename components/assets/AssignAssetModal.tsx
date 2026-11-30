@@ -77,7 +77,7 @@ export function AssignAssetModal({
       <DialogContent className="max-w-md bg-slate-900 border-slate-800 text-slate-100">
         <DialogHeader>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <div className="w-10 h-10 rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Laptop className="w-5 h-5" />
             </div>
             <div>
@@ -90,7 +90,7 @@ export function AssignAssetModal({
         </DialogHeader>
 
         {/* Asset Brief */}
-        <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs space-y-1.5">
+        <div className="p-3 rounded-md bg-slate-950/70 border border-slate-800 text-xs space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-white">{asset.name}</span>
             <span className="font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded text-[11px]">
@@ -99,14 +99,14 @@ export function AssignAssetModal({
           </div>
           {asset.model && <p className="text-slate-400">{asset.model}</p>}
           {asset.serialNumber && (
-            <p className="text-slate-500 font-mono text-[10px]">SN: {asset.serialNumber}</p>
+            <p className="text-slate-500 font-mono text-[11px]">SN: {asset.serialNumber}</p>
           )}
         </div>
 
         <form onSubmit={handleAssign} className="space-y-4 pt-1">
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-              Select Assignee (Employee) <span className="text-red-400">*</span>
+              Select Assignee (Employee) <span className="text-rose-400">*</span>
             </label>
             <div className="relative">
               <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -114,7 +114,7 @@ export function AssignAssetModal({
                 value={employeeId}
                 onChange={(e) => setEmployeeId(e.target.value)}
                 required
-                className="w-full h-11 pl-9 pr-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500"
+                className="w-full h-11 pl-9 pr-3 rounded-sm bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500"
               >
                 {employees.map((emp) => (
                   <option key={emp.id} value={emp.id}>
@@ -125,7 +125,7 @@ export function AssignAssetModal({
             </div>
           </div>
 
-          <div className="p-3 rounded-lg bg-indigo-500/5 border border-indigo-500/10 flex items-start gap-2.5 text-slate-400 text-xs">
+          <div className="p-3 rounded-sm bg-indigo-500/5 border border-indigo-500/10 flex items-start gap-2.5 text-slate-400 text-xs">
             <AlertCircle className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
             <p>
               Once assigned, this asset will automatically reflect in the employee's personal profile and audit log.
@@ -144,7 +144,7 @@ export function AssignAssetModal({
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 text-xs"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg text-xs"
             >
               {submitting ? 'Assigning...' : 'Confirm Handover'}
             </Button>

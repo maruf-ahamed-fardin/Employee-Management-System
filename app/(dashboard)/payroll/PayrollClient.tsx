@@ -83,11 +83,11 @@ export function PayrollClient({
           <CardContent className="p-5 flex items-center justify-between">
             <div>
               <span className="text-xs font-semibold text-slate-400 uppercase">Total Payroll</span>
-              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+              <p className="text-2xl font-semibold text-slate-900 dark:text-white mt-1">
                 {formatCurrency(summary.totalPayroll || 0)}
               </p>
             </div>
-            <span className="p-3 rounded-2xl bg-primary/10 text-primary">
+            <span className="p-3 rounded-md bg-primary/10 text-primary">
               <DollarSign className="size-6" />
             </span>
           </CardContent>
@@ -97,11 +97,11 @@ export function PayrollClient({
           <CardContent className="p-5 flex items-center justify-between">
             <div>
               <span className="text-xs font-semibold text-slate-400 uppercase">Paid Out</span>
-              <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">
+              <p className="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
                 {formatCurrency(summary.paidAmount || 0)}
               </p>
             </div>
-            <span className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <span className="p-3 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="size-6" />
             </span>
           </CardContent>
@@ -111,11 +111,11 @@ export function PayrollClient({
           <CardContent className="p-5 flex items-center justify-between">
             <div>
               <span className="text-xs font-semibold text-slate-400 uppercase">Pending Approval</span>
-              <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">
+              <p className="text-2xl font-semibold text-amber-600 dark:text-amber-400 mt-1">
                 {formatCurrency(summary.pendingAmount || 0)}
               </p>
             </div>
-            <span className="p-3 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <span className="p-3 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400">
               <Clock className="size-6" />
             </span>
           </CardContent>
@@ -125,11 +125,11 @@ export function PayrollClient({
           <CardContent className="p-5 flex items-center justify-between">
             <div>
               <span className="text-xs font-semibold text-slate-400 uppercase">Headcount</span>
-              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+              <p className="text-2xl font-semibold text-slate-900 dark:text-white mt-1">
                 {summary.employeeCount || 0} Staff
               </p>
             </div>
-            <span className="p-3 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+            <span className="p-3 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
               <Users className="size-6" />
             </span>
           </CardContent>
@@ -137,7 +137,7 @@ export function PayrollClient({
       </div>
 
       {/* 2. Controls Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900/60 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900/60 p-3 rounded-md border border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center gap-2">
           <select
             value={month}
@@ -146,7 +146,7 @@ export function PayrollClient({
               setMonth(m);
               fetchPayroll(m, year);
             }}
-            className="h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200"
+            className="h-9 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200"
           >
             {[
               'January', 'February', 'March', 'April', 'May', 'June',
@@ -165,7 +165,7 @@ export function PayrollClient({
               setYear(y);
               fetchPayroll(month, y);
             }}
-            className="h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200"
+            className="h-9 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200"
           >
             {[2025, 2026, 2027].map((y) => (
               <option key={y} value={y}>
@@ -182,7 +182,7 @@ export function PayrollClient({
       </div>
 
       {/* 3. Payroll Records Table */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-md border border-slate-200/80 bg-white overflow-hidden shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <Table>
           <TableHeader>
             <TableRow>
@@ -217,7 +217,7 @@ export function PayrollClient({
                           <p className="font-bold text-slate-900 dark:text-white text-xs">
                             {fullName || 'Staff Member'}
                           </p>
-                          <p className="font-mono text-[10px] text-slate-400">
+                          <p className="font-mono text-[11px] text-slate-400">
                             {r.employee?.employeeCode}
                           </p>
                         </div>
@@ -235,7 +235,7 @@ export function PayrollClient({
                     <TableCell className="text-xs font-semibold text-rose-500">
                       -{formatCurrency(r.deductions)}
                     </TableCell>
-                    <TableCell className="text-xs font-extrabold text-primary">
+                    <TableCell className="text-xs font-semibold text-primary">
                       {formatCurrency(r.netSalary)}
                     </TableCell>
                     <TableCell>

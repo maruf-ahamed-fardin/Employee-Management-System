@@ -88,14 +88,14 @@ export function DialogContent({
       {/* Modal Dialog */}
       <div
         className={cn(
-          'relative z-50 w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:rounded-2xl',
+          'relative z-50 w-full max-w-lg rounded-md border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-800 dark:bg-slate-900 sm:rounded-md',
           className
         )}
       >
         {!hideCloseButton && (
           <button
             onClick={() => context.onOpenChange(false)}
-            className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="absolute right-4 top-4 rounded-sm p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="size-4" />
             <span className="sr-only">Close</span>

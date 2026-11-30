@@ -45,7 +45,7 @@ export function EmployeeDocuments({
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Employee Documents</h2>
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Employee Documents</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Contracts, IDs, certificates, and confidential compliance records
           </p>
@@ -72,17 +72,17 @@ export function EmployeeDocuments({
               <CardContent className="p-4 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="p-2 rounded-xl bg-primary/10 text-brand-blue">
+                    <span className="p-2 rounded-md bg-primary/10 text-brand-blue">
                       <FileText className="size-5" />
                     </span>
                     <div className="flex items-center gap-1.5">
                       {doc.isSensitive && (
-                        <Badge variant="destructive" className="text-[10px]">
+                        <Badge variant="destructive" className="text-[11px]">
                           <ShieldCheck className="size-2.5 mr-0.5" />
                           Confidential
                         </Badge>
                       )}
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge variant="secondary" className="text-[11px]">
                         {doc.documentTypeRef?.name || doc.documentType}
                       </Badge>
                     </div>
@@ -106,7 +106,7 @@ export function EmployeeDocuments({
                   {doc.hasFile ? (
                     <a
                       href={`/api/documents/${doc.id}/file?download=1`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-[#f37021] dark:hover:text-[#fb923c] hover:underline transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-orange-500 dark:hover:text-orange-400 hover:underline transition-colors"
                     >
                       <Download className="size-3" />
                       Download
@@ -121,7 +121,7 @@ export function EmployeeDocuments({
                     <button
                       onClick={() => handleDelete(doc.id, doc.title)}
                       aria-label={`Delete ${doc.title}`}
-                      className="p-1 text-slate-400 hover:text-red-500 cursor-pointer"
+                      className="p-1 text-slate-400 hover:text-rose-500 cursor-pointer"
                     >
                       <Trash2 className="size-3.5" />
                     </button>

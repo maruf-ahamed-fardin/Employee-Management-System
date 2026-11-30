@@ -181,7 +181,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
       {/* Header with Navigation to Security */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             My Employee Profile
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -201,7 +201,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
       <div className="flex items-center gap-2 border-b border-border pb-3">
         <button
           onClick={() => setActiveTab('details')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'details'
               ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
               : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
@@ -213,7 +213,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
 
         <button
           onClick={() => setActiveTab('card')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'card'
               ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
               : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
@@ -228,9 +228,9 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
       {activeTab === 'details' && (
         <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6">
           {/* Read-only Job Meta Card */}
-          <aside className="rounded-3xl border border-border/80 bg-card p-6 shadow-xs space-y-5 h-fit">
+          <aside className="rounded-md border border-border/80 bg-card p-6 shadow-xs space-y-5 h-fit">
             <div>
-              <div className="size-16 rounded-2xl bg-[#252175] text-[#F37021] font-bold text-xl flex items-center justify-center mb-3 ring-4 ring-card shadow-sm">
+              <div className="size-16 rounded-md bg-indigo-800 text-orange-500 font-bold text-xl flex items-center justify-center mb-3 ring-4 ring-card shadow-sm">
                 {data.fullName.slice(0, 2).toUpperCase()}
               </div>
               <h2 className="text-lg font-bold text-foreground">{data.fullName}</h2>
@@ -272,7 +272,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
           {/* Editable Personal Form */}
           <form
             onSubmit={handleSaveDetails}
-            className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6"
+            className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6"
           >
             <div>
               <h2 className="text-base font-bold text-foreground">Contact & Identity</h2>
@@ -297,7 +297,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                 <select
                   value={bloodGroup}
                   onChange={(e) => setBloodGroup(e.target.value)}
-                  className="w-full h-10 px-3 rounded-md border border-input bg-background text-xs text-foreground focus:outline-none"
+                  className="w-full h-10 px-3 rounded-sm border border-input bg-background text-xs text-foreground focus:outline-none"
                 >
                   {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
                     <option key={bg} value={bg}>
@@ -384,7 +384,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
           {/* Card Form */}
           <form
             onSubmit={handleSaveCard}
-            className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6"
+            className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6"
           >
             <div>
               <h2 className="text-base font-bold text-foreground">Digital Card Customization</h2>
@@ -403,7 +403,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                   className="h-10 text-xs"
                   maxLength={140}
                 />
-                <span className="text-[10px] text-muted-foreground">Maximum 140 characters</span>
+                <span className="text-[11px] text-muted-foreground">Maximum 140 characters</span>
               </div>
 
               <div className="space-y-1.5">
@@ -416,7 +416,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                 />
               </div>
 
-              <div className="flex items-center gap-3 p-3 rounded-2xl border border-border/80 bg-secondary/30">
+              <div className="flex items-center gap-3 p-3 rounded-md border border-border/80 bg-secondary/30">
                 <input
                   type="checkbox"
                   id="showPersonalPhone"
@@ -458,7 +458,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
               </div>
 
               {links.length === 0 ? (
-                <p className="text-xs text-muted-foreground italic py-3 text-center border border-dashed border-border rounded-xl">
+                <p className="text-xs text-muted-foreground italic py-3 text-center border border-dashed border-border rounded-md">
                   No links added yet. Click &quot;Add Link&quot; above to connect your LinkedIn or GitHub.
                 </p>
               ) : (
@@ -468,7 +468,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                       <select
                         value={link.kind}
                         onChange={(e) => handleUpdateLink(idx, 'kind', e.target.value)}
-                        className="h-9 px-2.5 rounded-lg border border-input bg-background text-xs font-semibold text-foreground focus:outline-none"
+                        className="h-9 px-2.5 rounded-sm border border-input bg-background text-xs font-semibold text-foreground focus:outline-none"
                       >
                         <option value="LINKEDIN">LinkedIn</option>
                         <option value="GITHUB">GitHub</option>

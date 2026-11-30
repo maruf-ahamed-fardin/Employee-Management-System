@@ -86,7 +86,7 @@ export function SubmitExpenseModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-card border-border shadow-2xl">
+      <DialogContent className="sm:max-w-md bg-card border-border shadow-lg">
         <DialogHeader>
           <div className="flex items-center gap-2 text-primary mb-1">
             <Receipt className="size-5" />
@@ -108,7 +108,7 @@ export function SubmitExpenseModal({
               value={employeeId}
               onChange={(e) => setEmployeeId(e.target.value)}
               required
-              className="mt-1 w-full h-10 rounded-xl border border-border bg-background px-3 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full h-10 rounded-md border border-border bg-background px-3 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -152,7 +152,7 @@ export function SubmitExpenseModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1 w-full h-10 rounded-xl border border-border bg-background px-3 text-xs"
+                className="mt-1 w-full h-10 rounded-md border border-border bg-background px-3 text-xs"
               >
                 <option value="TRAVEL">✈️ Travel & Commute</option>
                 <option value="MEALS">🍽️ Client / Team Meals</option>
@@ -178,7 +178,7 @@ export function SubmitExpenseModal({
                 onChange={(e) => setReceiptName(e.target.value)}
                 className="text-xs flex-1 font-mono"
               />
-              <span className="text-[11px] text-muted-foreground bg-secondary px-2 py-2 rounded-lg shrink-0">
+              <span className="text-[11px] text-muted-foreground bg-secondary px-2 py-2 rounded-sm shrink-0">
                 PDF / JPG
               </span>
             </div>
@@ -192,7 +192,7 @@ export function SubmitExpenseModal({
               placeholder="Provide context on why this business expense was incurred..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-border bg-background p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full rounded-md border border-border bg-background p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
             />
           </div>
 

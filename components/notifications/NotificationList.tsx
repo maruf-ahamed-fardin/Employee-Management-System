@@ -59,7 +59,7 @@ export function NotificationList({
         return <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />;
       case 'WARNING':
       case 'ALERT':
-        return <AlertTriangle className="size-4 text-[#F37021]" />;
+        return <AlertTriangle className="size-4 text-orange-500" />;
       case 'INFO':
       default:
         return <Info className="size-4 text-primary" />;
@@ -75,14 +75,14 @@ export function NotificationList({
               !item.isRead ? 'bg-primary/5 dark:bg-primary/10' : 'hover:bg-muted/40'
             } ${compact ? 'py-3 px-3.5' : 'sm:px-5 sm:py-4'}`}
           >
-            <div className="size-8 rounded-xl bg-accent flex items-center justify-center shrink-0 mt-0.5">
+            <div className="size-8 rounded-md bg-accent flex items-center justify-center shrink-0 mt-0.5">
               {getTypeIcon(item.type)}
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-bold text-foreground truncate">{item.title}</p>
-                <span className="text-[10px] text-muted-foreground shrink-0 font-medium">
+                <span className="text-[11px] text-muted-foreground shrink-0 font-medium">
                   {timeAgo(item.createdAt)}
                 </span>
               </div>
@@ -101,7 +101,7 @@ export function NotificationList({
 
             {!item.isRead && (
               <span
-                className="size-2 rounded-full bg-[#F37021] shrink-0 mt-1.5 ring-2 ring-card"
+                className="size-2 rounded-full bg-orange-500 shrink-0 mt-1.5 ring-2 ring-card"
                 title="Unread notification"
               />
             )}

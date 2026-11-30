@@ -57,7 +57,7 @@ export default async function NotificationsPage({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Notifications Center
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -74,7 +74,7 @@ export default async function NotificationsPage({
       <nav aria-label="Views" className="flex items-center gap-2">
         <Link
           href="/notifications"
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`px-4 py-2 rounded-md text-xs font-bold transition-all ${
             !isUnreadOnly
               ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
               : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
@@ -84,7 +84,7 @@ export default async function NotificationsPage({
         </Link>
         <Link
           href="/notifications?unread=true"
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold transition-all ${
             isUnreadOnly
               ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
               : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
@@ -93,8 +93,8 @@ export default async function NotificationsPage({
           <span>Unread Only</span>
           {unreadCount > 0 && (
             <span
-              className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                isUnreadOnly ? 'bg-white/20 text-white' : 'bg-[#F37021] text-white'
+              className={`rounded-sm px-1.5 py-0.2 text-[11px] font-bold ${
+                isUnreadOnly ? 'bg-white/20 text-white' : 'bg-orange-500 text-white'
               }`}
             >
               {unreadCount}
@@ -104,7 +104,7 @@ export default async function NotificationsPage({
       </nav>
 
       {/* List Container */}
-      <section className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs">
+      <section className="overflow-hidden rounded-md border border-border/80 bg-card shadow-xs">
         <NotificationList items={formattedItems} />
       </section>
     </div>

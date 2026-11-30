@@ -113,11 +113,11 @@ const TIMEZONES = [
   'UTC',
 ];
 
-const cardClass = 'rounded-2xl border bg-card shadow-[var(--shadow-panel)]';
+const cardClass = 'rounded-md border bg-card shadow-[var(--shadow-panel)]';
 const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 const hintClass = 'mt-1.5 text-[11px] leading-snug text-muted-foreground';
 const selectClass =
-  'h-10 w-full appearance-none rounded-xl border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
 
 const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
 const toClock = (minutes: number) => {
@@ -149,7 +149,7 @@ function SectionCard({
     <section className={cardClass}>
       <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-brand-blue">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-brand-blue">
             <Icon className="size-5" />
           </div>
           <div>
@@ -168,7 +168,7 @@ function SectionCard({
 /** Footer shown under a form: tells the user whether there is anything to save. */
 function SaveBar({ dirty, saving, onReset, label }: { dirty: boolean; saving: boolean; onReset: () => void; label: string }) {
   return (
-    <div className="flex flex-col gap-3 rounded-b-2xl border-t bg-muted/30 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div className="flex flex-col gap-3 rounded-b-md border-t bg-muted/30 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <p className={cn('flex items-center gap-2 text-xs font-medium', dirty ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground')}>
         <span className={cn('size-1.5 rounded-full', dirty ? 'bg-amber-500' : 'bg-emerald-500')} />
         {dirty ? 'You have unsaved changes' : 'All changes saved'}
@@ -374,18 +374,16 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Hero header */}
-      <div className="relative isolate rounded-3xl border bg-card shadow-[var(--shadow-card)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl">
+      <div className="relative isolate rounded-md border bg-card shadow-[var(--shadow-card)]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-md">
           <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'var(--brand-gradient)' }} />
-          <div className="absolute -right-20 -top-28 size-72 rounded-full bg-primary/20 blur-3xl" />
-          <div className="absolute -bottom-32 left-1/4 size-64 rounded-full bg-brand-orange/10 blur-3xl" />
         </div>
         <div className="p-5 sm:p-7">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+          <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
             <Settings2 className="size-3" />
             Administration
           </span>
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-foreground sm:text-3xl">Settings</h1>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Settings</h1>
           <p className="mt-1 text-sm text-muted-foreground">Company profile, attendance policy, holidays and system administration.</p>
         </div>
       </div>
@@ -403,8 +401,8 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 onClick={() => selectTab(key)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  active ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  'flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  active ? 'bg-primary text-primary-foreground shadow-md' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >
                 <Icon className="size-4 shrink-0" />
@@ -431,7 +429,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 footer={<SaveBar dirty={orgDirty} saving={savingOrg} onReset={() => { setOrg(savedOrg); setOrgError(''); }} label="Save Profile" />}
               >
                 {orgError && (
-                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                     <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                     {orgError}
                   </p>
@@ -472,7 +470,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                       value={org.address}
                       onChange={(e) => setOrg({ ...org, address: e.target.value })}
                       placeholder="Street, city, postcode, country"
-                      className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="mt-1.5 w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                   </div>
                 </div>
@@ -497,7 +495,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 }
               >
                 {attendanceError && (
-                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                     <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                     {attendanceError}
                   </p>
@@ -540,8 +538,8 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                           aria-pressed={on}
                           aria-label={day}
                           className={cn(
-                            'rounded-xl border py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4',
-                            on ? 'border-transparent bg-primary text-primary-foreground shadow-sm shadow-primary/25' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                            'rounded-md border py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4',
+                            on ? 'border-transparent bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                           )}
                         >
                           {day.slice(0, 3)}
@@ -568,7 +566,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 </div>
 
                 {/* What the policy means, in plain words */}
-                <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+                <div className="mt-6 rounded-md border border-primary/20 bg-primary/5 p-4">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-brand-blue">In practice</p>
                   <ul className="mt-2 space-y-1.5 text-sm text-foreground">
                     <li className="flex gap-2">
@@ -598,7 +596,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
               description="Holidays are never counted as late or absent."
               action={
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center rounded-xl border bg-background p-0.5">
+                  <div className="flex items-center rounded-md border bg-background p-0.5">
                     <Button variant="ghost" size="icon" className="size-8" aria-label="Previous year" disabled={loadingYear} onClick={() => changeYear(year - 1)}>
                       <ChevronLeft className="size-4" />
                     </Button>
@@ -623,8 +621,8 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
               }
             >
               {holidays.length === 0 ? (
-                <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-12 text-center">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+                <div className="flex flex-col items-center gap-3 rounded-md border border-dashed px-6 py-12 text-center">
+                  <div className="flex size-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
                     <CalendarDays className="size-5" />
                   </div>
                   <div>
@@ -650,18 +648,18 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                         <li
                           key={h.id}
                           className={cn(
-                            'group flex items-center gap-3 rounded-2xl border bg-background/40 p-3 transition-colors hover:bg-muted/40',
+                            'group flex items-center gap-3 rounded-md border bg-background/40 p-3 transition-colors hover:bg-muted/40',
                             isNext && 'border-primary/40 bg-primary/5'
                           )}
                         >
                           <div
                             className={cn(
-                              'flex size-12 shrink-0 flex-col items-center justify-center rounded-xl',
+                              'flex size-12 shrink-0 flex-col items-center justify-center rounded-md',
                               past ? 'bg-muted text-muted-foreground' : 'bg-primary/10 text-brand-blue'
                             )}
                           >
-                            <span className="text-[10px] font-bold uppercase tracking-wider">{formatHoliday(h.date, { month: 'short' })}</span>
-                            <span className="text-lg font-black leading-none">{formatHoliday(h.date, { day: 'numeric' })}</span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider">{formatHoliday(h.date, { month: 'short' })}</span>
+                            <span className="text-lg font-semibold leading-none">{formatHoliday(h.date, { day: 'numeric' })}</span>
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className={cn('truncate text-sm font-semibold', past ? 'text-muted-foreground' : 'text-foreground')}>{h.name}</p>
@@ -711,9 +709,9 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                   <li key={href}>
                     <Link
                       href={href}
-                      className="group flex h-full items-center gap-3 rounded-2xl border bg-background/40 p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group flex h-full items-center gap-3 rounded-md border bg-background/40 p-4 transition-all hover:border-primary/40 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-brand-blue">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-brand-blue">
                         <Icon className="size-5" />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -722,7 +720,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-bold tabular-nums text-foreground">{count}</p>
-                        <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{unit}</p>
+                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{unit}</p>
                       </div>
                       <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-blue" />
                     </Link>
@@ -736,7 +734,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
           <div hidden={tab !== 'system'} className="space-y-4 sm:space-y-5">
             <SectionCard icon={ShieldCheck} title="Security" description="How sign-in sessions are protected.">
               <ul className="space-y-3">
-                <li className="flex items-start gap-3 rounded-2xl border bg-background/40 p-4">
+                <li className="flex items-start gap-3 rounded-md border bg-background/40 p-4">
                   <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-500" />
                   <div>
                     <p className="text-sm font-semibold text-foreground">Sessions are signed</p>
@@ -747,7 +745,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 </li>
                 <li
                   className={cn(
-                    'flex items-start gap-3 rounded-2xl border p-4',
+                    'flex items-start gap-3 rounded-md border p-4',
                     system.usingSampleSecret ? 'border-amber-500/40 bg-amber-500/5' : 'bg-background/40'
                   )}
                 >
@@ -773,7 +771,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
             <SectionCard icon={Database} title="System information" description="A read-only snapshot of this installation.">
               <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {systemFacts.map((fact) => (
-                  <div key={fact.label} className="rounded-2xl border bg-background/40 p-4">
+                  <div key={fact.label} className="rounded-md border bg-background/40 p-4">
                     <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{fact.label}</dt>
                     <dd className="mt-1.5 truncate text-sm font-bold text-foreground">{fact.value}</dd>
                   </div>
@@ -798,7 +796,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
               </DialogHeader>
 
               {holidayError && (
-                <p role="alert" className="flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+                <p role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                   {holidayError}
                 </p>

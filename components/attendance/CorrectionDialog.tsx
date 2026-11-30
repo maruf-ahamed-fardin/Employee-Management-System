@@ -109,7 +109,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
         {trigger ? (
           trigger
         ) : (
-          <Button variant="outline" size="sm" className="gap-2 border-[#252175]/30 text-[#252175] dark:text-[#F37021] hover:bg-[#252175]/10">
+          <Button variant="outline" size="sm" className="gap-2 border-indigo-800/30 text-indigo-800 dark:text-orange-500 hover:bg-indigo-800/10">
             <Plus className="size-4" />
             Manual Log / Correction
           </Button>
@@ -118,8 +118,8 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#252175] dark:text-white flex items-center gap-2">
-              <Pencil className="size-5 text-[#F37021]" />
+            <DialogTitle className="text-xl font-bold text-indigo-800 dark:text-white flex items-center gap-2">
+              <Pencil className="size-5 text-orange-500" />
               {record?.id ? 'Attendance Time Correction' : 'Log Manual Attendance'}
             </DialogTitle>
             <DialogDescription>
@@ -136,7 +136,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
                 disabled={Boolean(record?.id)}
                 value={employeeId}
                 onChange={(e) => setEmployeeId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#252175] disabled:opacity-60"
+                className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-800 disabled:opacity-60"
                 required
               >
                 {employees.map((emp) => (
@@ -169,7 +169,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#252175]"
+                  className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-800"
                 >
                   <option value="PRESENT">Present</option>
                   <option value="LATE">Late</option>
@@ -184,7 +184,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <Clock className="size-3.5 text-[#252175] dark:text-[#F37021]" />
+                    <Clock className="size-3.5 text-indigo-800 dark:text-orange-500" />
                     Check In Time
                   </Label>
                   <Input
@@ -197,7 +197,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
 
                 <div>
                   <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <Clock className="size-3.5 text-[#252175] dark:text-[#F37021]" />
+                    <Clock className="size-3.5 text-indigo-800 dark:text-orange-500" />
                     Check Out Time
                   </Label>
                   <Input
@@ -232,7 +232,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
             <Button
               type="submit"
               disabled={loading}
-              className="bg-[#252175] hover:bg-[#1d1a5c] text-white"
+              className="bg-indigo-800 hover:bg-indigo-900 text-white"
             >
               {loading && <Loader2 className="size-4 mr-2 animate-spin" />}
               Save Correction

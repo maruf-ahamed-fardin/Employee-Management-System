@@ -38,23 +38,23 @@ const TONES: Record<ConfirmTone, { icon: LucideIcon; halo: string; badge: string
   primary: {
     icon: HelpCircle,
     halo: 'bg-primary/15',
-    badge: 'bg-primary text-primary-foreground shadow-primary/40',
-    button: 'bg-primary text-primary-foreground shadow-primary/30 hover:brightness-110 focus-visible:ring-ring',
+    badge: 'bg-primary text-primary-foreground',
+    button: 'bg-primary text-primary-foreground hover:brightness-110 focus-visible:ring-ring',
     glow: 'bg-primary/25',
   },
   warning: {
     icon: LogOut,
     halo: 'bg-brand-orange/15',
-    badge: 'bg-gradient-to-br from-amber-400 to-brand-orange-hover text-white shadow-brand-orange/40',
+    badge: 'bg-amber-400 text-white',
     button:
-      'bg-gradient-to-r from-amber-500 to-brand-orange-hover text-white shadow-brand-orange/30 hover:brightness-110 focus-visible:ring-brand-orange',
+      'bg-amber-500 text-white hover:brightness-110 focus-visible:ring-brand-orange',
     glow: 'bg-brand-orange/25',
   },
   danger: {
     icon: Trash2,
     halo: 'bg-destructive/15',
-    badge: 'bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-red-500/40',
-    button: 'bg-gradient-to-r from-rose-500 to-red-600 text-white shadow-red-500/30 hover:brightness-110 focus-visible:ring-destructive',
+    badge: 'bg-rose-500 text-white',
+    button: 'bg-rose-500 text-white hover:brightness-110 focus-visible:ring-destructive',
     glow: 'bg-destructive/25',
   },
 };
@@ -114,11 +114,10 @@ export function ConfirmHost() {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={options.description ? descriptionId : undefined}
-        className="animate-confirm-panel relative isolate w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-popover text-popover-foreground shadow-2xl shadow-black/40"
+        className="animate-confirm-panel relative isolate w-full max-w-sm overflow-hidden rounded-md border border-white/10 bg-popover text-popover-foreground shadow-lg"
       >
         {/* Brand hairline and ambient glow */}
         <div aria-hidden className="absolute inset-x-0 top-0 h-px" style={{ background: 'var(--brand-gradient)' }} />
-        <div aria-hidden className={cn('absolute -top-24 left-1/2 -z-10 size-56 -translate-x-1/2 rounded-full blur-3xl', tone.glow)} />
 
         <div className="flex flex-col items-center px-6 pb-6 pt-8 text-center">
           <div className={cn('flex size-20 items-center justify-center rounded-full', tone.halo)}>
@@ -127,7 +126,7 @@ export function ConfirmHost() {
             </div>
           </div>
 
-          <h2 id={titleId} className="mt-5 text-lg font-black tracking-tight text-foreground">
+          <h2 id={titleId} className="mt-5 text-lg font-semibold tracking-tight text-foreground">
             {options.title}
           </h2>
           {options.description && (
@@ -142,7 +141,7 @@ export function ConfirmHost() {
             ref={cancelRef}
             type="button"
             onClick={() => close(false)}
-            className="h-11 cursor-pointer rounded-xl border bg-background text-sm font-semibold text-foreground transition-all hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]"
+            className="h-11 cursor-pointer rounded-md border bg-background text-sm font-semibold text-foreground transition-all hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {options.cancelLabel || 'Cancel'}
           </button>
@@ -151,7 +150,7 @@ export function ConfirmHost() {
             type="button"
             onClick={() => close(true)}
             className={cn(
-              'h-11 cursor-pointer rounded-xl text-sm font-semibold shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-popover active:scale-[0.98]',
+              'h-11 cursor-pointer rounded-md text-sm font-semibold shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-popover',
               tone.button
             )}
           >

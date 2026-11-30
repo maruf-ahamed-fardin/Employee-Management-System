@@ -70,7 +70,7 @@ export function TeamProfileDirectory({
   return (
     <div className="space-y-6">
       {/* Top Action Bar & Filters */}
-      <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="rounded-md border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
@@ -100,7 +100,7 @@ export function TeamProfileDirectory({
           <span className="text-xs font-semibold text-muted-foreground mr-1">Department:</span>
           <button
             onClick={() => setSelectedDept('ALL')}
-            className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+            className={`px-3 py-1 rounded-sm text-xs font-medium transition-all ${
               selectedDept === 'ALL'
                 ? 'bg-primary text-primary-foreground shadow-xs font-semibold'
                 : 'bg-secondary/70 text-muted-foreground hover:bg-secondary hover:text-foreground'
@@ -115,7 +115,7 @@ export function TeamProfileDirectory({
               <button
                 key={d.id}
                 onClick={() => setSelectedDept(d.name)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                className={`px-3 py-1 rounded-sm text-xs font-medium transition-all ${
                   selectedDept === d.name
                     ? 'bg-primary text-primary-foreground shadow-xs font-semibold'
                     : 'bg-secondary/70 text-muted-foreground hover:bg-secondary hover:text-foreground'
@@ -132,7 +132,7 @@ export function TeamProfileDirectory({
               <select
                 value={selectedLocation}
                 onChange={(e) => setSelectedLocation(e.target.value)}
-                className="text-xs bg-secondary/80 border border-border/60 rounded-lg px-2.5 py-1 text-foreground focus:outline-none"
+                className="text-xs bg-secondary/80 border border-border/60 rounded-sm px-2.5 py-1 text-foreground focus:outline-none"
               >
                 <option value="ALL">All Locations</option>
                 {locations.map((loc) => (
@@ -167,14 +167,14 @@ export function TeamProfileDirectory({
           {hasFilters && <span>(matching current filters)</span>}
         </div>
         <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          <Sparkles className="size-3 text-[#F37021]" />
+          <Sparkles className="size-3 text-orange-500" />
           <span>Interactive Digital Cards with NFC & vCard export</span>
         </div>
       </div>
 
       {/* Grid of Profiles */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border/80 p-12 text-center bg-card">
+        <div className="rounded-md border border-dashed border-border/80 p-12 text-center bg-card">
           <div className="mx-auto size-14 rounded-full bg-accent/60 flex items-center justify-center text-primary mb-3">
             <Users className="size-7 text-muted-foreground" />
           </div>

@@ -155,54 +155,54 @@ export function ExpensesClient({
       {/* 1. Metric Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Total Claims */}
-        <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-xs">
+        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
             <span>Total Claimed</span>
-            <span className="grid size-7 place-items-center rounded-lg bg-primary/10 text-primary">
+            <span className="grid size-7 place-items-center rounded-sm bg-primary/10 text-primary">
               <Receipt className="size-3.5" />
             </span>
           </div>
-          <p className="mt-2 text-2xl font-black text-foreground">{formatCurrency(summary.total)}</p>
+          <p className="mt-2 text-2xl font-semibold text-foreground">{formatCurrency(summary.total)}</p>
           <p className="mt-1 text-[11px] text-muted-foreground">{items.length} total claims submitted</p>
         </div>
 
         {/* Pending Review */}
-        <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-xs">
+        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
             <span>Pending Review</span>
-            <span className="grid size-7 place-items-center rounded-lg bg-amber-500/10 text-amber-600">
+            <span className="grid size-7 place-items-center rounded-sm bg-amber-500/10 text-amber-600">
               <Clock className="size-3.5" />
             </span>
           </div>
-          <p className="mt-2 text-2xl font-black text-amber-600 dark:text-amber-400">
+          <p className="mt-2 text-2xl font-semibold text-amber-600 dark:text-amber-400">
             {formatCurrency(summary.pending)}
           </p>
           <p className="mt-1 text-[11px] text-muted-foreground">Awaiting manager / HR audit</p>
         </div>
 
         {/* Approved for Payout */}
-        <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-xs">
+        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
             <span>Approved for Payout</span>
-            <span className="grid size-7 place-items-center rounded-lg bg-blue-500/10 text-blue-600">
+            <span className="grid size-7 place-items-center rounded-sm bg-blue-500/10 text-blue-600">
               <CheckCircle2 className="size-3.5" />
             </span>
           </div>
-          <p className="mt-2 text-2xl font-black text-blue-600 dark:text-blue-400">
+          <p className="mt-2 text-2xl font-semibold text-blue-600 dark:text-blue-400">
             {formatCurrency(summary.approved)}
           </p>
           <p className="mt-1 text-[11px] text-muted-foreground">Ready for monthly payroll disbursement</p>
         </div>
 
         {/* Reimbursed / Paid */}
-        <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-xs">
+        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
             <span>Settled / Paid Out</span>
-            <span className="grid size-7 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600">
+            <span className="grid size-7 place-items-center rounded-sm bg-emerald-500/10 text-emerald-600">
               <DollarSign className="size-3.5" />
             </span>
           </div>
-          <p className="mt-2 text-2xl font-black text-emerald-600 dark:text-emerald-400">
+          <p className="mt-2 text-2xl font-semibold text-emerald-600 dark:text-emerald-400">
             {formatCurrency(summary.paid)}
           </p>
           <p className="mt-1 text-[11px] text-muted-foreground">Disbursed into employee accounts</p>
@@ -212,13 +212,13 @@ export function ExpensesClient({
       {/* 2. Controls & Search Toolbar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         {/* Status Tabs */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-secondary/40 border border-border/80 text-xs font-semibold overflow-x-auto max-w-full">
+        <div className="flex items-center gap-1.5 p-1 rounded-md bg-secondary/40 border border-border/80 text-xs font-semibold overflow-x-auto max-w-full">
           {['ALL', 'PENDING', 'APPROVED', 'PAID', 'REJECTED'].map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`rounded-lg px-3 py-1.5 transition-all cursor-pointer whitespace-nowrap ${
+              className={`rounded-sm px-3 py-1.5 transition-all cursor-pointer whitespace-nowrap ${
                 statusFilter === st
                   ? 'bg-card text-foreground shadow-xs font-bold'
                   : 'text-muted-foreground hover:text-foreground'
@@ -255,7 +255,7 @@ export function ExpensesClient({
       </div>
 
       {/* 3. Claims Data Table */}
-      <div className="rounded-2xl border border-border/80 bg-card overflow-hidden shadow-xs">
+      <div className="rounded-md border border-border/80 bg-card overflow-hidden shadow-xs">
         <Table>
           <TableHeader>
             <TableRow>
@@ -286,7 +286,7 @@ export function ExpensesClient({
                     <TableCell>
                       <div className="flex items-center gap-2.5">
                         <Avatar className="size-8 ring-1 ring-border">
-                          <AvatarFallback className="bg-[#252175] text-[#F37021] text-[10px] font-bold">
+                          <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
                             {initials}
                           </AvatarFallback>
                         </Avatar>
@@ -294,7 +294,7 @@ export function ExpensesClient({
                           <p className="font-bold text-foreground text-xs leading-tight">
                             {item.firstName} {item.lastName}
                           </p>
-                          <span className="font-mono text-[10px] text-muted-foreground">
+                          <span className="font-mono text-[11px] text-muted-foreground">
                             {item.employeeCode} · {item.departmentName || 'General'}
                           </span>
                         </div>
@@ -307,7 +307,7 @@ export function ExpensesClient({
                         <p className="font-semibold text-xs text-foreground truncate" title={item.title}>
                           {item.title}
                         </p>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                           <span>
                             {getCategoryEmoji(item.category)} {item.category}
                           </span>
@@ -323,7 +323,7 @@ export function ExpensesClient({
 
                     {/* Receipt */}
                     <TableCell>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-secondary px-2 py-1 rounded-md">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-secondary px-2 py-1 rounded-sm">
                         <FileText className="size-3 text-primary" />
                         <span className="max-w-[120px] truncate">
                           {item.receiptName || 'receipt.pdf'}
@@ -334,7 +334,7 @@ export function ExpensesClient({
                     {/* Status */}
                     <TableCell>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${getStatusBadge(
+                        className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[11px] font-bold uppercase ${getStatusBadge(
                           item.status
                         )}`}
                       >

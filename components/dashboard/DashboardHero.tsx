@@ -149,10 +149,7 @@ export function DashboardHero({
   const displayName = user?.employeeName || user?.email?.split('@')[0] || 'Team Member';
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-gradient-to-r from-slate-900 via-[#131b2e] to-[#0c1222] p-6 lg:p-7 text-white shadow-xl shadow-slate-950/20">
-      {/* Background Ambient Glows */}
-      <div className="absolute -right-16 -top-20 size-72 rounded-full bg-indigo-600/15 blur-3xl pointer-events-none" />
-      <div className="absolute -left-16 -bottom-20 size-72 rounded-full bg-violet-600/15 blur-3xl pointer-events-none" />
+    <div className="relative overflow-hidden rounded-md border border-slate-200/80 dark:border-slate-800 bg-slate-900 p-6 lg:p-7 text-white shadow-md">
       <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
       <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -160,11 +157,11 @@ export function DashboardHero({
         <div className="space-y-2">
           {/* Status Badges Row */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+              <span className="size-2 rounded-full bg-emerald-400" />
               Dhaka HQ Operational
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 font-mono">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 font-mono">
               <Clock className="size-3 text-indigo-400" />
               {timeStr || '16:30:00 PM'}
             </span>
@@ -172,7 +169,7 @@ export function DashboardHero({
           </div>
 
           {/* Heading */}
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white flex items-center gap-2.5">
             <span>{greeting}, {displayName}</span>
             <span className="inline-block animate-wave origin-bottom-right">👋</span>
           </h1>
@@ -185,19 +182,10 @@ export function DashboardHero({
         {/* Right: Presence Station & Quick Action Dock */}
         <div className="w-full lg:w-auto flex flex-col items-start lg:items-end gap-3.5 pt-2 lg:pt-0">
           {/* Dedicated Workday Presence Pod */}
-          <div className="w-full sm:w-[430px] rounded-2xl bg-slate-950/80 border border-slate-700/70 p-4 backdrop-blur-xl shadow-xl shadow-slate-950/40 ring-1 ring-white/10">
+          <div className="w-full sm:w-[430px] rounded-md bg-slate-950/80 border border-slate-700/70 p-4 shadow-md ring-1 ring-white/10">
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-2">
                 <span className="relative flex size-2.5">
-                  <span
-                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                      isCheckedIn
-                        ? 'bg-emerald-400'
-                        : isCheckedOut
-                        ? 'bg-indigo-400'
-                        : 'bg-amber-400'
-                    }`}
-                  />
                   <span
                     className={`relative inline-flex rounded-full size-2.5 ${
                       isCheckedIn
@@ -219,7 +207,7 @@ export function DashboardHero({
 
               {/* Status / Stopwatch Badge */}
               {isCheckedIn ? (
-                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-xs">
+                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-xs">
                   <Clock className="size-3 text-emerald-400 animate-pulse" />
                   <span>{elapsed || '00:00:00'}</span>
                 </div>
@@ -237,7 +225,7 @@ export function DashboardHero({
             {/* Main Action Button */}
             <div>
               {isCheckedOut ? (
-                <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
                   <span className="flex items-center gap-2 font-bold whitespace-nowrap">
                     <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
                     Shift Completed Today
@@ -246,7 +234,7 @@ export function DashboardHero({
                     <button
                       onClick={() => resumeShift()}
                       disabled={isPunching}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm hover:shadow-indigo-500/25 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm transition-all cursor-pointer whitespace-nowrap"
                       title="Accidentally checked out? Click to resume shift"
                     >
                       <RotateCcw className={`size-3.5 ${isPunching ? 'animate-spin' : ''}`} />
@@ -264,10 +252,10 @@ export function DashboardHero({
                 <button
                   onClick={handlePunchAction}
                   disabled={isPunching}
-                  className={`w-full flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl font-black text-xs sm:text-sm tracking-wide transition-all shadow-lg active:scale-95 cursor-pointer text-white ${
+                  className={`w-full flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-lg cursor-pointer text-white ${
                     isCheckedIn
-                      ? 'bg-gradient-to-r from-amber-500 via-rose-500 to-red-600 hover:from-amber-400 hover:to-rose-500 shadow-rose-600/30 hover:shadow-rose-600/50 ring-2 ring-rose-400/40'
-                      : 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-emerald-500/30 hover:shadow-emerald-500/50 ring-2 ring-emerald-400/40 hover:scale-[1.01]'
+                      ? 'bg-amber-600 hover:bg-amber-500'
+                      : 'bg-emerald-600 hover:bg-emerald-500'
                   }`}
                 >
                   {isPunching ? (
@@ -284,7 +272,7 @@ export function DashboardHero({
                     <>
                       <LogIn className="size-4" />
                       <span>Check In Now</span>
-                      <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-white/20 text-white ml-1">
+                      <span className="text-[11px] uppercase font-bold px-1.5 py-0.5 rounded bg-white/20 text-white ml-1">
                         Day Shift
                       </span>
                     </>
@@ -316,7 +304,7 @@ export function DashboardHero({
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => setLeaveModalOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer active:scale-95"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer"
             >
               <CalendarPlus className="size-3.5 text-indigo-400" />
               <span>Apply Leave</span>
@@ -324,7 +312,7 @@ export function DashboardHero({
 
             <button
               onClick={() => setExpenseModalOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer active:scale-95"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer"
             >
               <Receipt className="size-3.5 text-emerald-400" />
               <span>Claim Expense</span>
@@ -332,15 +320,15 @@ export function DashboardHero({
 
             <button
               onClick={() => setTaskModalOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer active:scale-95"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer"
             >
-              <CheckSquare className="size-3.5 text-sky-400" />
+              <CheckSquare className="size-3.5 text-blue-400" />
               <span>Assign Task</span>
             </button>
 
             <Link
               href="/payroll"
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-500 border border-indigo-500 text-white text-xs font-bold whitespace-nowrap transition-all shadow-md shadow-indigo-600/25 active:scale-95 text-center"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-indigo-600 hover:bg-indigo-500 border border-indigo-500 text-white text-xs font-bold whitespace-nowrap transition-all shadow-md text-center"
             >
               <CreditCard className="size-3.5" />
               <span>My Payslip</span>

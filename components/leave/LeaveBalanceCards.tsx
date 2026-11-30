@@ -46,50 +46,50 @@ const LEAVE_THEMES: Record<
     icon: GraduationCap,
     accentText: 'text-blue-500 dark:text-blue-400',
     iconBg: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
-    barGradient: 'from-blue-600 to-indigo-500',
+    barGradient: 'bg-blue-600',
   },
   Exam: {
     icon: BookOpen,
     accentText: 'text-indigo-500 dark:text-indigo-400',
     iconBg: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20',
-    barGradient: 'from-indigo-600 to-purple-500',
+    barGradient: 'bg-indigo-600',
   },
   'Casual Leave': {
     icon: Coffee,
-    accentText: 'text-sky-500 dark:text-sky-400',
-    iconBg: 'bg-sky-500/10 text-sky-500 border-sky-500/20',
-    barGradient: 'from-sky-500 to-cyan-500',
+    accentText: 'text-blue-500 dark:text-blue-400',
+    iconBg: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
+    barGradient: 'bg-blue-500',
   },
   'Annual Paid Leave': {
     icon: Palmtree,
     accentText: 'text-amber-500 dark:text-amber-400',
     iconBg: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
-    barGradient: 'from-amber-500 to-[#F37021]',
+    barGradient: 'bg-amber-500',
   },
   'Medical / Sick Leave': {
     icon: HeartPulse,
     accentText: 'text-emerald-500 dark:text-emerald-400',
     iconBg: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
-    barGradient: 'from-emerald-500 to-teal-500',
+    barGradient: 'bg-emerald-500',
   },
   'Parental Leave': {
     icon: Baby,
     accentText: 'text-rose-500 dark:text-rose-400',
     iconBg: 'bg-rose-500/10 text-rose-500 border-rose-500/20',
-    barGradient: 'from-rose-500 to-pink-500',
+    barGradient: 'bg-rose-500',
   },
   Others: {
     icon: Layers,
     accentText: 'text-slate-400 dark:text-slate-300',
     iconBg: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
-    barGradient: 'from-slate-500 to-slate-400',
+    barGradient: 'bg-slate-500',
   },
 };
 
 export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Props) {
   if (balances.length === 0) {
     return (
-      <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-8 text-center text-sm text-slate-400">
+      <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-400">
         No leave quotas allocated for the current fiscal year.
       </div>
     );
@@ -105,31 +105,30 @@ export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Pr
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {/* ─── CARD 1: Symmetrical Total Entitlement Hub (Completes 8-Card Grid) ─ */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#F37021]/30 bg-gradient-to-br from-[#1b1754] via-[#211c66] to-[#0e1628] text-white p-5 shadow-lg shadow-indigo-950/20 flex flex-col justify-between group hover:border-[#F37021]/60 transition-all duration-300">
-        <div className="absolute -top-10 -right-10 size-28 rounded-full bg-[#F37021]/20 blur-2xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-md border border-orange-500/30 bg-indigo-900 text-white p-5 shadow-lg flex flex-col justify-between group hover:border-orange-500/60 transition-all duration-300">
 
         <div>
           <div className="flex items-center justify-between">
             <span className="font-bold text-xs uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <Sparkles className="size-3.5 text-[#F37021]" />
+              <Sparkles className="size-3.5 text-orange-500" />
               Total Quota Balance
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#F37021]/20 text-[#F37021] border border-[#F37021]/30">
+            <span className="px-2 py-0.5 rounded-sm text-[11px] font-mono font-bold bg-orange-500/20 text-orange-500 border border-orange-500/30">
               FY 2026
             </span>
           </div>
 
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-black font-mono text-white tracking-tight">
+            <span className="text-3xl font-semibold font-mono text-white tracking-tight">
               {totalAvailable}
             </span>
             <span className="text-xs text-slate-300 font-medium">total days left</span>
           </div>
 
           {/* Overall Progress bar */}
-          <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-slate-800/80">
+          <div className="mt-3.5 h-2 w-full overflow-hidden rounded-sm bg-slate-800/80">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-[#818cf8] to-[#F37021] transition-all duration-500"
+              className="h-full rounded-sm bg-emerald-400 transition-all duration-500"
               style={{ width: `${Math.max(overallUsedPct, 6)}%` }}
             />
           </div>
@@ -153,29 +152,29 @@ export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Pr
 
         const theme = LEAVE_THEMES[b.leaveTypeName] || {
           icon: Layers,
-          accentText: 'text-[#F37021]',
-          iconBg: 'bg-orange-500/10 text-[#F37021] border-orange-500/20',
-          barGradient: 'from-orange-500 to-amber-500',
+          accentText: 'text-orange-500',
+          iconBg: 'bg-orange-500/10 text-orange-500 border-orange-500/20',
+          barGradient: 'bg-orange-500',
         };
         const Icon = theme.icon;
 
         return (
           <div
             key={b.id}
-            className="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1222] p-5 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex flex-col justify-between group"
+            className="relative overflow-hidden rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div
                     className={cn(
-                      'size-8 rounded-xl flex items-center justify-center shrink-0 border',
+                      'size-8 rounded-md flex items-center justify-center shrink-0 border',
                       theme.iconBg
                     )}
                   >
                     <Icon className="size-4" />
                   </div>
-                  <span className="font-bold text-slate-900 dark:text-white text-sm tracking-tight group-hover:text-[#F37021] transition-colors">
+                  <span className="font-bold text-slate-900 dark:text-white text-sm tracking-tight group-hover:text-orange-500 transition-colors">
                     {b.leaveTypeName}
                   </span>
                 </div>
@@ -191,7 +190,7 @@ export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Pr
               </div>
 
               <div className="mt-3 flex items-baseline gap-1.5">
-                <span className={cn('text-3xl font-black font-mono tracking-tight', theme.accentText)}>
+                <span className={cn('text-3xl font-semibold font-mono tracking-tight', theme.accentText)}>
                   {availableDays}
                 </span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
@@ -200,9 +199,9 @@ export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Pr
               </div>
 
               {/* Progress bar */}
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 flex">
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800 flex">
                 <div
-                  className={cn('transition-all duration-500 bg-gradient-to-r', theme.barGradient)}
+                  className={cn('transition-all duration-500', theme.barGradient)}
                   style={{ width: `${usedPct}%` }}
                   title={`Used: ${b.used}d`}
                 />

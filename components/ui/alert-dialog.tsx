@@ -41,7 +41,7 @@ export function AlertDialogContent({
       />
       <div
         className={cn(
-          'relative z-50 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4',
+          'relative z-50 w-full max-w-md rounded-md border border-border bg-card p-6 shadow-lg space-y-4',
           className
         )}
       >
@@ -115,7 +115,7 @@ export function AlertDialogAction({
     <Button
       type="button"
       disabled={disabled}
-      className={cn('bg-[#252175] text-white hover:bg-[#1d1a5c]', className)}
+      className={cn('bg-indigo-800 text-white hover:bg-indigo-900', className)}
       onClick={onClick}
     >
       {children}

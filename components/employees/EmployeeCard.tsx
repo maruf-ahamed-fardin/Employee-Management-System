@@ -102,12 +102,12 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
   const capacityPercent = Math.min(100, Math.round((activeTasks.length / 5) * 100));
   const capacityColor =
     capacityPercent === 0
-      ? 'from-emerald-500 to-teal-400'
+      ? 'bg-emerald-500'
       : capacityPercent <= 40
-      ? 'from-sky-500 to-indigo-500'
+      ? 'bg-blue-500'
       : capacityPercent <= 80
-      ? 'from-amber-500 to-orange-400'
-      : 'from-rose-500 to-red-500';
+      ? 'bg-amber-500'
+      : 'bg-rose-500';
 
   // Toggle task status
   const handleToggleTaskStatus = async (task: TaskItem) => {
@@ -173,16 +173,16 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
   };
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/40">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-md border border-border/80 bg-card p-5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-primary/40">
       {/* Header Bar with Code & Workload Badge */}
       <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-3.5">
-        <span className="font-mono text-xs font-bold text-muted-foreground bg-secondary/80 px-2 py-0.5 rounded-md">
+        <span className="font-mono text-xs font-bold text-muted-foreground bg-secondary/80 px-2 py-0.5 rounded-sm">
           {employee.employeeCode}
         </span>
 
         {/* Workload Status Pill */}
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${workload.className}`}
+          className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-0.5 text-[11px] font-semibold ${workload.className}`}
         >
           <span className={`size-1.5 rounded-full ${workload.dot}`} />
           {workload.label}
@@ -194,7 +194,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
         <div className="relative">
           <Avatar className="size-12 ring-2 ring-primary/20 bg-card">
             {employee.photoUrl && <AvatarImage src={employee.photoUrl} alt={fullName} />}
-            <AvatarFallback className="bg-[#252175] text-[#F37021] font-bold text-sm">
+            <AvatarFallback className="bg-indigo-800 text-orange-500 font-bold text-sm">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -223,23 +223,23 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
           <span className="text-muted-foreground font-medium">Workload Meter</span>
           <span className="font-mono font-bold text-foreground">{capacityPercent}% capacity</span>
         </div>
-        <div className="h-1.5 w-full rounded-full bg-secondary/80 overflow-hidden">
+        <div className="h-1.5 w-full rounded-sm bg-secondary/80 overflow-hidden">
           <div
-            className={`h-full rounded-full bg-gradient-to-r ${capacityColor} transition-all duration-500`}
+            className={`h-full rounded-sm ${capacityColor} transition-all duration-500`}
             style={{ width: `${Math.max(5, capacityPercent)}%` }}
           />
         </div>
       </div>
 
       {/* Assigned Tasks Section */}
-      <div className="mt-3.5 flex-1 rounded-xl border border-border/60 bg-secondary/20 p-3 flex flex-col">
+      <div className="mt-3.5 flex-1 rounded-md border border-border/60 bg-secondary/20 p-3 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
             <CheckSquare className="size-3.5 text-primary" />
             <span>Assigned Tasks ({localTasks.length})</span>
           </div>
           {completedCount > 0 && (
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
               {completedCount} completed
             </span>
           )}
@@ -262,7 +262,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
               return (
                 <div
                   key={task.id}
-                  className={`group/task flex items-start gap-2 rounded-lg border p-2 text-xs transition-all ${
+                  className={`group/task flex items-start gap-2 rounded-sm border p-2 text-xs transition-all ${
                     isDone
                       ? 'border-border/40 bg-card/40 opacity-60'
                       : 'border-border bg-card shadow-2xs hover:border-primary/30'
@@ -292,7 +292,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
                       {task.title}
                     </p>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
                       <span
                         className={`rounded px-1.5 py-0.2 font-semibold uppercase border ${getPriorityBadge(
                           task.priority

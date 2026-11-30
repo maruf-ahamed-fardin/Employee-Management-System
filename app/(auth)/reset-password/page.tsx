@@ -30,9 +30,9 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 bg-[#f8fafc] dark:bg-[#090d16]">
+    <div className="flex min-h-screen items-center justify-center p-4 bg-slate-50 dark:bg-slate-950">
       <div className="w-full max-w-md space-y-6">
-        <Card className="border-slate-200/80 dark:border-slate-800 shadow-xl">
+        <Card className="border-slate-200/80 dark:border-slate-800 shadow-md">
           <CardHeader>
             <CardTitle>Create new password</CardTitle>
             <CardDescription>

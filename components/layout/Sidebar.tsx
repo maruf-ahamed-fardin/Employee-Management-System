@@ -27,7 +27,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
       <button
         onClick={toggleSidebar}
         aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        className="absolute -right-3 top-5 z-40 flex size-6 items-center justify-center rounded-full border border-border bg-card shadow-md hover:bg-accent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all cursor-pointer"
+        className="absolute -right-3 top-5 z-40 flex size-6 items-center justify-center rounded-md border border-border bg-card shadow-md hover:bg-accent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all cursor-pointer"
       >
         <ChevronLeft
           className={cn('size-3.5 transition-transform duration-200', sidebarCollapsed && 'rotate-180')}
@@ -46,7 +46,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
           className="flex items-center gap-2.5 overflow-hidden group focus-visible:outline-none"
         >
           {sidebarCollapsed ? (
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-50 dark:bg-slate-800/80 ring-1 ring-border group-hover:scale-105 transition-transform">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-slate-50 dark:bg-slate-800/80 ring-1 ring-border transition-transform">
               <SeloraIcon size={26} />
             </div>
           ) : (
@@ -69,7 +69,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
           return (
             <div key={sectionName} className="space-y-1">
               {!sidebarCollapsed ? (
-                <div className="px-3 pb-1 pt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400/90 dark:text-slate-500">
+                <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400/90 dark:text-slate-500">
                   {sectionName}
                 </div>
               ) : (
@@ -87,9 +87,9 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
                     prefetch={true}
                     title={sidebarCollapsed ? item.title : undefined}
                     className={cn(
-                      'group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-150',
+                      'group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-all duration-150',
                       isActive
-                        ? 'bg-primary text-primary-foreground shadow-sm shadow-[#252175]/20 dark:shadow-[#4f46e5]/25 font-bold'
+                        ? 'bg-primary text-primary-foreground shadow-sm font-bold'
                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white'
                     )}
                   >
@@ -97,7 +97,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
                       className={cn(
                         'size-4.5 shrink-0 transition-colors',
                         isActive
-                          ? 'text-[#f37021] dark:text-[#fb923c]'
+                          ? 'text-orange-500 dark:text-orange-400'
                           : 'text-slate-400 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200'
                       )}
                     />
@@ -105,10 +105,10 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
                     {!sidebarCollapsed && item.badge && (
                       <span
                         className={cn(
-                          'ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold',
+                          'ml-auto rounded-sm px-2 py-0.5 text-[11px] font-bold',
                           isActive
                             ? 'bg-white/20 text-white'
-                            : 'bg-[#f37021]/15 text-[#ea580c] dark:bg-[#f37021]/20 dark:text-[#fb923c]'
+                            : 'bg-orange-500/15 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400'
                         )}
                       >
                         {item.badge}
@@ -124,9 +124,9 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
 
       {/* Enterprise Status Footer */}
       {!sidebarCollapsed && (
-        <div className="p-3 m-3 rounded-2xl bg-gradient-to-br from-[#252175]/8 via-[#f37021]/6 to-transparent border border-[#252175]/15 dark:border-[#818cf8]/20 dark:from-[#4f46e5]/10 dark:via-[#f37021]/10">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#252175] dark:text-[#818cf8]">
-            <Sparkles className="size-3.5 text-[#f37021]" />
+        <div className="p-3 m-3 rounded-md bg-indigo-800/8 border border-indigo-800/15 dark:border-indigo-400/20 dark:bg-indigo-600/10">
+          <div className="flex items-center gap-2 text-xs font-bold text-indigo-800 dark:text-indigo-400">
+            <Sparkles className="size-3.5 text-orange-500" />
             <span className="truncate">{organizationName}</span>
           </div>
           <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">

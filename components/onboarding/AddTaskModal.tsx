@@ -85,7 +85,7 @@ export function AddTaskModal({
       <DialogContent className="max-w-md bg-slate-900 border-slate-800 text-slate-100">
         <DialogHeader>
           <div className="flex items-center gap-2.5">
-            <div className="size-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <div className="size-9 rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <ClipboardCheck className="size-4.5" />
             </div>
             <div>
@@ -110,7 +110,7 @@ export function AddTaskModal({
                   key={item.id}
                   type="button"
                   onClick={() => setType(item.id)}
-                  className={`p-2 rounded-xl border text-xs font-medium transition-all ${
+                  className={`p-2 rounded-md border text-xs font-medium transition-all ${
                     type === item.id
                       ? 'bg-indigo-600/20 border-indigo-500 text-indigo-300 font-bold'
                       : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
@@ -128,7 +128,7 @@ export function AddTaskModal({
             <select
               value={employeeId}
               onChange={(e) => setEmployeeId(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
+              className="w-full h-10 px-3 rounded-sm bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
             >
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -141,7 +141,7 @@ export function AddTaskModal({
           {/* Task Title */}
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Task Milestone <span className="text-red-400">*</span>
+              Task Milestone <span className="text-rose-400">*</span>
             </label>
             <Input
               required
@@ -159,7 +159,7 @@ export function AddTaskModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
+                className="w-full h-10 px-3 rounded-sm bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
               >
                 <option value="HR">HR / Compliance</option>
                 <option value="IT">IT / Equipment</option>
@@ -187,7 +187,7 @@ export function AddTaskModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Requires serial number logging in Assets registry."
-              className="w-full p-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-none"
+              className="w-full p-2 rounded-sm bg-slate-950 border border-slate-700 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-none"
             />
           </div>
 
@@ -203,7 +203,7 @@ export function AddTaskModal({
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs shadow-md shadow-indigo-600/25"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs shadow-md"
             >
               {submitting ? 'Adding...' : 'Add Task'}
             </Button>

@@ -90,24 +90,24 @@ export function NotificationBell() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
-        className="relative size-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors cursor-pointer"
+        className="relative size-10 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors cursor-pointer"
       >
         <Bell className="size-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-[#F37021] px-1 text-[10px] leading-none font-bold text-white shadow-xs">
+          <span className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-sm bg-orange-500 px-1 text-[11px] leading-none font-bold text-white shadow-xs">
             {badgeText}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-80 sm:w-96 rounded-2xl border border-border/80 bg-card shadow-2xl overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
+        <div className="absolute right-0 z-50 mt-2 w-80 sm:w-96 rounded-md border border-border/80 bg-card shadow-lg overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm text-foreground">Notifications</span>
               {unreadCount > 0 && (
-                <span className="rounded-full bg-[#F37021]/15 px-2 py-0.5 text-[10px] font-bold text-[#F37021]">
+                <span className="rounded-sm bg-orange-500/15 px-2 py-0.5 text-[11px] font-bold text-orange-500">
                   {unreadCount} new
                 </span>
               )}

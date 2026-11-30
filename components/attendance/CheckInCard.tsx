@@ -74,14 +74,14 @@ export function CheckInCard({
   };
 
   return (
-    <Card className="overflow-hidden border-[#252175]/20 dark:border-[#4f46e5]/30 bg-gradient-to-br from-[#252175]/5 via-[#f37021]/5 to-transparent">
+    <Card className="overflow-hidden border-indigo-800/20 dark:border-indigo-600/30 bg-indigo-800/5">
       <CardContent className="p-5 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="p-3.5 rounded-2xl bg-gradient-to-tr from-[#252175] to-[#f37021] text-white shadow-md shadow-[#252175]/25">
+          <div className="p-3.5 rounded-md bg-indigo-800 text-white shadow-md">
             <Clock className="size-6" />
           </div>
           <div>
-            <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
+            <h3 className="font-semibold text-base text-slate-900 dark:text-white">
               Today’s Attendance Punch
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -92,22 +92,22 @@ export function CheckInCard({
 
         <div className="flex items-center gap-6 text-center">
           <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">First In</span>
-            <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100 font-mono">
+            <span className="text-[11px] font-bold text-slate-400 uppercase">First In</span>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 font-mono">
               {formatTime(attendance?.firstInAt)}
             </p>
           </div>
           <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
           <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">Last Out</span>
-            <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100 font-mono">
+            <span className="text-[11px] font-bold text-slate-400 uppercase">Last Out</span>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 font-mono">
               {formatTime(attendance?.lastOutAt)}
             </p>
           </div>
           <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
           <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">Worked</span>
-            <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+            <span className="text-[11px] font-bold text-slate-400 uppercase">Worked</span>
+            <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 font-mono">
               {formatDuration(attendance?.workedMinutes || 0)}
             </p>
           </div>
@@ -133,7 +133,7 @@ export function CheckInCard({
               Check Out
             </Button>
           ) : (
-            <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-2 rounded-xl">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-2 rounded-md">
               <CheckCircle2 className="size-4" />
               Shift Completed
             </div>

@@ -88,8 +88,8 @@ export function BalanceAdjustDialog({
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#252175] dark:text-white flex items-center gap-2">
-              <SlidersHorizontal className="size-5 text-[#F37021]" />
+            <DialogTitle className="text-xl font-bold text-indigo-800 dark:text-white flex items-center gap-2">
+              <SlidersHorizontal className="size-5 text-orange-500" />
               Adjust {leaveTypeName} Allowance
             </DialogTitle>
             <DialogDescription>
@@ -139,7 +139,7 @@ export function BalanceAdjustDialog({
             <Button
               type="submit"
               disabled={loading}
-              className="bg-[#252175] hover:bg-[#1d1a5c] text-white"
+              className="bg-indigo-800 hover:bg-indigo-900 text-white"
             >
               {loading && <Loader2 className="size-4 mr-2 animate-spin" />}
               Save Adjustment

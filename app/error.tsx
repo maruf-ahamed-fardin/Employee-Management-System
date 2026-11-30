@@ -16,11 +16,11 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-[#090d16]">
-      <div className="p-4 rounded-3xl bg-rose-500/10 text-rose-500 mb-4">
+    <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-slate-950">
+      <div className="p-4 rounded-md bg-rose-500/10 text-rose-500 mb-4">
         <AlertTriangle className="size-10" />
       </div>
-      <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+      <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
         Something unexpected happened
       </h2>
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm">

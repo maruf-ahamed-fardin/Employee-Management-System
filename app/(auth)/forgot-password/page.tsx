@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
           </Link>
         </div>
 
-        <Card className="border-border shadow-xl bg-card">
+        <Card className="border-border shadow-md bg-card">
           <CardHeader>
             <CardTitle>Reset your password</CardTitle>
             <CardDescription>

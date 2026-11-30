@@ -124,7 +124,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-slate-900 border-slate-800 text-slate-100">
           <DialogHeader>
             <div className="flex items-center gap-2.5">
-              <div className="size-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <div className="size-9 rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                 <FileSpreadsheet className="size-4.5" />
               </div>
               <div>
@@ -138,7 +138,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
 
           <div className="space-y-4 pt-2">
             {/* Template Download Banner */}
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs">
+            <div className="flex items-center justify-between p-3 rounded-md bg-slate-950/60 border border-slate-800 text-xs">
               <div className="space-y-0.5">
                 <p className="font-semibold text-white">Need a spreadsheet template?</p>
                 <p className="text-slate-400 text-[11px]">Download our standardized CSV format with sample data.</p>
@@ -163,7 +163,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
                 type="file"
                 accept=".csv"
                 onChange={handleFileChange}
-                className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer"
+                className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer"
               />
             </div>
 
@@ -180,7 +180,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
                   parseCsv(e.target.value);
                 }}
                 placeholder="Paste CSV rows here..."
-                className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-[11px] focus:outline-none focus:border-indigo-500"
+                className="w-full p-2.5 rounded-md bg-slate-950 border border-slate-800 text-white font-mono text-[11px] focus:outline-none focus:border-indigo-500"
               />
             </div>
 
@@ -193,7 +193,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
                     <span>Parsed {parsedRows.length} valid employee records</span>
                   </span>
                 </div>
-                <div className="max-h-40 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                <div className="max-h-40 overflow-y-auto rounded-md border border-slate-800 bg-slate-950/80">
                   <table className="w-full text-left text-[11px]">
                     <thead className="bg-slate-900 border-b border-slate-800 text-slate-400">
                       <tr>
@@ -234,7 +234,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
               type="button"
               disabled={submitting || parsedRows.length === 0}
               onClick={handleImport}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs gap-1.5 shadow-md shadow-emerald-600/25"
+              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs gap-1.5 shadow-md"
             >
               <Upload className="size-3.5" />
               <span>{submitting ? 'Importing...' : `Import ${parsedRows.length} Employees`}</span>

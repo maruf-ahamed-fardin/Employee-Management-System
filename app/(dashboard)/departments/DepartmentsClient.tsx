@@ -61,7 +61,7 @@ export function DepartmentsClient({ initialDepartments = [] }: { initialDepartme
           <Card key={dept.id} className="hover:border-indigo-500/30 transition-all group">
             <CardContent className="p-5 space-y-3">
               <div className="flex items-start justify-between">
-                <div className="p-3 rounded-2xl bg-primary/10 text-primary">
+                <div className="p-3 rounded-md bg-primary/10 text-primary">
                   <Building2 className="size-6" />
                 </div>
                 <Badge variant="secondary" className="font-mono text-xs">
@@ -70,7 +70,7 @@ export function DepartmentsClient({ initialDepartments = [] }: { initialDepartme
               </div>
 
               <div>
-                <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
+                <h3 className="font-semibold text-base text-slate-900 dark:text-white">
                   <Link href={`/departments/${dept.id}`} className="hover:text-primary transition-colors hover:underline">
                     {dept.name}
                   </Link>
@@ -83,7 +83,7 @@ export function DepartmentsClient({ initialDepartments = [] }: { initialDepartme
               {/* Department Head */}
               {dept.head && (
                 <div className="flex items-center gap-2 py-2 border-y border-slate-100 dark:border-slate-800">
-                  <div className="size-7 rounded-full bg-[#252175]/15 dark:bg-[#252175]/30 flex items-center justify-center text-xs font-bold text-[#252175] dark:text-[#F37021] shrink-0">
+                  <div className="size-7 rounded-full bg-indigo-800/15 dark:bg-indigo-800/30 flex items-center justify-center text-xs font-bold text-indigo-800 dark:text-orange-500 shrink-0">
                     {`${dept.head.firstName[0]}${dept.head.lastName[0]}`}
                   </div>
                   <div className="min-w-0">

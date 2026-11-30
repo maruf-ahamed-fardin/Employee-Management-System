@@ -40,7 +40,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-md border border-slate-200/80 bg-white overflow-hidden shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <Table>
         <TableHeader>
           <TableRow>
@@ -96,7 +96,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                         <p className="text-xs font-medium text-foreground truncate" title={topTask.title}>
                           {topTask.title}
                         </p>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[11px] text-muted-foreground">
                           {activeTasks.length} active {activeTasks.length === 1 ? 'task' : 'tasks'}
                         </span>
                       </div>
@@ -106,13 +106,13 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                   </TableCell>
                   <TableCell>
                     <div className="w-28 space-y-1">
-                      <div className="flex items-center justify-between text-[10px]">
+                      <div className="flex items-center justify-between text-[11px]">
                         <span
                           className={`font-semibold ${
                             activeTasks.length === 0
                               ? 'text-emerald-600 dark:text-emerald-400'
                               : activeTasks.length <= 2
-                              ? 'text-sky-600 dark:text-sky-400'
+                              ? 'text-blue-600 dark:text-blue-400'
                               : 'text-amber-600 dark:text-amber-400'
                           }`}
                         >
@@ -124,13 +124,13 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                           {Math.min(100, Math.round((activeTasks.length / 5) * 100))}%
                         </span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-secondary/80 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-sm bg-secondary/80 overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-300 ${
+                          className={`h-full rounded-sm transition-all duration-300 ${
                             activeTasks.length === 0
                               ? 'bg-emerald-500'
                               : activeTasks.length <= 2
-                              ? 'bg-sky-500'
+                              ? 'bg-blue-500'
                               : 'bg-amber-500'
                           }`}
                           style={{
@@ -162,7 +162,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                       <Link
                         href={`/employees/${emp.id}`}
                         title="View Profile"
-                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-sm p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                       >
                         <Eye className="size-4" />
                       </Link>
@@ -170,7 +170,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                       <Link
                         href={`/employees/${emp.id}/edit`}
                         title="Edit Record"
-                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        className="rounded-sm p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                       >
                         <Edit3 className="size-4" />
                       </Link>
@@ -179,7 +179,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                         type="button"
                         onClick={() => handleDelete(emp.id, fullName)}
                         title="Delete Employee"
-                        className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                        className="rounded-sm p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                       >
                         <Trash2 className="size-4" />
                       </button>

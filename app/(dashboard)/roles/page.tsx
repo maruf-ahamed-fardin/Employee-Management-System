@@ -59,7 +59,7 @@ export default async function RolesPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           Roles & Access Permissions
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -75,7 +75,7 @@ export default async function RolesPage({
             <Link
               key={r.id}
               href={`/roles?role=${r.key}`}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold transition-all shrink-0 ${
                 isSelected
                   ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
                   : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
@@ -83,7 +83,7 @@ export default async function RolesPage({
             >
               <span>{r.name}</span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
+                className={`rounded-sm px-2 py-0.5 text-[11px] font-mono ${
                   isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
                 }`}
               >
@@ -96,7 +96,7 @@ export default async function RolesPage({
 
       {/* Selected Role Meta */}
       {activeRole && (
-        <div className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-xs">
+        <div className="flex items-center justify-between rounded-md border border-border/80 bg-card p-4 shadow-xs">
           <div className="space-y-0.5">
             <h2 className="text-base font-bold text-foreground flex items-center gap-2">
               <KeyRound className="size-4 text-primary" />

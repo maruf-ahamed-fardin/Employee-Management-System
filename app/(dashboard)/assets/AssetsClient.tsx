@@ -194,7 +194,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <span className="px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
               Hardware & Equipment Hub
             </span>
           </div>
@@ -218,7 +218,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
           </Button>
           <Button
             onClick={() => setAddModalOpen(true)}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium gap-2 shadow-lg shadow-indigo-600/25"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium gap-2 shadow-lg"
           >
             <Plus className="w-4 h-4" />
             Register Asset
@@ -229,12 +229,12 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Assets & Valuation */}
-        <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 relative overflow-hidden group hover:border-slate-700 transition-all">
+        <div className="p-4 rounded-md bg-slate-900/80 border border-slate-800/80 relative overflow-hidden group hover:border-slate-700 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Total Inventory
             </span>
-            <div className="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300">
+            <div className="w-8 h-8 rounded-md bg-slate-800 flex items-center justify-center text-slate-300">
               <Box className="w-4 h-4" />
             </div>
           </div>
@@ -248,12 +248,12 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
         </div>
 
         {/* Assigned */}
-        <div className="p-4 rounded-2xl bg-indigo-950/20 border border-indigo-900/40 relative overflow-hidden group hover:border-indigo-800/60 transition-all">
+        <div className="p-4 rounded-md bg-indigo-950/20 border border-indigo-900/40 relative overflow-hidden group hover:border-indigo-800/60 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
               Assigned to Staff
             </span>
-            <div className="w-8 h-8 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+            <div className="w-8 h-8 rounded-md bg-indigo-500/10 flex items-center justify-center text-indigo-400">
               <User className="w-4 h-4" />
             </div>
           </div>
@@ -267,12 +267,12 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
         </div>
 
         {/* Available In Stock */}
-        <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-900/40 relative overflow-hidden group hover:border-emerald-800/60 transition-all">
+        <div className="p-4 rounded-md bg-emerald-950/20 border border-emerald-900/40 relative overflow-hidden group hover:border-emerald-800/60 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
               Available in Stock
             </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-md bg-emerald-500/10 flex items-center justify-center text-emerald-400">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
@@ -284,12 +284,12 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
         </div>
 
         {/* Maintenance / Repair */}
-        <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-900/40 relative overflow-hidden group hover:border-amber-800/60 transition-all">
+        <div className="p-4 rounded-md bg-amber-950/20 border border-amber-900/40 relative overflow-hidden group hover:border-amber-800/60 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">
               In Repair / Service
             </span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+            <div className="w-8 h-8 rounded-md bg-amber-500/10 flex items-center justify-center text-amber-400">
               <Wrench className="w-4 h-4" />
             </div>
           </div>
@@ -302,7 +302,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
       </div>
 
       {/* Filter Tabs & Search Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800/80">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-md border border-slate-800/80">
         {/* Status Tabs */}
         <div className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
           {[
@@ -317,7 +317,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
               <button
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 ${
                   active
                     ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
@@ -325,7 +325,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                  className={`text-[11px] px-1.5 py-0.2 rounded-sm font-mono ${
                     active ? 'bg-indigo-800/80 text-white' : 'bg-slate-800 text-slate-400'
                   }`}
                 >
@@ -343,7 +343,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
             placeholder="Search by tag, name, serial, staff..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 pr-3 h-9 text-xs bg-slate-950/70 border-slate-800 text-white placeholder:text-slate-500 rounded-xl focus:border-indigo-500"
+            className="pl-9 pr-3 h-9 text-xs bg-slate-950/70 border-slate-800 text-white placeholder:text-slate-500 rounded-md focus:border-indigo-500"
           />
         </form>
       </div>
@@ -355,7 +355,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
         </span>
         <button
           onClick={() => setCategoryFilter('ALL')}
-          className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+          className={`px-2.5 py-1 rounded-sm text-xs font-medium transition-all ${
             categoryFilter === 'ALL'
               ? 'bg-slate-700 text-white'
               : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
@@ -370,7 +370,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
             <button
               key={key}
               onClick={() => setCategoryFilter(key)}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-medium transition-all ${
                 active
                   ? 'bg-indigo-600/20 border border-indigo-500 text-indigo-300'
                   : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
@@ -384,7 +384,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
       </div>
 
       {/* Inventory Table / Cards */}
-      <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 overflow-hidden">
+      <div className="rounded-md border border-slate-800/80 bg-slate-900/60 overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-slate-500 flex flex-col items-center justify-center gap-3">
             <RefreshCw className="w-6 h-6 animate-spin text-indigo-400" />
@@ -437,7 +437,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                       {/* Asset & Model */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-indigo-400 shrink-0 group-hover:border-indigo-500/40 transition-colors">
+                          <div className="w-9 h-9 rounded-md bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-indigo-400 shrink-0 group-hover:border-indigo-500/40 transition-colors">
                             <CategoryIcon className="w-4 h-4" />
                           </div>
                           <div>
@@ -458,7 +458,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                             {asset.assetTag}
                           </div>
                           {asset.serialNumber && (
-                            <div className="text-[10px] font-mono text-slate-500 truncate max-w-[140px]">
+                            <div className="text-[11px] font-mono text-slate-500 truncate max-w-[140px]">
                               SN: {asset.serialNumber}
                             </div>
                           )}
@@ -468,11 +468,11 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                       {/* Condition */}
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-semibold ${
                             asset.condition === 'NEW'
                               ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                               : asset.condition === 'GOOD'
-                              ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20'
+                              ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                               : asset.condition === 'FAIR'
                               ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
                               : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
@@ -493,7 +493,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                               <div className="font-medium text-white text-xs">
                                 {asset.firstName} {asset.lastName}
                               </div>
-                              <div className="text-[10px] text-slate-500">
+                              <div className="text-[11px] text-slate-500">
                                 {asset.employeeCode} • {asset.departmentName || 'Staff'}
                               </div>
                             </div>
@@ -511,7 +511,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                           <div className="text-white font-medium text-xs">
                             {formatCurrency(asset.purchaseCost || 0)}
                           </div>
-                          <div className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
+                          <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
                             <MapPin className="w-3 h-3" />
                             <span className="truncate max-w-[120px]">{asset.location || 'Dhaka HQ'}</span>
                           </div>
@@ -521,7 +521,7 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                       {/* Status */}
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-semibold ${
                             asset.status === 'AVAILABLE'
                               ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                               : asset.status === 'ASSIGNED'

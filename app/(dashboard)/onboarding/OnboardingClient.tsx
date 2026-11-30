@@ -152,7 +152,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <span className="px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
               Employee Lifecycle & Clearances
             </span>
           </div>
@@ -179,7 +179,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
               setSelectedEmpId(undefined);
               setModalOpen(true);
             }}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium gap-1.5 shadow-md shadow-indigo-600/25 text-xs"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium gap-1.5 shadow-md text-xs"
           >
             <Plus className="size-4" />
             Add Lifecycle Task
@@ -189,10 +189,10 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div className="p-4 rounded-md bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Cases</span>
-            <div className="size-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+            <div className="size-8 rounded-md bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
               <User className="size-4" />
             </div>
           </div>
@@ -205,12 +205,12 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
           <div className="mt-1 text-xs text-indigo-500 font-medium">New hire & exit workflows</div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+        <div className="p-4 rounded-md bg-emerald-500/5 border border-emerald-500/20">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
               Completed Tasks
             </span>
-            <div className="size-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+            <div className="size-8 rounded-md bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
               <CheckCircle2 className="size-4" />
             </div>
           </div>
@@ -225,12 +225,12 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
+        <div className="p-4 rounded-md bg-amber-500/5 border border-amber-500/20">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
               Pending Actions
             </span>
-            <div className="size-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+            <div className="size-8 rounded-md bg-amber-500/15 text-amber-500 flex items-center justify-center">
               <Clock className="size-4" />
             </div>
           </div>
@@ -243,27 +243,27 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
           <div className="mt-1 text-xs text-amber-600 dark:text-amber-400">IT, NDA, & verification</div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-sky-500/5 border border-sky-500/20">
+        <div className="p-4 rounded-md bg-blue-500/5 border border-blue-500/20">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
+            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
               Hardware Alignment
             </span>
-            <div className="size-8 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center">
+            <div className="size-8 rounded-md bg-blue-500/15 text-blue-500 flex items-center justify-center">
               <Laptop className="size-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-sky-600 dark:text-sky-300 font-mono">
+            <span className="text-2xl font-bold text-blue-600 dark:text-blue-300 font-mono">
               Active
             </span>
-            <span className="text-xs text-sky-500/80">linked to /assets</span>
+            <span className="text-xs text-blue-500/80">linked to /assets</span>
           </div>
-          <div className="mt-1 text-xs text-sky-600 dark:text-sky-400">Direct inventory dispatch</div>
+          <div className="mt-1 text-xs text-blue-600 dark:text-blue-400">Direct inventory dispatch</div>
         </div>
       </div>
 
       {/* Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900/60 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900/60 p-3 rounded-md border border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center gap-1.5">
           {[
             { id: 'ALL', label: 'All Lifecycle Cases' },
@@ -273,7 +273,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
             <button
               key={tab.id}
               onClick={() => setTypeFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                 typeFilter === tab.id
                   ? 'bg-indigo-600 text-white shadow-xs'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
@@ -302,7 +302,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
           <p className="text-xs">Loading employee lifecycle checklists...</p>
         </div>
       ) : filteredCases.length === 0 ? (
-        <div className="p-12 text-center text-slate-400 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800">
+        <div className="p-12 text-center text-slate-400 rounded-md border border-dashed border-slate-300 dark:border-slate-800">
           <ClipboardCheck className="size-10 mx-auto text-slate-400 mb-2" />
           <p className="font-bold text-slate-700 dark:text-slate-300 text-sm">No lifecycle cases found</p>
           <p className="text-xs text-slate-400 mt-1">Add tasks for employees joining or leaving the company.</p>
@@ -312,7 +312,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
           {filteredCases.map((c) => (
             <div
               key={c.employeeId}
-              className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-sm space-y-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between"
+              className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-sm space-y-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between"
             >
               {/* Employee Top Profile & Progress */}
               <div className="flex items-start justify-between gap-3">
@@ -327,7 +327,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                   <div>
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                       <span>{c.fullName}</span>
-                      <span className="font-mono text-[10px] text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded">
+                      <span className="font-mono text-[11px] text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded">
                         {c.employeeCode}
                       </span>
                     </h3>
@@ -339,7 +339,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
 
                 <div className="text-right">
                   <span
-                    className={`inline-block font-mono text-xs font-extrabold px-2 py-0.5 rounded-full ${
+                    className={`inline-block font-mono text-xs font-semibold px-2 py-0.5 rounded-sm ${
                       c.completionPercent === 100
                         ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
                         : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
@@ -347,19 +347,19 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                   >
                     {c.completionPercent}% Ready
                   </span>
-                  <p className="text-[10px] text-slate-400 mt-1">
+                  <p className="text-[11px] text-slate-400 mt-1">
                     {c.completedTasks} of {c.totalTasks} done
                   </p>
                 </div>
               </div>
 
               {/* Progress Bar */}
-              <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div className="h-1.5 w-full rounded-sm bg-slate-100 dark:bg-slate-800 overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
+                  className={`h-full rounded-sm transition-all duration-500 ${
                     c.completionPercent === 100
                       ? 'bg-emerald-500'
-                      : 'bg-gradient-to-r from-indigo-500 to-sky-400'
+                      : 'bg-indigo-500'
                   }`}
                   style={{ width: `${Math.max(5, c.completionPercent)}%` }}
                 />
@@ -372,7 +372,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                   return (
                     <div
                       key={task.id}
-                      className={`flex items-start justify-between gap-2.5 p-2.5 rounded-xl border text-xs transition-all ${
+                      className={`flex items-start justify-between gap-2.5 p-2.5 rounded-md border text-xs transition-all ${
                         isDone
                           ? 'border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-950/40 opacity-75'
                           : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/80 shadow-2xs'
@@ -400,7 +400,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                           >
                             {task.title}
                           </p>
-                          <div className="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
+                          <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
                             <span className="px-1.5 py-0.2 rounded font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">
                               {task.category}
                             </span>

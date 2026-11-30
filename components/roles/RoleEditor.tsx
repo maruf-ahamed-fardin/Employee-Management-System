@@ -108,8 +108,8 @@ export function RoleEditor({
   return (
     <div className="space-y-6">
       {!role.editable && (
-        <div className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-accent/60 p-4 text-xs text-foreground">
-          <div className="size-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-3 rounded-md border border-primary/20 bg-accent/60 p-4 text-xs text-foreground">
+          <div className="size-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center shrink-0">
             <Lock className="size-4" />
           </div>
           <div>
@@ -124,7 +124,7 @@ export function RoleEditor({
       {modules.map(([moduleName, perms]) => (
         <section
           key={moduleName}
-          className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs"
+          className="overflow-hidden rounded-md border border-border/80 bg-card shadow-xs"
         >
           <div className="border-b border-border/60 bg-muted/40 px-5 py-3 flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
@@ -151,13 +151,13 @@ export function RoleEditor({
                     <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                       <span>{p.description}</span>
                       {isEdited && (
-                        <span className="size-1.5 rounded-full bg-[#F37021]" title="Modified" />
+                        <span className="size-1.5 rounded-full bg-orange-500" title="Modified" />
                       )}
                     </p>
                     <p className="font-mono text-[11px] text-muted-foreground">{p.key}</p>
                   </div>
 
-                  <div className="flex items-center gap-1 bg-secondary/60 p-1 rounded-xl border border-border/60 shrink-0">
+                  <div className="flex items-center gap-1 bg-secondary/60 p-1 rounded-md border border-border/60 shrink-0">
                     {SCOPES.map((s) => {
                       const selected = currentScope === s.value;
                       return (
@@ -166,7 +166,7 @@ export function RoleEditor({
                           type="button"
                           disabled={!role.editable || saving}
                           onClick={() => handleScopeChange(p.key, s.value)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                          className={`px-2.5 py-1 rounded-sm text-xs font-semibold transition-all ${
                             selected
                               ? s.value === 'NONE'
                                 ? 'bg-muted-foreground/20 text-foreground shadow-xs'
@@ -188,12 +188,12 @@ export function RoleEditor({
       ))}
 
       {role.editable && (
-        <div className="sticky bottom-4 z-20 flex items-center justify-between gap-3 rounded-2xl border border-border/90 bg-card/95 p-3.5 shadow-xl backdrop-blur">
+        <div className="sticky bottom-4 z-20 flex items-center justify-between gap-3 rounded-md border border-border/90 bg-card/95 p-3.5 shadow-md backdrop-blur">
           <div className="text-xs">
             {changed.length === 0 ? (
               <span className="text-muted-foreground">All permissions up to date</span>
             ) : (
-              <span className="font-bold text-[#F37021]">
+              <span className="font-bold text-orange-500">
                 {changed.length} {changed.length === 1 ? 'change' : 'changes'} not saved
               </span>
             )}

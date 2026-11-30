@@ -34,7 +34,7 @@ export default async function LeaveTypesPage() {
               <span>Back to Leave Dashboard</span>
             </Link>
           </nav>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Leave Policies & Entitlements
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -48,7 +48,7 @@ export default async function LeaveTypesPage() {
       </div>
 
       {/* Types Table Card */}
-      <div className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xs">
+      <div className="overflow-hidden rounded-md border border-border/80 bg-card shadow-xs">
         <div className="border-b border-border/60 bg-muted/40 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CalendarDays className="size-4 text-primary" />
@@ -59,7 +59,7 @@ export default async function LeaveTypesPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-[10px] font-bold tracking-wider">
+            <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-[11px] font-bold tracking-wider">
               <tr>
                 <th className="py-3.5 pl-6 pr-4">Leave Category</th>
                 <th className="py-3.5 px-4">Code</th>
@@ -83,7 +83,7 @@ export default async function LeaveTypesPage() {
                   </td>
                   <td className="py-4 px-4">
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                      className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-0.5 text-[11px] font-semibold ${
                         type.isPaid
                           ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                           : 'bg-muted text-muted-foreground'

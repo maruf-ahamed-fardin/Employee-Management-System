@@ -26,7 +26,7 @@ export function Avatar({
   return (
     <div
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-tr from-[#252175] via-[#3730a3] to-[#f37021] text-white font-semibold ring-2 ring-white dark:ring-slate-900 shadow-sm',
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-sm bg-indigo-800 text-white font-semibold ring-2 ring-white dark:ring-slate-900 shadow-sm',
         sizeClasses[size],
         className
       )}
@@ -58,7 +58,7 @@ export function AvatarFallback({
   return (
     <span
       className={cn(
-        'flex size-full items-center justify-center rounded-full bg-[#252175] text-[#F37021] font-bold',
+        'flex size-full items-center justify-center rounded-sm bg-indigo-800 text-orange-500 font-bold',
         className
       )}
     >

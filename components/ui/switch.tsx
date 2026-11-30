@@ -19,8 +19,8 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
         disabled={disabled}
         onClick={() => onCheckedChange?.(!checked)}
         className={cn(
-          'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#252175] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-          checked ? 'bg-[#252175] dark:bg-[#F37021]' : 'bg-slate-200 dark:bg-slate-700',
+          'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-sm border-2 border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+          checked ? 'bg-indigo-800 dark:bg-orange-500' : 'bg-slate-200 dark:bg-slate-700',
           className
         )}
       >

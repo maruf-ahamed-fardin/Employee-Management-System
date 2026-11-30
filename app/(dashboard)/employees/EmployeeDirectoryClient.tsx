@@ -131,7 +131,7 @@ export function EmployeeDirectoryClient({
       {/* Grid View vs Table View */}
       {viewMode === 'grid' ? (
         filteredEmployees.length === 0 ? (
-          <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
+          <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 p-8">
             <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
               No employees matched your filter criteria
             </p>

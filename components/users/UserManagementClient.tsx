@@ -239,7 +239,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="h-10 rounded-xl border border-input bg-background px-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-[#252175]"
+            className="h-10 rounded-md border border-input bg-background px-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-800"
           >
             <option value="">All Roles</option>
             {roles.map((r) => (
@@ -252,7 +252,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 rounded-xl border border-input bg-background px-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-[#252175]"
+            className="h-10 rounded-md border border-input bg-background px-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-800"
           >
             <option value="">All Statuses</option>
             <option value="ACTIVE">Active</option>
@@ -266,15 +266,15 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
             setCreateRoleId(roles[0]?.id || '');
             setCreateOpen(true);
           }}
-          className="bg-[#252175] hover:bg-[#1d1a5c] text-white gap-2 font-medium shrink-0"
+          className="bg-indigo-800 hover:bg-indigo-900 text-white gap-2 font-medium shrink-0"
         >
-          <UserPlus className="size-4 text-[#F37021]" />
+          <UserPlus className="size-4 text-orange-500" />
           Create User Account
         </Button>
       </div>
 
       {/* Users Table */}
-      <div className="rounded-2xl border bg-card overflow-hidden shadow-sm">
+      <div className="rounded-md border bg-card overflow-hidden shadow-sm">
         <Table>
           <TableHeader className="bg-muted/40">
             <TableRow>
@@ -306,7 +306,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
                         <Avatar initials={initials} size="sm" />
                         <div>
                           <p className="font-semibold text-foreground text-sm">{u.email}</p>
-                          <p className="text-[10px] text-muted-foreground font-mono">ID: {u.id.slice(0, 8)}</p>
+                          <p className="text-[11px] text-muted-foreground font-mono">ID: {u.id.slice(0, 8)}</p>
                         </div>
                       </div>
                     </TableCell>
@@ -322,7 +322,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
                         }
                         className="font-bold text-xs gap-1"
                       >
-                        <Shield className="size-3 text-[#F37021]" />
+                        <Shield className="size-3 text-orange-500" />
                         {u.roleRef?.name || u.role}
                       </Badge>
                     </TableCell>
@@ -365,7 +365,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-8 text-[#252175] dark:text-[#F37021] hover:bg-[#252175]/10"
+                          className="size-8 text-indigo-800 dark:text-orange-500 hover:bg-indigo-800/10"
                           title="Change Role"
                           onClick={() => {
                             setSelectedUser(u);
@@ -380,7 +380,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-8 text-[#252175] dark:text-[#F37021] hover:bg-[#252175]/10"
+                          className="size-8 text-indigo-800 dark:text-orange-500 hover:bg-indigo-800/10"
                           title="Reset Password"
                           onClick={() => {
                             setSelectedUser(u);
@@ -424,8 +424,8 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleCreateUser}>
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-[#252175] dark:text-white flex items-center gap-2">
-                <UserPlus className="size-5 text-[#F37021]" />
+              <DialogTitle className="text-xl font-bold text-indigo-800 dark:text-white flex items-center gap-2">
+                <UserPlus className="size-5 text-orange-500" />
                 Create User Login
               </DialogTitle>
               <DialogDescription>
@@ -439,7 +439,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
                   Link to Employee (Optional)
                 </Label>
                 <select
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#252175]"
+                  className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-800"
                   value={createEmployeeId}
                   onChange={(e) => handleEmployeeChange(e.target.value)}
                 >
@@ -485,7 +485,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
                   Role & Permissions
                 </Label>
                 <select
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#252175]"
+                  className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-800"
                   value={createRoleId}
                   onChange={(e) => setCreateRoleId(e.target.value)}
                   required
@@ -506,7 +506,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
               <Button
                 type="submit"
                 disabled={loading}
-                className="bg-[#252175] hover:bg-[#1d1a5c] text-white"
+                className="bg-indigo-800 hover:bg-indigo-900 text-white"
               >
                 {loading && <Loader2 className="size-4 mr-2 animate-spin" />}
                 Create User
@@ -521,8 +521,8 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleChangeRole}>
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-[#252175] dark:text-white flex items-center gap-2">
-                <UserCog className="size-5 text-[#F37021]" />
+              <DialogTitle className="text-xl font-bold text-indigo-800 dark:text-white flex items-center gap-2">
+                <UserCog className="size-5 text-orange-500" />
                 Change User Role
               </DialogTitle>
               <DialogDescription>
@@ -535,7 +535,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
                 Select New Role
               </Label>
               <select
-                className="mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#252175]"
+                className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-800"
                 value={newRoleId}
                 onChange={(e) => setNewRoleId(e.target.value)}
                 required
@@ -555,7 +555,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
               <Button
                 type="submit"
                 disabled={loading}
-                className="bg-[#252175] hover:bg-[#1d1a5c] text-white"
+                className="bg-indigo-800 hover:bg-indigo-900 text-white"
               >
                 {loading && <Loader2 className="size-4 mr-2 animate-spin" />}
                 Save Role
@@ -570,8 +570,8 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleResetPassword}>
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-[#252175] dark:text-white flex items-center gap-2">
-                <KeyRound className="size-5 text-[#F37021]" />
+              <DialogTitle className="text-xl font-bold text-indigo-800 dark:text-white flex items-center gap-2">
+                <KeyRound className="size-5 text-orange-500" />
                 Reset User Password
               </DialogTitle>
               <DialogDescription>
@@ -600,7 +600,7 @@ export function UserManagementClient({ initialUsers, roles, unlinkedEmployees }:
               <Button
                 type="submit"
                 disabled={loading}
-                className="bg-[#252175] hover:bg-[#1d1a5c] text-white"
+                className="bg-indigo-800 hover:bg-indigo-900 text-white"
               >
                 {loading && <Loader2 className="size-4 mr-2 animate-spin" />}
                 Confirm Reset

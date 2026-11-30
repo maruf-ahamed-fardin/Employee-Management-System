@@ -27,7 +27,7 @@ export function MobileNav() {
       />
 
       {/* Drawer */}
-      <div className="relative z-50 flex flex-col w-72 max-w-[80vw] bg-white dark:bg-[#0b1120] border-r border-border shadow-2xl h-full p-4">
+      <div className="relative z-50 flex flex-col w-72 max-w-[80vw] bg-white dark:bg-slate-950 border-r border-border shadow-lg h-full p-4">
         <div className="flex items-center justify-between pb-4 border-b border-border">
           <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)}>
             <SeloraLogo size="sm" subtitle="EMS Enterprise" />
@@ -35,7 +35,7 @@ export function MobileNav() {
           <button
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close menu"
-            className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="p-1.5 rounded-sm text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             <X className="size-5" />
           </button>
@@ -51,7 +51,7 @@ export function MobileNav() {
 
             return (
               <div key={sectionName} className="space-y-1">
-                <div className="px-3 pb-1 pt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   {sectionName}
                 </div>
 
@@ -65,7 +65,7 @@ export function MobileNav() {
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
                       className={cn(
-                        'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
+                        'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors',
                         isActive
                           ? 'bg-primary text-primary-foreground font-bold shadow-sm'
                           : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -74,7 +74,7 @@ export function MobileNav() {
                       <Icon
                         className={cn(
                           'size-4.5 shrink-0',
-                          isActive ? 'text-[#f37021] dark:text-[#fb923c]' : 'text-slate-400'
+                          isActive ? 'text-orange-500 dark:text-orange-400' : 'text-slate-400'
                         )}
                       />
                       <span>{item.title}</span>

@@ -77,10 +77,10 @@ const PALETTES: Record<ReportTimeSeries['palette'], string> = {
     '[--c0:#1baf7a] [--c1:#eda100] [--c2:#2a78d6] [--c3:#e34948] dark:[--c0:#199e70] dark:[--c1:#c98500] dark:[--c2:#3987e5] dark:[--c3:#e66767]',
 };
 
-const cardClass = 'rounded-2xl border bg-card shadow-[var(--shadow-panel)]';
+const cardClass = 'rounded-md border bg-card shadow-[var(--shadow-panel)]';
 
 const selectClass =
-  'h-10 w-full appearance-none rounded-xl border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
 
 const formatDay = (date: string) =>
   new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
@@ -149,7 +149,7 @@ function ColumnChart({ chart }: { chart: ReportTimeSeries }) {
 
       {peak === 0 ? (
         <div className="flex h-48 flex-col items-center justify-center gap-3 text-center sm:h-56">
-          <div className="flex size-11 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+          <div className="flex size-11 items-center justify-center rounded-md bg-muted text-muted-foreground">
             <BarChart3 className="size-5" />
           </div>
           <p className="text-sm text-muted-foreground">Nothing recorded in this period.</p>
@@ -225,7 +225,7 @@ function ColumnChart({ chart }: { chart: ReportTimeSeries }) {
               {/* Tooltip */}
               {activePoint && active !== null && (
                 <div
-                  className="pointer-events-none absolute bottom-full z-10 mb-2 w-40 rounded-xl border bg-popover/95 p-3 text-popover-foreground shadow-[var(--shadow-card)] backdrop-blur sm:w-44"
+                  className="pointer-events-none absolute bottom-full z-10 mb-2 w-40 rounded-md border bg-popover/95 p-3 text-popover-foreground shadow-[var(--shadow-card)] sm:w-44"
                   style={{
                     left: `${((active + 0.5) / points.length) * 100}%`,
                     transform: `translateX(-${Math.min(85, Math.max(15, ((active + 0.5) / points.length) * 100))}%)`,
@@ -421,14 +421,14 @@ function DataTable({ table }: { table: ReportData['table'] }) {
             <li key={`${current}-${i}`} className="p-4">
               <div className="flex items-start justify-between gap-3">
                 <p className="min-w-0 truncate text-sm font-semibold text-foreground">{row[table.columns[1].key]}</p>
-                <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-[11px] font-semibold tabular-nums text-muted-foreground">
+                <span className="shrink-0 rounded-sm bg-muted px-2 py-0.5 text-[11px] font-semibold tabular-nums text-muted-foreground">
                   {row[table.columns[0].key]}
                 </span>
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
                 {table.columns.slice(2).map((c) => (
                   <div key={c.key} className="min-w-0">
-                    <dt className="truncate text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</dt>
+                    <dt className="truncate text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</dt>
                     <dd className={cn('mt-0.5 truncate text-sm text-foreground', c.numeric && 'tabular-nums')}>{row[c.key]}</dd>
                   </div>
                 ))}
@@ -552,28 +552,26 @@ export function ReportsClient({
       }`}</style>
 
       {/* Hero header */}
-      <div className="relative isolate rounded-3xl border bg-card shadow-[var(--shadow-card)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl print:hidden">
+      <div className="relative isolate rounded-md border bg-card shadow-[var(--shadow-card)]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-md print:hidden">
           <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'var(--brand-gradient)' }} />
-          <div className="absolute -right-20 -top-28 size-72 rounded-full bg-primary/20 blur-3xl" />
-          <div className="absolute -bottom-32 left-1/4 size-64 rounded-full bg-brand-orange/10 blur-3xl" />
         </div>
 
         <div className="flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
               <Sparkles className="size-3" />
               Workforce analytics
             </span>
-            <h1 className="mt-3 text-2xl font-black tracking-tight text-foreground sm:text-3xl">{report.title} report</h1>
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{report.title} report</h1>
             <p className="mt-1 text-sm text-muted-foreground">{report.description}</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-3 py-1 text-xs font-medium text-foreground backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-sm border bg-background/70 px-3 py-1 text-xs font-medium text-foreground">
                 <Calendar className="size-3.5 text-muted-foreground" />
                 {report.usesDateRange ? `${formatDay(filters.from)} – ${formatDay(filters.to)}` : `As of ${formatDay(filters.to)}`}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-3 py-1 text-xs font-medium text-foreground backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 rounded-sm border bg-background/70 px-3 py-1 text-xs font-medium text-foreground">
                 <Building2 className="size-3.5 text-muted-foreground" />
                 {departmentName || 'All departments'}
               </span>
@@ -581,12 +579,12 @@ export function ReportsClient({
           </div>
 
           <div className={cn('grid shrink-0 gap-2 sm:flex print:hidden', canExport ? 'grid-cols-2' : 'grid-cols-1')}>
-            <Button variant="outline" onClick={() => window.print()} className="gap-2 bg-background/70 backdrop-blur">
+            <Button variant="outline" onClick={() => window.print()} className="gap-2 bg-background/70">
               <Printer className="size-4" />
               Print / PDF
             </Button>
             {canExport && (
-              <Button asChild className="gap-2 shadow-md shadow-primary/25">
+              <Button asChild className="gap-2 shadow-md">
                 <a href={exportHref} download>
                   <FileSpreadsheet className="size-4" />
                   Export CSV
@@ -599,7 +597,7 @@ export function ReportsClient({
 
       {/* Report tabs + filters */}
       <div className={cn(cardClass, 'space-y-3 p-2.5 sm:p-3 print:hidden')}>
-        <nav aria-label="Report types" className="flex gap-1 overflow-x-auto rounded-xl bg-muted/60 p-1 [scrollbar-width:none]">
+        <nav aria-label="Report types" className="flex gap-1 overflow-x-auto rounded-md bg-muted/60 p-1 [scrollbar-width:none]">
           {REPORT_TABS.map(({ key, label, icon: Icon }) => {
             const active = filters.type === key;
             return (
@@ -609,9 +607,9 @@ export function ReportsClient({
                 scroll={false}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-w-fit flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-all sm:px-4',
+                  'inline-flex min-w-fit flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3.5 py-2.5 text-sm font-semibold transition-all sm:px-4',
                   active
-                    ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25'
+                    ? 'bg-primary text-primary-foreground shadow-md'
                     : 'text-muted-foreground hover:bg-background hover:text-foreground'
                 )}
               >
@@ -625,7 +623,7 @@ export function ReportsClient({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           {report.usesDateRange ? (
             <>
-              <div className="flex gap-1 overflow-x-auto rounded-xl border bg-background p-1 [scrollbar-width:none]">
+              <div className="flex gap-1 overflow-x-auto rounded-md border bg-background p-1 [scrollbar-width:none]">
                 {PRESETS.map((p) => (
                   <button
                     key={p.key}
@@ -633,7 +631,7 @@ export function ReportsClient({
                     onClick={() => navigate({ preset: p.key, rangeExplicit: true })}
                     aria-pressed={filters.preset === p.key}
                     className={cn(
-                      'min-w-fit flex-1 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors lg:flex-none lg:py-1.5',
+                      'min-w-fit flex-1 whitespace-nowrap rounded-sm px-3 py-2 text-xs font-semibold transition-colors lg:flex-none lg:py-1.5',
                       filters.preset === p.key ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
                     )}
                   >
@@ -709,13 +707,12 @@ export function ReportsClient({
               <div
                 key={kpi.label}
                 className={cn(
-                  'relative isolate overflow-hidden rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] sm:p-5',
+                  'relative isolate overflow-hidden rounded-md border p-4 transition-all duration-200 hover:shadow-[var(--shadow-card)] sm:p-5',
                   hero
-                    ? 'col-span-2 border-transparent bg-primary text-primary-foreground shadow-lg shadow-primary/25 lg:col-span-1'
+                    ? 'col-span-2 border-transparent bg-primary text-primary-foreground shadow-lg lg:col-span-1'
                     : 'bg-card shadow-[var(--shadow-panel)]'
                 )}
               >
-                {hero && <div aria-hidden className="absolute -right-8 -top-10 -z-10 size-32 rounded-full bg-white/15 blur-2xl" />}
                 <div className="flex items-start justify-between gap-2">
                   <p
                     className={cn(
@@ -727,14 +724,14 @@ export function ReportsClient({
                   </p>
                   <span
                     className={cn(
-                      'flex size-8 shrink-0 items-center justify-center rounded-lg',
+                      'flex size-8 shrink-0 items-center justify-center rounded-sm',
                       hero ? 'bg-white/15 text-primary-foreground' : 'bg-primary/10 text-brand-blue'
                     )}
                   >
                     <Icon className="size-4" aria-hidden />
                   </span>
                 </div>
-                <p className={cn('mt-3 font-black tracking-tight', hero ? 'text-4xl lg:text-3xl' : 'text-2xl sm:text-3xl')}>{kpi.value}</p>
+                <p className={cn('mt-3 font-semibold tracking-tight', hero ? 'text-4xl lg:text-3xl' : 'text-2xl sm:text-3xl')}>{kpi.value}</p>
                 {kpi.hint && (
                   <p className={cn('mt-1.5 text-[11px] leading-snug', hero ? 'text-primary-foreground/80' : 'text-muted-foreground')}>
                     {kpi.hint}

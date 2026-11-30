@@ -32,7 +32,7 @@ const activities = [
     detail: 'Monthly draft payroll calculated for review',
     time: 'Yesterday',
     icon: FileText,
-    color: 'text-purple-500 bg-purple-500/10',
+    color: 'text-indigo-500 bg-indigo-500/10',
   },
 ];
 
@@ -49,9 +49,9 @@ export function RecentActivity() {
           return (
             <div
               key={act.id}
-              className="flex items-start gap-3.5 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+              className="flex items-start gap-3.5 p-2 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
             >
-              <div className={`p-2 rounded-xl shrink-0 ${act.color}`}>
+              <div className={`p-2 rounded-md shrink-0 ${act.color}`}>
                 <Icon className="size-4" />
               </div>
               <div className="flex-1 min-w-0">

@@ -88,7 +88,7 @@ export function CardActions({
             {copiedLink ? (
               <Check className="size-3.5 text-emerald-600 shrink-0" />
             ) : (
-              <Share2 className="size-3.5 text-[#F37021] shrink-0" />
+              <Share2 className="size-3.5 text-orange-500 shrink-0" />
             )}
             <span className="truncate">{copiedLink ? 'Copied' : 'Share'}</span>
           </Button>
@@ -98,7 +98,7 @@ export function CardActions({
           <SaveContactButton
             card={card}
             size="sm"
-            className="w-full h-9 rounded-xl text-xs font-semibold shadow-xs justify-center"
+            className="w-full h-9 rounded-md text-xs font-semibold shadow-xs justify-center"
           />
 
           <div className="grid grid-cols-2 gap-2">
@@ -107,7 +107,7 @@ export function CardActions({
               variant="outline"
               size="sm"
               onClick={() => setQrOpen(true)}
-              className="h-8.5 rounded-xl gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs justify-center"
+              className="h-8.5 rounded-md gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs justify-center"
             >
               <QrIcon className="size-3.5 text-primary shrink-0" />
               <span>Show QR</span>
@@ -118,12 +118,12 @@ export function CardActions({
               variant="outline"
               size="sm"
               onClick={handleShare}
-              className="h-8.5 rounded-xl gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs justify-center"
+              className="h-8.5 rounded-md gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs justify-center"
             >
               {copiedLink ? (
                 <Check className="size-3.5 text-emerald-600 shrink-0" />
               ) : (
-                <Share2 className="size-3.5 text-[#F37021] shrink-0" />
+                <Share2 className="size-3.5 text-orange-500 shrink-0" />
               )}
               <span>{copiedLink ? 'Copied' : 'Share'}</span>
             </Button>
@@ -132,10 +132,10 @@ export function CardActions({
       )}
 
       <Dialog open={qrOpen} onOpenChange={setQrOpen}>
-        <DialogContent className="max-w-[380px] sm:max-w-md text-center p-6 bg-card border-border shadow-2xl rounded-3xl">
+        <DialogContent className="max-w-[380px] sm:max-w-md text-center p-6 bg-card border-border shadow-lg rounded-md">
           <DialogHeader className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#252175]/10 dark:bg-indigo-500/15 border border-[#252175]/20 dark:border-indigo-500/30 text-xs font-bold text-primary mx-auto mb-1">
-              <Sparkles className="size-3 text-[#f37021]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-indigo-800/10 dark:bg-indigo-500/15 border border-indigo-800/20 dark:border-indigo-500/30 text-xs font-bold text-primary mx-auto mb-1">
+              <Sparkles className="size-3 text-orange-500" />
               <span>Digital Business Card</span>
             </div>
             <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
@@ -158,8 +158,8 @@ export function CardActions({
 
             {/* Employee ID & Department Badge */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-xs">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono font-bold border border-slate-200/60 dark:border-slate-700/60 shadow-xs">
-                <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono font-bold border border-slate-200/60 dark:border-slate-700/60 shadow-xs">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
                 {card.employeeCode}
               </span>
               <span className="text-muted-foreground">•</span>
@@ -174,7 +174,7 @@ export function CardActions({
               variant="outline"
               size="sm"
               onClick={() => copyUrl(getCardUrl())}
-              className="gap-2 font-semibold h-10 px-4 rounded-xl border-border/80"
+              className="gap-2 font-semibold h-10 px-4 rounded-md border-border/80"
             >
               {copiedLink ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
               Copy Link
@@ -183,7 +183,7 @@ export function CardActions({
               variant="default"
               size="sm"
               onClick={() => downloadQrPng(getCardUrl(), `${card.employeeCode}-qr.png`)}
-              className="gap-2 font-semibold h-10 px-4 rounded-xl bg-gradient-to-r from-[#252175] to-[#4f46e5] text-white hover:opacity-95 shadow-md shadow-[#252175]/20 cursor-pointer"
+              className="gap-2 font-semibold h-10 px-4 rounded-md bg-indigo-800 text-white hover:opacity-95 shadow-md cursor-pointer"
             >
               <Download className="size-3.5" />
               Download PNG

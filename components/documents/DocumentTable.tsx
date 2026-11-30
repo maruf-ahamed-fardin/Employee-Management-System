@@ -69,9 +69,9 @@ const DAY_MS = 86_400_000;
 const PREVIEWABLE = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 const selectClass =
-  'h-10 w-full appearance-none rounded-xl border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
 const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
-const cardClass = 'rounded-2xl border bg-card shadow-[var(--shadow-panel)]';
+const cardClass = 'rounded-md border bg-card shadow-[var(--shadow-panel)]';
 
 const fileUrl = (id: string, download = false) => `/api/documents/${id}/file${download ? '?download=1' : ''}`;
 const typeLabel = (doc: DocumentRow) =>
@@ -90,7 +90,7 @@ function formatSize(bytes: number) {
 
 function fileVisual(mimeType: string): { icon: LucideIcon; tone: string; label: string } {
   if (mimeType === 'application/pdf') return { icon: FileText, tone: 'bg-rose-500/10 text-rose-600 dark:text-rose-400', label: 'PDF' };
-  if (mimeType.startsWith('image/')) return { icon: FileImage, tone: 'bg-sky-500/10 text-sky-600 dark:text-sky-400', label: 'Image' };
+  if (mimeType.startsWith('image/')) return { icon: FileImage, tone: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', label: 'Image' };
   if (mimeType.includes('word')) return { icon: FileType2, tone: 'bg-primary/10 text-brand-blue', label: 'Word' };
   return { icon: FileIcon, tone: 'bg-muted text-muted-foreground', label: 'File' };
 }
@@ -113,7 +113,7 @@ function ExpiryBadge({ expiry }: { expiry: Expiry }) {
   }[expiry.state];
   const Icon = styles.icon;
   return (
-    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset', styles.cls)}>
+    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset', styles.cls)}>
       <Icon className="size-3" />
       {expiry.label}
     </span>
@@ -294,14 +294,14 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
     const Icon = doc.hasFile ? visual.icon : FileWarning;
     return (
       <div className="flex min-w-0 items-center gap-3">
-        <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl', doc.hasFile ? visual.tone : 'bg-amber-500/10 text-amber-600 dark:text-amber-400')}>
+        <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-md', doc.hasFile ? visual.tone : 'bg-amber-500/10 text-amber-600 dark:text-amber-400')}>
           <Icon className="size-5" />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span className="truncate text-sm font-semibold text-foreground">{doc.title}</span>
             {doc.isSensitive && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-orange/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-orange-hover dark:text-brand-orange">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-brand-orange/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-orange-hover dark:text-brand-orange">
                 <Lock className="size-2.5" />
                 Confidential
               </span>
@@ -334,18 +334,18 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               onClick={() => setView(active ? 'ALL' : key)}
               aria-pressed={active}
               className={cn(
-                'group relative overflow-hidden rounded-2xl border bg-card p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-5',
+                'group relative overflow-hidden rounded-md border bg-card p-4 text-left transition-all duration-200 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-5',
                 active ? 'border-primary/60 shadow-[var(--shadow-card)] ring-1 ring-primary/40' : 'shadow-[var(--shadow-panel)]'
               )}
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-[11px] font-semibold uppercase leading-4 tracking-wider text-muted-foreground">{label}</p>
-                <span className={cn('relative flex size-8 shrink-0 items-center justify-center rounded-lg', tone)}>
+                <span className={cn('relative flex size-8 shrink-0 items-center justify-center rounded-sm', tone)}>
                   <Icon className="size-4" />
                   {alert && <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-current ring-2 ring-card" />}
                 </span>
               </div>
-              <p className="mt-3 text-2xl font-black tracking-tight text-foreground sm:text-3xl">{counts[key]}</p>
+              <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{counts[key]}</p>
               <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p>
             </button>
           );
@@ -367,7 +367,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               type="button"
               onClick={() => setSearch('')}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <X className="size-3.5" />
             </button>
@@ -398,8 +398,8 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed bg-card px-6 py-16 text-center">
-          <div className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+        <div className="flex flex-col items-center gap-3 rounded-md border border-dashed bg-card px-6 py-16 text-center">
+          <div className="flex size-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
             {hasFilters ? <SearchX className="size-5" /> : <Files className="size-5" />}
           </div>
           <div>
@@ -447,7 +447,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
                         </td>
                       )}
                       <td className="whitespace-nowrap px-6 py-3.5">
-                        <span className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
+                        <span className="inline-flex rounded-sm bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
                       </td>
                       <td className="px-6 py-3.5">
                         <ExpiryBadge expiry={expiry} />
@@ -466,7 +466,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               <li key={doc.id} className={cn(cardClass, 'p-4')}>
                 {titleBlock(doc)}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
+                  <span className="inline-flex rounded-sm bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
                   <ExpiryBadge expiry={expiry} />
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3">
@@ -534,7 +534,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               </DialogHeader>
 
               {editError && (
-                <p role="alert" className="flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+                <p role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                   {editError}
                 </p>
@@ -590,7 +590,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
                     />
                   </div>
                 </div>
-                <label className="flex cursor-pointer items-center gap-3 rounded-xl border bg-muted/20 p-3">
+                <label className="flex cursor-pointer items-center gap-3 rounded-md border bg-muted/20 p-3">
                   <input
                     type="checkbox"
                     checked={edit.isSensitive}

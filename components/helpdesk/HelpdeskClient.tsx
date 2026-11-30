@@ -88,7 +88,7 @@ const CATEGORY_MAP: Record<string, { label: string; icon: any; color: string }> 
   IT_HARDWARE: {
     label: 'IT & Hardware',
     icon: Laptop,
-    color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
+    color: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
   },
   EXPENSE_ISSUE: {
     label: 'Expense Claim',
@@ -98,7 +98,7 @@ const CATEGORY_MAP: Record<string, { label: string; icon: any; color: string }> 
   WORKPLACE_GENERAL: {
     label: 'Workplace & Facility',
     icon: LifeBuoy,
-    color: 'bg-[#f37021]/10 text-[#f37021] dark:text-[#fb923c] border-[#f37021]/20',
+    color: 'bg-orange-500/10 text-orange-500 dark:text-orange-400 border-orange-500/20',
   },
   OTHER: {
     label: 'General Inquiry',
@@ -254,11 +254,11 @@ export function HelpdeskClient({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               HR Helpdesk & Requests
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
-              <LifeBuoy className="size-3 text-[#f37021]" />
+            <span className="inline-flex items-center gap-1 rounded-sm bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
+              <LifeBuoy className="size-3 text-orange-500" />
               <span>{totalCount} Total</span>
             </span>
           </div>
@@ -270,7 +270,7 @@ export function HelpdeskClient({
         <Button
           type="button"
           onClick={() => setCreateModalOpen(true)}
-          className="gap-2 bg-gradient-to-r from-[#252175] to-[#4f46e5] text-white shadow-md shadow-[#252175]/20 hover:opacity-95 rounded-xl cursor-pointer"
+          className="gap-2 bg-indigo-800 text-white shadow-md hover:opacity-95 rounded-md cursor-pointer"
         >
           <Plus className="size-4" />
           <span>New Ticket</span>
@@ -279,44 +279,44 @@ export function HelpdeskClient({
 
       {/* 4 Metric Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-border/80 bg-card/60 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
+        <div className="rounded-md border border-border/80 bg-card/60 p-4.5 shadow-sm space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-muted-foreground">Total Tickets</span>
-            <div className="size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+            <div className="size-8 rounded-md bg-primary/10 text-primary flex items-center justify-center">
               <LifeBuoy className="size-4" />
             </div>
           </div>
-          <p className="text-2xl font-extrabold text-foreground">{totalCount}</p>
+          <p className="text-2xl font-semibold text-foreground">{totalCount}</p>
         </div>
 
-        <div className="rounded-2xl border border-blue-500/20 bg-blue-500/5 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
+        <div className="rounded-md border border-blue-500/20 bg-blue-500/5 p-4.5 shadow-sm space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">Open Tickets</span>
-            <div className="size-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <div className="size-8 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
               <AlertCircle className="size-4" />
             </div>
           </div>
-          <p className="text-2xl font-extrabold text-foreground">{openCount}</p>
+          <p className="text-2xl font-semibold text-foreground">{openCount}</p>
         </div>
 
-        <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
+        <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4.5 shadow-sm space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">In Progress</span>
-            <div className="size-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <div className="size-8 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
               <Clock className="size-4" />
             </div>
           </div>
-          <p className="text-2xl font-extrabold text-foreground">{inProgressCount}</p>
+          <p className="text-2xl font-semibold text-foreground">{inProgressCount}</p>
         </div>
 
-        <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
+        <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-4.5 shadow-sm space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Resolved</span>
-            <div className="size-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="size-8 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <CheckCircle2 className="size-4" />
             </div>
           </div>
-          <p className="text-2xl font-extrabold text-foreground">{resolvedCount}</p>
+          <p className="text-2xl font-semibold text-foreground">{resolvedCount}</p>
         </div>
       </div>
 
@@ -329,7 +329,7 @@ export function HelpdeskClient({
             placeholder="Search tickets, number, or employee..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-10 rounded-xl border border-input bg-card pl-9 pr-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+            className="w-full h-10 rounded-md border border-input bg-card pl-9 pr-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
           />
         </div>
 
@@ -337,7 +337,7 @@ export function HelpdeskClient({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
+            className="h-10 rounded-md border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
           >
             <option value="ALL">All Status</option>
             <option value="OPEN">Open</option>
@@ -349,7 +349,7 @@ export function HelpdeskClient({
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
+            className="h-10 rounded-md border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
           >
             <option value="ALL">All Categories</option>
             <option value="SALARY_CERTIFICATE">Salary Certificate</option>
@@ -362,7 +362,7 @@ export function HelpdeskClient({
       </div>
 
       {/* Tickets List Card */}
-      <div className="rounded-2xl border border-border/80 bg-card overflow-hidden shadow-sm">
+      <div className="rounded-md border border-border/80 bg-card overflow-hidden shadow-sm">
         <div className="divide-y divide-border/60">
           {filteredTickets.map((ticket) => {
             const cat = CATEGORY_MAP[ticket.category] || CATEGORY_MAP.OTHER;
@@ -379,7 +379,7 @@ export function HelpdeskClient({
                 <div className="flex items-start gap-3.5 min-w-0">
                   <div
                     className={cn(
-                      'size-10 rounded-xl border flex items-center justify-center shrink-0 mt-0.5',
+                      'size-10 rounded-md border flex items-center justify-center shrink-0 mt-0.5',
                       cat.color
                     )}
                   >
@@ -413,7 +413,7 @@ export function HelpdeskClient({
                 <div className="flex items-center gap-2.5 self-end md:self-center shrink-0">
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border',
+                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-[11px] font-semibold border',
                       sta.badge
                     )}
                   >
@@ -423,7 +423,7 @@ export function HelpdeskClient({
 
                   <span
                     className={cn(
-                      'px-2 py-0.5 rounded-md text-[10px] font-semibold border',
+                      'px-2 py-0.5 rounded-sm text-[11px] font-semibold border',
                       pri.badge
                     )}
                   >
@@ -450,7 +450,7 @@ export function HelpdeskClient({
 
       {/* Create Ticket Modal */}
       <Dialog open={createModalOpen} onOpenChange={setCreateModalOpen}>
-        <DialogContent className="max-w-lg bg-card border-border shadow-2xl rounded-2xl p-6">
+        <DialogContent className="max-w-lg bg-card border-border shadow-lg rounded-md p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold">New Helpdesk Request</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
@@ -466,7 +466,7 @@ export function HelpdeskClient({
               <select
                 value={employeeId}
                 onChange={(e) => setEmployeeId(e.target.value)}
-                className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                className="w-full h-10 rounded-md border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
               >
                 {employees.map((emp) => (
                   <option key={emp.id} value={emp.id}>
@@ -484,7 +484,7 @@ export function HelpdeskClient({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                  className="w-full h-10 rounded-md border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
                 >
                   <option value="SALARY_CERTIFICATE">Salary Certificate</option>
                   <option value="LEAVE_QUERY">Leave & Attendance</option>
@@ -502,7 +502,7 @@ export function HelpdeskClient({
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                  className="w-full h-10 rounded-md border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
                 >
                   <option value="LOW">Low</option>
                   <option value="MEDIUM">Medium</option>
@@ -522,7 +522,7 @@ export function HelpdeskClient({
                 placeholder="e.g. Request for Salary Certificate for Embassy"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                className="w-full h-10 rounded-md border border-input bg-card px-3 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
               />
             </div>
 
@@ -536,7 +536,7 @@ export function HelpdeskClient({
                 placeholder="Provide details of your request, purpose, and any specific deadlines..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-xl border border-input bg-card p-3 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs resize-none"
+                className="w-full rounded-md border border-input bg-card p-3 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs resize-none"
               />
             </div>
 
@@ -546,14 +546,14 @@ export function HelpdeskClient({
                 variant="outline"
                 size="sm"
                 onClick={() => setCreateModalOpen(false)}
-                className="rounded-xl"
+                className="rounded-md"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={submitting}
-                className="rounded-xl bg-primary text-white shadow-sm"
+                className="rounded-md bg-primary text-white shadow-sm"
               >
                 {submitting ? 'Submitting...' : 'Submit Ticket'}
               </Button>
@@ -565,7 +565,7 @@ export function HelpdeskClient({
       {/* Ticket Details & Resolution Modal */}
       {selectedTicket && (
         <Dialog open={!!selectedTicket} onOpenChange={() => setSelectedTicket(null)}>
-          <DialogContent className="max-w-xl bg-card border-border shadow-2xl rounded-2xl p-6">
+          <DialogContent className="max-w-xl bg-card border-border shadow-lg rounded-md p-6">
             <DialogHeader className="space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-bold text-primary px-2 py-0.5 rounded bg-primary/10">
@@ -587,7 +587,7 @@ export function HelpdeskClient({
 
             <div className="space-y-4 pt-2 text-xs">
               {/* Employee Info Box */}
-              <div className="p-3 rounded-xl border border-border/70 bg-muted/20 flex items-center justify-between">
+              <div className="p-3 rounded-md border border-border/70 bg-muted/20 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Avatar className="size-10 ring-1 ring-border bg-card">
                     {selectedTicket.employee.photoUrl && (
@@ -607,7 +607,7 @@ export function HelpdeskClient({
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-muted-foreground block">Submitted On</span>
+                  <span className="text-[11px] text-muted-foreground block">Submitted On</span>
                   <span className="font-semibold text-foreground">
                     {new Date(selectedTicket.createdAt).toLocaleDateString()}
                   </span>
@@ -617,7 +617,7 @@ export function HelpdeskClient({
               {/* Description */}
               <div className="space-y-1">
                 <span className="font-semibold text-muted-foreground block">Request Details</span>
-                <p className="p-3 rounded-xl border border-border bg-card text-foreground whitespace-pre-line leading-relaxed">
+                <p className="p-3 rounded-md border border-border bg-card text-foreground whitespace-pre-line leading-relaxed">
                   {selectedTicket.description}
                 </p>
               </div>
@@ -629,7 +629,7 @@ export function HelpdeskClient({
                     <CheckCircle2 className="size-3.5" />
                     Resolution Note
                   </span>
-                  <p className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-foreground leading-relaxed">
+                  <p className="p-3 rounded-md border border-emerald-500/30 bg-emerald-500/5 text-foreground leading-relaxed">
                     {selectedTicket.resolution}
                   </p>
                 </div>
@@ -646,7 +646,7 @@ export function HelpdeskClient({
                     size="sm"
                     onClick={() => handleStatusChange(selectedTicket.id, 'OPEN')}
                     disabled={updating}
-                    className="h-8 text-xs rounded-lg"
+                    className="h-8 text-xs rounded-sm"
                   >
                     Open
                   </Button>
@@ -656,7 +656,7 @@ export function HelpdeskClient({
                     size="sm"
                     onClick={() => handleStatusChange(selectedTicket.id, 'IN_PROGRESS')}
                     disabled={updating}
-                    className="h-8 text-xs rounded-lg"
+                    className="h-8 text-xs rounded-sm"
                   >
                     In Progress
                   </Button>
@@ -666,7 +666,7 @@ export function HelpdeskClient({
                     size="sm"
                     onClick={() => handleStatusChange(selectedTicket.id, 'RESOLVED')}
                     disabled={updating}
-                    className="h-8 text-xs rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white"
+                    className="h-8 text-xs rounded-sm bg-emerald-600 hover:bg-emerald-700 text-white"
                   >
                     Resolve Ticket
                   </Button>
@@ -675,7 +675,7 @@ export function HelpdeskClient({
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDelete(selectedTicket.id)}
-                    className="h-8 text-xs rounded-lg text-rose-600 hover:bg-rose-500/10 ml-auto"
+                    className="h-8 text-xs rounded-sm text-rose-600 hover:bg-rose-500/10 ml-auto"
                   >
                     <Trash2 className="size-3.5 mr-1" />
                     Delete
@@ -692,14 +692,14 @@ export function HelpdeskClient({
                       placeholder="e.g. Document signed and emailed to employee."
                       value={resolutionNote}
                       onChange={(e) => setResolutionNote(e.target.value)}
-                      className="flex-1 h-9 rounded-xl border border-input bg-card px-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="flex-1 h-9 rounded-md border border-input bg-card px-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     />
                     <Button
                       type="button"
                       size="sm"
                       onClick={() => handleStatusChange(selectedTicket.id, selectedTicket.status)}
                       disabled={updating || !resolutionNote.trim()}
-                      className="h-9 rounded-xl text-xs"
+                      className="h-9 rounded-md text-xs"
                     >
                       Save Note
                     </Button>

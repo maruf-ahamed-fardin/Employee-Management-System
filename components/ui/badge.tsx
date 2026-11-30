@@ -3,16 +3,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils/format';
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2',
+  'inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2',
   {
     variants: {
       variant: {
         default:
-          'bg-[#252175]/10 text-[#252175] ring-1 ring-inset ring-[#252175]/20 dark:text-[#818cf8] dark:bg-[#4f46e5]/20 dark:ring-[#818cf8]/30',
+          'bg-indigo-800/10 text-indigo-800 ring-1 ring-inset ring-indigo-800/20 dark:text-indigo-400 dark:bg-indigo-600/20 dark:ring-indigo-400/30',
         orange:
-          'bg-[#f37021]/10 text-[#ea580c] ring-1 ring-inset ring-[#f37021]/25 dark:text-[#fb923c] dark:bg-[#f37021]/20 dark:ring-[#f37021]/30',
+          'bg-orange-500/10 text-orange-600 ring-1 ring-inset ring-orange-500/25 dark:text-orange-400 dark:bg-orange-500/20 dark:ring-orange-500/30',
         brand:
-          'bg-[#252175] text-white shadow-xs dark:bg-[#4f46e5]',
+          'bg-indigo-800 text-white shadow-xs dark:bg-indigo-600',
         secondary:
           'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700',
         success:

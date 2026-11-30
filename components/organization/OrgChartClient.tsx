@@ -48,10 +48,10 @@ const DEPT_COLORS: Record<string, { bg: string; text: string; border: string; ba
     bar: 'bg-indigo-500',
   },
   'Product & Design': {
-    bg: 'bg-purple-500/10 dark:bg-purple-500/15',
-    text: 'text-purple-600 dark:text-purple-400',
-    border: 'border-purple-500/30',
-    bar: 'bg-purple-500',
+    bg: 'bg-indigo-500/10 dark:bg-indigo-500/15',
+    text: 'text-indigo-600 dark:text-indigo-400',
+    border: 'border-indigo-500/30',
+    bar: 'bg-indigo-500',
   },
   'Human Resources': {
     bg: 'bg-rose-500/10 dark:bg-rose-500/15',
@@ -72,10 +72,10 @@ const DEPT_COLORS: Record<string, { bg: string; text: string; border: string; ba
     bar: 'bg-amber-500',
   },
   Marketing: {
-    bg: 'bg-[#f37021]/10 dark:bg-[#f37021]/15',
-    text: 'text-[#f37021] dark:text-[#fb923c]',
-    border: 'border-[#f37021]/30',
-    bar: 'bg-[#f37021]',
+    bg: 'bg-orange-500/10 dark:bg-orange-500/15',
+    text: 'text-orange-500 dark:text-orange-400',
+    border: 'border-orange-500/30',
+    bar: 'bg-orange-500',
   },
 };
 
@@ -174,14 +174,14 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
         {/* The Card */}
         <div
           className={cn(
-            'group relative w-72 rounded-2xl border bg-card/90 backdrop-blur-xl p-4 shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 select-none',
+            'group relative w-72 rounded-md border bg-card/90 p-4 shadow-sm transition-all duration-300 hover:shadow-md select-none',
             deptStyle.border,
-            matchesSearch && 'ring-2 ring-[#f37021] scale-105 shadow-xl',
+            matchesSearch && 'ring-2 ring-orange-500 scale-105 shadow-md',
             isDimmed && 'opacity-40 hover:opacity-100'
           )}
         >
           {/* Top color indicator bar */}
-          <div className={cn('absolute top-0 left-4 right-4 h-1 rounded-full', deptStyle.bar)} />
+          <div className={cn('absolute top-0 left-4 right-4 h-1 rounded-sm', deptStyle.bar)} />
 
           <div className="flex items-start gap-3 pt-1">
             <div className="relative">
@@ -199,7 +199,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               {level === 0 && (
                 <span
                   title="Leadership Executive"
-                  className="absolute -top-1 -right-1 size-4 rounded-full bg-[#f37021] ring-2 ring-card flex items-center justify-center text-[9px] text-white font-bold"
+                  className="absolute -top-1 -right-1 size-4 rounded-full bg-orange-500 ring-2 ring-card flex items-center justify-center text-[11px] text-white font-bold"
                 >
                   ★
                 </span>
@@ -214,7 +214,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
                 >
                   {node.firstName} {node.lastName}
                 </Link>
-                <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground shrink-0">
+                <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground shrink-0">
                   {node.employeeCode}
                 </span>
               </div>
@@ -226,7 +226,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               <div className="mt-2.5 flex items-center justify-between gap-1.5">
                 <span
                   className={cn(
-                    'text-[10px] font-semibold px-2 py-0.5 rounded-full border truncate',
+                    'text-[11px] font-semibold px-2 py-0.5 rounded-sm border truncate',
                     deptStyle.bg,
                     deptStyle.text,
                     deptStyle.border
@@ -238,7 +238,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
                 <Link
                   href={`/team-profile/${node.id}`}
                   title="View Profile Card"
-                  className="size-6 rounded-lg bg-muted/60 hover:bg-primary hover:text-white flex items-center justify-center text-muted-foreground transition-all shrink-0"
+                  className="size-6 rounded-sm bg-muted/60 hover:bg-primary hover:text-white flex items-center justify-center text-muted-foreground transition-all shrink-0"
                 >
                   <ExternalLink className="size-3" />
                 </Link>
@@ -252,9 +252,9 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               type="button"
               onClick={() => toggleCollapse(node.id)}
               className={cn(
-                'absolute -bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-md ring-1 transition-all cursor-pointer z-20',
+                'absolute -bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[11px] font-bold shadow-md ring-1 transition-all cursor-pointer z-20',
                 isCollapsed
-                  ? 'bg-[#f37021] text-white ring-[#f37021]/50 hover:bg-[#dc5e10]'
+                  ? 'bg-orange-500 text-white ring-orange-500/50 hover:bg-orange-600'
                   : 'bg-card text-foreground ring-border hover:bg-accent'
               )}
             >
@@ -307,11 +307,11 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               Organization Chart
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
-              <Layers className="size-3 text-[#f37021]" />
+            <span className="inline-flex items-center gap-1 rounded-sm bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
+              <Layers className="size-3 text-orange-500" />
               <span>{employees.length} Members</span>
             </span>
           </div>
@@ -330,7 +330,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               placeholder="Search member or code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-9 rounded-xl border border-input bg-card pl-9 pr-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+              className="w-full h-9 rounded-md border border-input bg-card pl-9 pr-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
             />
           </div>
 
@@ -338,7 +338,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
           <select
             value={selectedDept}
             onChange={(e) => setSelectedDept(e.target.value)}
-            className="h-9 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
+            className="h-9 rounded-md border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
           >
             <option value="ALL">All Departments</option>
             {departments.map((d) => (
@@ -349,14 +349,14 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
           </select>
 
           {/* Zoom & Expand Controls */}
-          <div className="flex items-center gap-1 rounded-xl border border-border bg-card p-0.5 shadow-xs">
+          <div className="flex items-center gap-1 rounded-md border border-border bg-card p-0.5 shadow-xs">
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={() => setZoom((z) => Math.max(0.6, z - 0.1))}
               title="Zoom Out"
-              className="size-8 rounded-lg"
+              className="size-8 rounded-sm"
             >
               <ZoomOut className="size-3.5" />
             </Button>
@@ -369,7 +369,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               size="icon"
               onClick={() => setZoom((z) => Math.min(1.4, z + 0.1))}
               title="Zoom In"
-              className="size-8 rounded-lg"
+              className="size-8 rounded-sm"
             >
               <ZoomIn className="size-3.5" />
             </Button>
@@ -379,7 +379,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               size="icon"
               onClick={() => setZoom(1)}
               title="Reset Zoom"
-              className="size-8 rounded-lg"
+              className="size-8 rounded-sm"
             >
               <Maximize2 className="size-3.5" />
             </Button>
@@ -390,7 +390,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
             variant="outline"
             size="sm"
             onClick={collapsedIds.size > 0 ? expandAll : collapseAll}
-            className="h-9 rounded-xl text-xs font-semibold"
+            className="h-9 rounded-md text-xs font-semibold"
           >
             {collapsedIds.size > 0 ? 'Expand All' : 'Collapse All'}
           </Button>
@@ -398,7 +398,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
       </div>
 
       {/* Interactive Infinite Canvas Container */}
-      <div className="relative rounded-2xl border border-border bg-card/40 backdrop-blur-md overflow-x-auto overflow-y-hidden p-8 sm:p-12 shadow-inner min-h-[560px] flex items-start justify-center">
+      <div className="relative rounded-md border border-border bg-card/40 overflow-x-auto overflow-y-hidden p-8 sm:p-12 shadow-inner min-h-[560px] flex items-start justify-center">
         {/* Background Grid Accent */}
         <div
           aria-hidden
