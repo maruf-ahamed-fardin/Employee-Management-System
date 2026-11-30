@@ -196,10 +196,10 @@
   --info: #2565a8;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #2f343d;
-  --sidebar-accent: #f3f3fb;
+  --sidebar-foreground: #272b34;
+  --sidebar-accent: #ecebfa;
   --sidebar-accent-foreground: #252175;
-  --sidebar-border: #dcdfe5;
+  --sidebar-border: #d9dde4;
 
   --brand-gradient: #252175;
   --shadow-panel: 0 1px 2px 0 rgb(16 18 40 / 0.06), 0 1px 3px 0 rgb(16 18 40 / 0.04);
@@ -225,8 +225,8 @@
   --secondary-foreground: #f8f9fa;
   --muted: #22252d;
   --muted-foreground: #b8bec8;
-  --accent: #23233a;
-  --accent-foreground: #cbcaee;
+  --accent: #262650;
+  --accent-foreground: #dcdbf7;
   --destructive: #dc4343;
   --destructive-foreground: #ffffff;
   --border: #2b2f38;
@@ -237,35 +237,15 @@
   --warning: #f0a92e;
   --info: #5a9be0;
 
-  --sidebar: #15171b;
+  --sidebar: #15171c;
   --sidebar-foreground: #c4c9d2;
-  --sidebar-accent: #22252c;
+  --sidebar-accent: #262650;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #2c3039;
+  --sidebar-border: #2b2f38;
 
   --brand-gradient: #1b1859;
   --shadow-panel: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-card: 0 2px 6px -1px rgb(0 0 0 / 0.4), 0 1px 2px 0 rgb(0 0 0 / 0.3);
-}
-
-/*
-  Brand sidebar: deep navy in both themes. The element also carries `.dark`
-  so every dark: variant inside it (logo, icons) uses its light-on-dark form;
-  these tokens then tint that dark scope with the brand navy.
-*/
-.sidebar-brand {
-  --sidebar: #1a1656;
-  --sidebar-foreground: #d6d5f0;
-  --sidebar-border: rgb(255 255 255 / 0.09);
-  --foreground: #ffffff;
-  --muted: rgb(255 255 255 / 0.07);
-  --muted-foreground: #a9a7d6;
-  --accent: rgb(255 255 255 / 0.12);
-  --accent-foreground: #ffffff;
-  --ring: #a9a7e1;
-}
-.dark .sidebar-brand {
-  --sidebar: #141138;
 }
 
 /*

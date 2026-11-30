@@ -19,7 +19,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
   return (
     <aside
       className={cn(
-        'dark sidebar-brand hidden md:flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 relative z-30',
+        'hidden md:flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 relative z-30',
         sidebarCollapsed ? 'w-20' : 'w-64'
       )}
     >
@@ -28,7 +28,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
         type="button"
         onClick={toggleSidebar}
         aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        className="absolute -right-3 top-5 z-40 flex size-6 items-center justify-center rounded-md border border-white/15 bg-indigo-900 text-white/80 shadow-sm transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+        className="absolute -right-3 top-5 z-40 flex size-6 items-center justify-center rounded-md border border-border bg-card text-muted-foreground shadow-xs hover:bg-muted hover:text-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
       >
         <ChevronLeft
           className={cn('size-3.5 transition-transform duration-200', sidebarCollapsed && 'rotate-180')}
