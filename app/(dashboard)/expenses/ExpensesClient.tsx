@@ -1,24 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  Receipt,
-  DollarSign,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  Plus,
-  Search,
-  FileText,
-  Filter,
-  ArrowUpRight,
-  ShieldCheck,
-  Building2,
-} from 'lucide-react';
+import { Plus, Search, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@/components/ui/table';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar } from '@/components/ui/avatar';
 import { formatCurrency, formatDate } from '@/lib/utils/date';
 import { SubmitExpenseModal } from '@/components/expenses/SubmitExpenseModal';
 import { toast } from 'sonner';
@@ -118,160 +105,120 @@ export function ExpensesClient({
     return true;
   });
 
-  const getCategoryEmoji = (cat: string) => {
-    switch (cat.toUpperCase()) {
-      case 'TRAVEL':
-        return '✈️';
-      case 'MEALS':
-        return '🍽️';
-      case 'TRAINING':
-        return '🎓';
-      case 'EQUIPMENT':
-        return '💻';
-      case 'MEDICAL':
-        return '💊';
-      default:
-        return '📦';
-    }
-  };
+  const formatCategory = (cat: string) =>
+    ({
+      TRAVEL: 'Travel',
+      MEALS: 'Meals',
+      TRAINING: 'Training',
+      EQUIPMENT: 'Equipment',
+      MEDICAL: 'Medical',
+      OTHER: 'Other',
+    } as Record<string, string>)[cat.toUpperCase()] || cat;
 
+  // Expense status → semantic color: pending = warning, approved = info,
+  // paid = success, rejected = danger.
   const getStatusBadge = (st: string) => {
     switch (st.toUpperCase()) {
       case 'PENDING':
-        return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20';
+        return 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25';
       case 'APPROVED':
-        return 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20';
+        return 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25';
       case 'PAID':
-        return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20';
+        return 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25';
       case 'REJECTED':
-        return 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20';
+        return 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25';
       default:
-        return 'bg-slate-500/10 text-slate-600 border-slate-500/20';
+        return 'bg-muted text-muted-foreground ring-border';
     }
   };
 
+  const statusLabel = (st: string) => st.charAt(0).toUpperCase() + st.slice(1).toLowerCase();
+
+  const stats = [
+    { label: 'Total claimed', value: formatCurrency(summary.total), hint: `${items.length} total claims submitted`, dot: null },
+    { label: 'Pending review', value: formatCurrency(summary.pending), hint: 'Awaiting manager / HR audit', dot: 'bg-amber-500' },
+    { label: 'Approved for payout', value: formatCurrency(summary.approved), hint: 'Ready for monthly payroll disbursement', dot: 'bg-blue-500' },
+    { label: 'Settled / paid out', value: formatCurrency(summary.paid), hint: 'Disbursed into employee accounts', dot: 'bg-emerald-500' },
+  ];
+
   return (
     <div className="space-y-6">
-      {/* 1. Metric Summary Cards */}
+      {/* Summary */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Total Claims */}
-        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
-          <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
-            <span>Total Claimed</span>
-            <span className="grid size-7 place-items-center rounded-sm bg-primary/10 text-primary">
-              <Receipt className="size-3.5" />
-            </span>
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-md border bg-card p-4 sm:p-5 shadow-xs">
+            <div className="flex items-center gap-2">
+              {s.dot && <span aria-hidden className={`size-2 rounded-full shrink-0 ${s.dot}`} />}
+              <span className="text-xs font-medium text-muted-foreground">{s.label}</span>
+            </div>
+            <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight text-foreground">{s.value}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{s.hint}</p>
           </div>
-          <p className="mt-2 text-2xl font-semibold text-foreground">{formatCurrency(summary.total)}</p>
-          <p className="mt-1 text-xs text-muted-foreground">{items.length} total claims submitted</p>
-        </div>
-
-        {/* Pending Review */}
-        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
-          <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
-            <span>Pending Review</span>
-            <span className="grid size-7 place-items-center rounded-sm bg-amber-500/10 text-amber-600">
-              <Clock className="size-3.5" />
-            </span>
-          </div>
-          <p className="mt-2 text-2xl font-semibold text-amber-600 dark:text-amber-400">
-            {formatCurrency(summary.pending)}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">Awaiting manager / HR audit</p>
-        </div>
-
-        {/* Approved for Payout */}
-        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
-          <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
-            <span>Approved for Payout</span>
-            <span className="grid size-7 place-items-center rounded-sm bg-blue-500/10 text-blue-600">
-              <CheckCircle2 className="size-3.5" />
-            </span>
-          </div>
-          <p className="mt-2 text-2xl font-semibold text-blue-600 dark:text-blue-400">
-            {formatCurrency(summary.approved)}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">Ready for monthly payroll disbursement</p>
-        </div>
-
-        {/* Reimbursed / Paid */}
-        <div className="rounded-md border border-border/80 bg-card p-4 shadow-xs">
-          <div className="flex items-center justify-between text-muted-foreground text-xs font-semibold">
-            <span>Settled / Paid Out</span>
-            <span className="grid size-7 place-items-center rounded-sm bg-emerald-500/10 text-emerald-600">
-              <DollarSign className="size-3.5" />
-            </span>
-          </div>
-          <p className="mt-2 text-2xl font-semibold text-emerald-600 dark:text-emerald-400">
-            {formatCurrency(summary.paid)}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">Disbursed into employee accounts</p>
-        </div>
+        ))}
       </div>
 
-      {/* 2. Controls & Search Toolbar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        {/* Status Tabs */}
-        <div className="flex items-center gap-1.5 p-1 rounded-md bg-secondary/40 border border-border/80 text-xs font-semibold overflow-x-auto max-w-full">
+      {/* Filters & search */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div
+          role="group"
+          aria-label="Filter by status"
+          className="flex items-center gap-0.5 p-0.5 rounded-md bg-muted border overflow-x-auto scrollbar-none max-w-full self-start"
+        >
           {['ALL', 'PENDING', 'APPROVED', 'PAID', 'REJECTED'].map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`rounded-sm px-3 py-1.5 transition-all cursor-pointer whitespace-nowrap ${
+              aria-pressed={statusFilter === st}
+              className={`h-8 rounded-sm px-3 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 statusFilter === st
-                  ? 'bg-card text-foreground shadow-xs font-bold'
+                  ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              {st}
+              {statusLabel(st)}
             </button>
           ))}
         </div>
 
-        {/* Search & Claim Button */}
-        <div className="flex items-center gap-3 w-full sm:w-auto">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="relative flex-1 sm:w-64">
-            <Search className="size-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="size-4 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <Input
               type="text"
               placeholder="Search by title, employee..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 text-xs h-9"
+              aria-label="Search expense claims"
+              className="pl-8"
             />
           </div>
 
-          <Button
-            type="button"
-            size="sm"
-            onClick={() => setModalOpen(true)}
-            className="h-9 gap-1.5 text-xs font-semibold shadow-xs shrink-0"
-          >
-            <Plus className="size-3.5" />
+          <Button type="button" onClick={() => setModalOpen(true)} className="shrink-0">
+            <Plus className="size-4" />
             <span>Claim Expense</span>
           </Button>
         </div>
       </div>
 
-      {/* 3. Claims Data Table */}
-      <div className="rounded-md border border-border/80 bg-card overflow-hidden shadow-xs">
+      {/* Claims */}
+      <div className="rounded-md border bg-card overflow-hidden shadow-xs">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Employee</TableHead>
-              <TableHead>Expense Title & Category</TableHead>
-              <TableHead>Amount</TableHead>
-              <TableHead>Voucher / Receipt</TableHead>
+              <TableHead className="pl-5">Employee</TableHead>
+              <TableHead>Expense</TableHead>
+              <TableHead className="text-right">Amount</TableHead>
+              <TableHead>Receipt</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Date</TableHead>
-              {canApprove && <TableHead className="text-right">Actions</TableHead>}
+              {canApprove && <TableHead className="pr-5 text-right">Actions</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
             {filteredItems.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={7} className="h-32 text-center text-xs text-muted-foreground">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={7} className="h-32 text-center text-sm text-muted-foreground">
                   No expense claims found matching criteria.
                 </TableCell>
               </TableRow>
@@ -281,75 +228,60 @@ export function ExpensesClient({
                 const isLoading = actionLoadingId === item.id;
 
                 return (
-                  <TableRow key={item.id} className="hover:bg-muted/40">
-                    {/* Employee */}
-                    <TableCell>
-                      <div className="flex items-center gap-2.5">
-                        <Avatar className="size-8 ring-1 ring-border">
-                          <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
-                            {initials}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <p className="font-bold text-foreground text-xs leading-tight">
+                  <TableRow key={item.id}>
+                    <TableCell className="pl-5">
+                      <div className="flex items-center gap-3">
+                        <Avatar initials={initials || 'EM'} size="sm" />
+                        <div className="min-w-0">
+                          <p className="font-medium text-sm text-foreground whitespace-nowrap">
                             {item.firstName} {item.lastName}
                           </p>
-                          <span className="font-mono text-xs text-muted-foreground">
-                            {item.employeeCode} · {item.departmentName || 'General'}
+                          <span className="text-xs text-muted-foreground whitespace-nowrap">
+                            <span className="tabular-nums">{item.employeeCode}</span> · {item.departmentName || 'General'}
                           </span>
                         </div>
                       </div>
                     </TableCell>
 
-                    {/* Title & Category */}
                     <TableCell>
                       <div className="max-w-xs">
-                        <p className="font-semibold text-xs text-foreground truncate" title={item.title}>
+                        <p className="font-medium text-sm text-foreground truncate" title={item.title}>
                           {item.title}
                         </p>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
-                          <span>
-                            {getCategoryEmoji(item.category)} {item.category}
-                          </span>
+                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
+                          <span className="shrink-0">{formatCategory(item.category)}</span>
                           {item.notes && <span className="truncate">· {item.notes}</span>}
                         </div>
                       </div>
                     </TableCell>
 
-                    {/* Amount */}
-                    <TableCell className="font-mono font-bold text-xs text-foreground">
+                    <TableCell className="text-right tabular-nums font-semibold text-sm text-foreground whitespace-nowrap">
                       {formatCurrency(item.amount)}
                     </TableCell>
 
-                    {/* Receipt */}
                     <TableCell>
-                      <span className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground bg-secondary px-2 py-1 rounded-sm">
-                        <FileText className="size-3 text-primary" />
-                        <span className="max-w-[120px] truncate">
-                          {item.receiptName || 'receipt.pdf'}
-                        </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-foreground bg-muted px-2 py-1 rounded-sm">
+                        <FileText className="size-3.5 text-muted-foreground" />
+                        <span className="max-w-[120px] truncate">{item.receiptName || 'receipt.pdf'}</span>
                       </span>
                     </TableCell>
 
-                    {/* Status */}
                     <TableCell>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-bold uppercase ${getStatusBadge(
+                        className={`inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusBadge(
                           item.status
                         )}`}
                       >
-                        {item.status}
+                        {statusLabel(item.status)}
                       </span>
                     </TableCell>
 
-                    {/* Date */}
-                    <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                    <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
                       {formatDate(item.createdAt)}
                     </TableCell>
 
-                    {/* Actions */}
                     {canApprove && (
-                      <TableCell className="text-right">
+                      <TableCell className="pr-5 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           {item.status === 'PENDING' && (
                             <>
@@ -359,7 +291,6 @@ export function ExpensesClient({
                                 variant="outline"
                                 disabled={isLoading}
                                 onClick={() => handleUpdateStatus(item.id, 'APPROVED')}
-                                className="h-7 text-xs font-semibold text-blue-600 border-blue-500/20 hover:bg-blue-500/10"
                               >
                                 Approve
                               </Button>
@@ -369,7 +300,7 @@ export function ExpensesClient({
                                 variant="ghost"
                                 disabled={isLoading}
                                 onClick={() => handleUpdateStatus(item.id, 'REJECTED')}
-                                className="h-7 text-xs font-semibold text-rose-500 hover:bg-rose-500/10"
+                                className="text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                               >
                                 Reject
                               </Button>
@@ -380,24 +311,21 @@ export function ExpensesClient({
                             <Button
                               type="button"
                               size="sm"
-                              variant="default"
                               disabled={isLoading}
                               onClick={() => handleUpdateStatus(item.id, 'PAID')}
-                              className="h-7 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white"
                             >
                               Mark Paid
                             </Button>
                           )}
 
                           {item.status === 'PAID' && (
-                            <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                              <ShieldCheck className="size-3" />
+                            <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
                               Disbursed
                             </span>
                           )}
 
                           {item.status === 'REJECTED' && (
-                            <span className="text-xs font-semibold text-rose-500">Rejected</span>
+                            <span className="text-xs font-medium text-rose-700 dark:text-rose-400">Rejected</span>
                           )}
                         </div>
                       </TableCell>
@@ -410,7 +338,6 @@ export function ExpensesClient({
         </Table>
       </div>
 
-      {/* Submit Expense Modal */}
       <SubmitExpenseModal
         open={modalOpen}
         onOpenChange={setModalOpen}

@@ -72,12 +72,12 @@ export function LeaveRequestModal({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Leave Type *</label>
+            <label className="text-sm font-medium text-foreground">Leave Type *</label>
             <select
               value={formData.leaveTypeId}
               onChange={(e) => setFormData({ ...formData, leaveTypeId: e.target.value })}
               required
-              className="mt-1 w-full h-10 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
             >
               {leaveTypes.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -89,36 +89,36 @@ export function LeaveRequestModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">From Date *</label>
+              <label className="text-sm font-medium text-foreground">From Date *</label>
               <Input
                 type="date"
                 value={formData.startDate}
                 onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
                 required
-                className="mt-1"
+                className="mt-1.5"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">To Date *</label>
+              <label className="text-sm font-medium text-foreground">To Date *</label>
               <Input
                 type="date"
                 value={formData.endDate}
                 onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
                 required
-                className="mt-1"
+                className="mt-1.5"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Reason / Notes *</label>
+            <label className="text-sm font-medium text-foreground">Reason / Notes *</label>
             <textarea
               value={formData.reason}
               onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
               required
               rows={3}
               placeholder="Provide reason or context for this leave..."
-              className="mt-1 w-full rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
             />
           </div>
 

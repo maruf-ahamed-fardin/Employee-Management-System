@@ -78,8 +78,9 @@ export function BalanceAdjustDialog({
           <Button
             variant="ghost"
             size="icon"
-            className="size-7 text-muted-foreground hover:text-foreground"
+            className="size-8 rounded-sm text-muted-foreground hover:text-foreground"
             title="Adjust Leave Quota"
+            aria-label="Adjust leave quota"
           >
             <SlidersHorizontal className="size-3.5" />
           </Button>
@@ -88,8 +89,7 @@ export function BalanceAdjustDialog({
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-indigo-800 dark:text-white flex items-center gap-2">
-              <SlidersHorizontal className="size-5 text-orange-500" />
+            <DialogTitle className="text-lg">
               Adjust {leaveTypeName} Allowance
             </DialogTitle>
             <DialogDescription>
@@ -100,7 +100,7 @@ export function BalanceAdjustDialog({
 
           <div className="space-y-4 py-4">
             <div>
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Label>
                 Adjustment Days (+/-)
               </Label>
               <Input
@@ -118,7 +118,7 @@ export function BalanceAdjustDialog({
             </div>
 
             <div>
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Label>
                 Audit Reason
               </Label>
               <Textarea
@@ -139,9 +139,8 @@ export function BalanceAdjustDialog({
             <Button
               type="submit"
               disabled={loading}
-              className="bg-indigo-800 hover:bg-indigo-900 text-white"
             >
-              {loading && <Loader2 className="size-4 mr-2 animate-spin" />}
+              {loading && <Loader2 className="size-4 animate-spin" />}
               Save Adjustment
             </Button>
           </DialogFooter>

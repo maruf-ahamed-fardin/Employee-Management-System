@@ -13,24 +13,30 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Avatar } from '@/components/ui/avatar';
 import { formatDate } from '@/lib/utils/date';
-import {
-  Plus,
-  Check,
-  X,
-  Search,
-  Download,
-  Calendar,
-  Filter,
-  Clock,
-  Sparkles,
-  AlertCircle,
-  CheckCircle2,
-  XCircle,
-} from 'lucide-react';
+import { Plus, Check, X, Search, Download, Clock } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils/format';
+
+function leaveStatus(status?: string): {
+  variant: 'success' | 'warning' | 'destructive' | 'secondary';
+  label: string;
+} {
+  switch (status) {
+    case 'APPROVED':
+      return { variant: 'success', label: 'Approved' };
+    case 'PENDING':
+      return { variant: 'warning', label: 'Pending' };
+    case 'REJECTED':
+      return { variant: 'destructive', label: 'Rejected' };
+    case 'CANCELLED':
+      return { variant: 'secondary', label: 'Cancelled' };
+    default:
+      return { variant: 'secondary', label: status || 'Unknown' };
+  }
+}
 
 export function LeaveClient({
   initialBalances = [],
@@ -167,111 +173,85 @@ export function LeaveClient({
     toast.success('Leave report exported to CSV!');
   };
 
+  const statusTabs: { key: typeof statusFilter; label: string; count: number }[] = [
+    { key: 'ALL', label: 'All', count: counts.all },
+    { key: 'PENDING', label: 'Pending', count: counts.pending },
+    { key: 'APPROVED', label: 'Approved', count: counts.approved },
+    { key: 'REJECTED', label: 'Rejected', count: counts.rejected },
+  ];
+
+  const selectClass =
+    'h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs cursor-pointer transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
+
   return (
     <div className="space-y-6">
-      {/* ─── 1. Symmetrical 8-Card Quota Hub ─────────────────────────────────── */}
+      {/* Quota balances */}
       <LeaveBalanceCards
         balances={initialBalances}
         canManage={canApprove}
         onRefresh={() => window.location.reload()}
       />
 
-      {/* ─── 2. Smart Interactive Control & Filter Toolbar ──────────────────── */}
-      <div className="flex flex-col gap-4 p-4 rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-        {/* Top Row: Section Heading, Status Pill Tabs & Primary Action */}
+      {/* Toolbar */}
+      <div className="flex flex-col gap-4 p-4 sm:p-5 rounded-md border bg-card shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <span>Leave Applications</span>
-              <span className="px-2 py-0.5 rounded-sm text-xs font-mono font-bold bg-orange-500/15 text-orange-500">
-                {filteredRequests.length}
-              </span>
-            </h2>
-          </div>
+          <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
+            <span>Leave Applications</span>
+            <span className="px-1.5 py-0.5 rounded-sm text-xs font-medium tabular-nums bg-muted text-muted-foreground">
+              {filteredRequests.length}
+            </span>
+          </h2>
 
-          {/* Status Tabs Filter */}
-          <div className="flex items-center p-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 overflow-x-auto max-w-full">
-            <button
-              type="button"
-              onClick={() => setStatusFilter('ALL')}
-              className={cn(
-                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
-                statusFilter === 'ALL'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-              )}
-            >
-              All ({counts.all})
-            </button>
-            <button
-              type="button"
-              onClick={() => setStatusFilter('PENDING')}
-              className={cn(
-                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5',
-                statusFilter === 'PENDING'
-                  ? 'bg-amber-500 text-white shadow-sm'
-                  : 'text-slate-500 hover:text-amber-600 dark:hover:text-amber-400'
-              )}
-            >
-              <span className="size-1.5 rounded-full bg-amber-400" />
-              <span>Pending ({counts.pending})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setStatusFilter('APPROVED')}
-              className={cn(
-                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
-                statusFilter === 'APPROVED'
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400'
-              )}
-            >
-              Approved ({counts.approved})
-            </button>
-            <button
-              type="button"
-              onClick={() => setStatusFilter('REJECTED')}
-              className={cn(
-                'px-3 py-1.5 rounded-md text-xs font-bold transition-all whitespace-nowrap cursor-pointer',
-                statusFilter === 'REJECTED'
-                  ? 'bg-rose-600 text-white shadow-sm'
-                  : 'text-slate-500 hover:text-rose-600 dark:hover:text-rose-400'
-              )}
-            >
-              Rejected ({counts.rejected})
-            </button>
-          </div>
-
-          {/* Primary Action Button */}
-          <Button
-            onClick={() => setRequestOpen(true)}
-            className="h-10 px-5 rounded-md bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md cursor-pointer shrink-0"
+          {/* Status filter */}
+          <div
+            role="group"
+            aria-label="Filter by status"
+            className="flex items-center gap-0.5 p-0.5 rounded-md bg-muted border overflow-x-auto scrollbar-none max-w-full"
           >
-            <Plus className="size-4 mr-1.5" />
+            {statusTabs.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setStatusFilter(t.key)}
+                aria-pressed={statusFilter === t.key}
+                className={cn(
+                  'h-8 px-3 rounded-sm text-xs font-medium transition-colors whitespace-nowrap cursor-pointer',
+                  statusFilter === t.key
+                    ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {t.label} <span className="tabular-nums">({t.count})</span>
+              </button>
+            ))}
+          </div>
+
+          <Button onClick={() => setRequestOpen(true)} className="shrink-0">
+            <Plus className="size-4" />
             Apply for Leave
           </Button>
         </div>
 
-        {/* Bottom Row: Search, Type Filter & Export CSV */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+        {/* Search, type filter & export */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t">
           <div className="flex items-center gap-2 flex-1">
-            {/* Search Input */}
             <div className="relative flex-1 max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-slate-400 pointer-events-none" />
-              <input
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+              <Input
                 type="text"
                 placeholder="Search by staff, ID or reason..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-9 pl-8 pr-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                aria-label="Search leave applications"
+                className="pl-8"
               />
             </div>
 
-            {/* Leave Type Dropdown Filter */}
             <select
               value={leaveTypeFilter}
               onChange={(e) => setLeaveTypeFilter(e.target.value)}
-              className="h-9 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 px-3 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
+              aria-label="Leave type"
+              className={cn(selectClass, 'min-w-0')}
             >
               <option value="">All Leave Types</option>
               {leaveTypes.map((t) => (
@@ -282,61 +262,42 @@ export function LeaveClient({
             </select>
           </div>
 
-          {/* Export CSV Button */}
-          <button
+          <Button
             type="button"
+            variant="outline"
             onClick={handleExportCSV}
-            className="h-9 px-3.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 self-end sm:self-auto"
+            className="shrink-0 self-end sm:self-auto"
             title="Download CSV leave report"
           >
-            <Download className="size-3.5 text-orange-500" />
+            <Download className="size-4" />
             <span>Export CSV</span>
-          </button>
+          </Button>
         </div>
       </div>
 
-      {/* ─── 3. Leave Applications Display (Desktop Table + Mobile Cards) ─────── */}
-      {/* 3A. Desktop Table View */}
+      {/* Applications — desktop table */}
       <div className="hidden md:block">
-        <div className="rounded-md border border-slate-200/80 bg-white dark:bg-slate-900 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div className="rounded-md border bg-card overflow-hidden shadow-xs">
           <Table>
-            <TableHeader className="bg-slate-50/70 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
+            <TableHeader>
               <TableRow>
-                <TableHead className="py-4 pl-6 text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Employee
-                </TableHead>
-                <TableHead className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Leave Type
-                </TableHead>
-                <TableHead className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Period
-                </TableHead>
-                <TableHead className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Duration
-                </TableHead>
-                <TableHead className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Reason
-                </TableHead>
-                <TableHead className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  Status
-                </TableHead>
-                {canApprove && (
-                  <TableHead className="pr-6 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">
-                    Actions
-                  </TableHead>
-                )}
+                <TableHead className="pl-5">Employee</TableHead>
+                <TableHead>Leave type</TableHead>
+                <TableHead>Period</TableHead>
+                <TableHead>Duration</TableHead>
+                <TableHead>Reason</TableHead>
+                <TableHead>Status</TableHead>
+                {canApprove && <TableHead className="pr-5 text-right">Actions</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredRequests.length === 0 ? (
-                <TableRow>
+                <TableRow className="hover:bg-transparent">
                   <TableCell colSpan={7} className="h-44 text-center">
-                    <div className="flex flex-col items-center justify-center text-slate-400 space-y-1">
-                      <Clock className="size-8 text-slate-300 dark:text-slate-600 mb-1" />
-                      <p className="font-bold text-sm text-slate-700 dark:text-slate-300">
-                        No leave applications found
-                      </p>
-                      <p className="text-xs text-slate-400 max-w-sm">
+                    <div className="flex flex-col items-center justify-center gap-1">
+                      <Clock className="size-6 text-muted-foreground mb-1" />
+                      <p className="font-semibold text-sm text-foreground">No leave applications found</p>
+                      <p className="text-sm text-muted-foreground max-w-sm">
                         No requests match your current filters. Click "Apply for Leave" to submit a new request.
                       </p>
                     </div>
@@ -346,81 +307,48 @@ export function LeaveClient({
                 filteredRequests.map((req) => {
                   const fullName = `${req.employee?.firstName || ''} ${req.employee?.lastName || ''}`;
                   const initials = `${req.employee?.firstName?.[0] || ''}${req.employee?.lastName?.[0] || ''}`;
+                  const st = leaveStatus(req.status);
 
                   return (
-                    <TableRow
-                      key={req.id}
-                      className="border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50/60 dark:hover:bg-slate-900/70 transition-colors"
-                    >
-                      {/* Employee Profile */}
-                      <TableCell className="pl-6 py-4">
+                    <TableRow key={req.id}>
+                      <TableCell className="pl-5">
                         <div className="flex items-center gap-3">
-                          <Avatar
-                            initials={initials || 'EM'}
-                            size="sm"
-                            className="ring-2 ring-slate-100 dark:ring-slate-800"
-                          />
-                          <div>
-                            <p className="font-bold text-slate-900 dark:text-white text-xs">
+                          <Avatar initials={initials || 'EM'} size="sm" />
+                          <div className="min-w-0">
+                            <p className="font-medium text-sm text-foreground truncate">
                               {fullName || 'Staff Member'}
                             </p>
-                            <span className="font-mono text-xs text-slate-400">
+                            <span className="text-xs tabular-nums text-muted-foreground">
                               {req.employee?.employeeCode}
                             </span>
                           </div>
                         </div>
                       </TableCell>
 
-                      {/* Leave Type */}
                       <TableCell>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-                          {req.leaveType?.name || 'General'}
-                        </span>
+                        <Badge variant="secondary">{req.leaveType?.name || 'General'}</Badge>
                       </TableCell>
 
-                      {/* Period */}
-                      <TableCell>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                          <Calendar className="size-3.5 text-orange-500 shrink-0" />
-                          <span>
-                            {formatDate(req.startDate)} – {formatDate(req.endDate)}
-                          </span>
-                        </div>
+                      <TableCell className="text-sm text-foreground whitespace-nowrap">
+                        {formatDate(req.startDate)} – {formatDate(req.endDate)}
                       </TableCell>
 
-                      {/* Duration */}
-                      <TableCell>
-                        <span className="font-mono text-xs font-semibold text-slate-900 dark:text-white">
-                          {req.duration || 1} {req.duration === 1 ? 'day' : 'days'}
-                        </span>
+                      <TableCell className="text-sm font-medium tabular-nums text-foreground whitespace-nowrap">
+                        {req.duration || 1} {req.duration === 1 ? 'day' : 'days'}
                       </TableCell>
 
-                      {/* Reason */}
-                      <TableCell className="max-w-[200px]">
-                        <p className="text-xs text-slate-600 dark:text-slate-400 truncate" title={req.reason}>
+                      <TableCell className="max-w-[220px]">
+                        <p className="text-sm text-muted-foreground truncate" title={req.reason}>
                           {req.reason || 'No details provided'}
                         </p>
                       </TableCell>
 
-                      {/* Status */}
                       <TableCell>
-                        <Badge
-                          variant={
-                            req.status === 'APPROVED'
-                              ? 'success'
-                              : req.status === 'PENDING'
-                              ? 'warning'
-                              : 'destructive'
-                          }
-                          className="font-bold text-xs px-2.5 py-0.5 rounded-sm"
-                        >
-                          {req.status}
-                        </Badge>
+                        <Badge variant={st.variant}>{st.label}</Badge>
                       </TableCell>
 
-                      {/* Actions */}
                       {canApprove && (
-                        <TableCell className="pr-6 text-right">
+                        <TableCell className="pr-5 text-right">
                           {req.status === 'PENDING' ? (
                             <div className="flex items-center justify-end gap-1.5">
                               <Button
@@ -428,10 +356,9 @@ export function LeaveClient({
                                 variant="outline"
                                 disabled={reviewingId === req.id}
                                 onClick={() => handleReview(req.id, 'APPROVED')}
-                                className="h-8 px-2.5 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border-emerald-500/30 font-bold text-xs"
                                 title="Approve Request"
                               >
-                                <Check className="size-3.5 mr-1" />
+                                <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                                 Approve
                               </Button>
                               <Button
@@ -439,16 +366,15 @@ export function LeaveClient({
                                 variant="outline"
                                 disabled={reviewingId === req.id}
                                 onClick={() => handleReview(req.id, 'REJECTED')}
-                                className="h-8 px-2 text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 border-rose-500/30 font-bold text-xs"
+                                className="w-8 px-0 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                                 title="Reject Request"
+                                aria-label="Reject request"
                               >
                                 <X className="size-3.5" />
                               </Button>
                             </div>
                           ) : (
-                            <span className="text-xs font-medium text-slate-400 italic">
-                              Reviewed
-                            </span>
+                            <span className="text-xs text-muted-foreground">Reviewed</span>
                           )}
                         </TableCell>
                       )}
@@ -461,15 +387,13 @@ export function LeaveClient({
         </div>
       </div>
 
-      {/* 3B. Mobile Cards View (Zero Horizontal Scroll on Phone Screens) */}
+      {/* Applications — mobile cards */}
       <div className="block md:hidden space-y-3">
         {filteredRequests.length === 0 ? (
-          <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-slate-400">
-            <Clock className="size-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
-            <p className="font-bold text-sm text-slate-700 dark:text-slate-300">
-              No leave applications found
-            </p>
-            <p className="text-xs text-slate-400 mt-0.5">
+          <div className="rounded-md border bg-card p-8 text-center">
+            <Clock className="size-6 mx-auto mb-2 text-muted-foreground" />
+            <p className="font-semibold text-sm text-foreground">No leave applications found</p>
+            <p className="text-sm text-muted-foreground mt-0.5">
               Click "Apply for Leave" to create a new request.
             </p>
           </div>
@@ -477,86 +401,59 @@ export function LeaveClient({
           filteredRequests.map((req) => {
             const fullName = `${req.employee?.firstName || ''} ${req.employee?.lastName || ''}`;
             const initials = `${req.employee?.firstName?.[0] || ''}${req.employee?.lastName?.[0] || ''}`;
+            const st = leaveStatus(req.status);
 
             return (
-              <div
-                key={req.id}
-                className="rounded-md border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-3 hover:border-orange-500/40 transition-all"
-              >
-                {/* Header: Avatar, Name & Status */}
+              <div key={req.id} className="rounded-md border bg-card p-4 shadow-xs space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <Avatar initials={initials || 'EM'} size="sm" />
                     <div className="min-w-0">
-                      <p className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                      <p className="font-medium text-sm text-foreground truncate">
                         {fullName || 'Staff Member'}
                       </p>
-                      <span className="text-xs text-slate-400 font-mono">
+                      <span className="text-xs tabular-nums text-muted-foreground">
                         {req.employee?.employeeCode}
                       </span>
                     </div>
                   </div>
 
-                  <Badge
-                    variant={
-                      req.status === 'APPROVED'
-                        ? 'success'
-                        : req.status === 'PENDING'
-                        ? 'warning'
-                        : 'destructive'
-                    }
-                    className="shrink-0 text-xs font-bold px-2 py-0.5"
-                  >
-                    {req.status}
+                  <Badge variant={st.variant} className="shrink-0">
+                    {st.label}
                   </Badge>
                 </div>
 
-                {/* Details Strip */}
-                <div className="p-2.5 rounded-md bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
-                      {req.leaveType?.name || 'Leave'}
-                    </span>
-                    <span className="font-mono font-semibold text-orange-500">
+                <div className="p-3 rounded-sm bg-muted/60 space-y-1 text-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-foreground">{req.leaveType?.name || 'Leave'}</span>
+                    <span className="font-medium tabular-nums text-foreground">
                       {req.duration || 1} {req.duration === 1 ? 'day' : 'days'}
                     </span>
                   </div>
-
-                  <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs">
-                    <Calendar className="size-3 text-orange-500 shrink-0" />
-                    <span>
-                      {formatDate(req.startDate)} – {formatDate(req.endDate)}
-                    </span>
-                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {formatDate(req.startDate)} – {formatDate(req.endDate)}
+                  </p>
                 </div>
 
-                {/* Reason Text */}
-                {req.reason && (
-                  <p className="text-xs text-slate-600 dark:text-slate-400 italic">
-                    "{req.reason}"
-                  </p>
-                )}
+                {req.reason && <p className="text-sm text-foreground">"{req.reason}"</p>}
 
-                {/* Mobile Action Buttons */}
                 {canApprove && req.status === 'PENDING' && (
-                  <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2 pt-3 border-t">
                     <Button
-                      size="sm"
                       disabled={reviewingId === req.id}
                       onClick={() => handleReview(req.id, 'APPROVED')}
-                      className="flex-1 h-9 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                      className="flex-1"
                     >
-                      <Check className="size-3.5 mr-1" />
+                      <Check className="size-4" />
                       Approve
                     </Button>
                     <Button
-                      size="sm"
                       variant="outline"
                       disabled={reviewingId === req.id}
                       onClick={() => handleReview(req.id, 'REJECTED')}
-                      className="flex-1 h-9 rounded-md text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 border-rose-500/30 font-bold text-xs"
+                      className="flex-1 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                     >
-                      <X className="size-3.5 mr-1" />
+                      <X className="size-4" />
                       Reject
                     </Button>
                   </div>
@@ -567,7 +464,6 @@ export function LeaveClient({
         )}
       </div>
 
-      {/* ─── 4. Leave Request Modal ─────────────────────────────────────────── */}
       <LeaveRequestModal
         open={requestOpen}
         onOpenChange={setRequestOpen}

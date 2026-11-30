@@ -8,7 +8,7 @@ import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@
 import { Avatar } from '@/components/ui/avatar';
 import { PayslipDialog } from '@/components/payroll/PayslipDialog';
 import { formatCurrency } from '@/lib/utils/date';
-import { DollarSign, CheckCircle2, Clock, Users, Play, Eye } from 'lucide-react';
+import { Play, Eye } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function PayrollClient({
@@ -75,69 +75,37 @@ export function PayrollClient({
     } catch {}
   };
 
+  const selectClass =
+    'h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs cursor-pointer transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
+
+  const stats = [
+    { label: 'Total payroll', value: formatCurrency(summary.totalPayroll || 0), dot: null },
+    { label: 'Paid out', value: formatCurrency(summary.paidAmount || 0), dot: 'bg-emerald-500' },
+    { label: 'Pending approval', value: formatCurrency(summary.pendingAmount || 0), dot: 'bg-amber-500' },
+    { label: 'Headcount', value: `${summary.employeeCount || 0} Staff`, dot: null },
+  ];
+
   return (
     <div className="space-y-6">
-      {/* 1. Summary Cards */}
+      {/* Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="hover:border-indigo-500/30">
-          <CardContent className="p-5 flex items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold text-slate-400 uppercase">Total Payroll</span>
-              <p className="text-2xl font-semibold text-slate-900 dark:text-white mt-1">
-                {formatCurrency(summary.totalPayroll || 0)}
+        {stats.map((s) => (
+          <Card key={s.label}>
+            <CardContent className="p-4 sm:p-5">
+              <div className="flex items-center gap-2">
+                {s.dot && <span aria-hidden className={`size-2 rounded-full shrink-0 ${s.dot}`} />}
+                <span className="text-xs font-medium text-muted-foreground">{s.label}</span>
+              </div>
+              <p className="text-2xl font-bold tabular-nums tracking-tight text-foreground mt-1.5">
+                {s.value}
               </p>
-            </div>
-            <span className="p-3 rounded-md bg-primary/10 text-primary">
-              <DollarSign className="size-6" />
-            </span>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-indigo-500/30">
-          <CardContent className="p-5 flex items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold text-slate-400 uppercase">Paid Out</span>
-              <p className="text-2xl font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-                {formatCurrency(summary.paidAmount || 0)}
-              </p>
-            </div>
-            <span className="p-3 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="size-6" />
-            </span>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-indigo-500/30">
-          <CardContent className="p-5 flex items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold text-slate-400 uppercase">Pending Approval</span>
-              <p className="text-2xl font-semibold text-amber-600 dark:text-amber-400 mt-1">
-                {formatCurrency(summary.pendingAmount || 0)}
-              </p>
-            </div>
-            <span className="p-3 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400">
-              <Clock className="size-6" />
-            </span>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-indigo-500/30">
-          <CardContent className="p-5 flex items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold text-slate-400 uppercase">Headcount</span>
-              <p className="text-2xl font-semibold text-slate-900 dark:text-white mt-1">
-                {summary.employeeCount || 0} Staff
-              </p>
-            </div>
-            <span className="p-3 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-              <Users className="size-6" />
-            </span>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
-      {/* 2. Controls Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900/60 p-3 rounded-md border border-slate-200/80 dark:border-slate-800">
+      {/* Controls */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-card p-3 rounded-md border shadow-xs">
         <div className="flex items-center gap-2">
           <select
             value={month}
@@ -146,7 +114,8 @@ export function PayrollClient({
               setMonth(m);
               fetchPayroll(m, year);
             }}
-            className="h-9 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200"
+            aria-label="Month"
+            className={`${selectClass} flex-1 sm:flex-none`}
           >
             {[
               'January', 'February', 'March', 'April', 'May', 'June',
@@ -165,7 +134,8 @@ export function PayrollClient({
               setYear(y);
               fetchPayroll(month, y);
             }}
-            className="h-9 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 px-3 text-xs font-bold text-slate-700 dark:text-slate-200"
+            aria-label="Year"
+            className={selectClass}
           >
             {[2025, 2026, 2027].map((y) => (
               <option key={y} value={y}>
@@ -175,31 +145,31 @@ export function PayrollClient({
           </select>
         </div>
 
-        <Button onClick={handleGenerate} disabled={generating} size="sm">
-          <Play className="size-3.5 mr-1" />
+        <Button onClick={handleGenerate} disabled={generating}>
+          <Play className="size-4" />
           {generating ? 'Processing...' : 'Run Monthly Payroll'}
         </Button>
       </div>
 
-      {/* 3. Payroll Records Table */}
-      <div className="rounded-md border border-slate-200/80 bg-white overflow-hidden shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      {/* Records */}
+      <div className="rounded-md border bg-card overflow-hidden shadow-xs">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Employee</TableHead>
+              <TableHead className="pl-5">Employee</TableHead>
               <TableHead>Department</TableHead>
-              <TableHead>Basic Salary</TableHead>
-              <TableHead>Allowances</TableHead>
-              <TableHead>Deductions</TableHead>
-              <TableHead>Net Salary</TableHead>
+              <TableHead className="text-right">Basic salary</TableHead>
+              <TableHead className="text-right">Allowances</TableHead>
+              <TableHead className="text-right">Deductions</TableHead>
+              <TableHead className="text-right">Net salary</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead className="pr-5 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {records.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={8} className="h-32 text-center text-slate-400">
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={8} className="h-32 text-center text-sm text-muted-foreground">
                   No payroll generated for {month}/{year}. Click &quot;Run Monthly Payroll&quot; above.
                 </TableCell>
               </TableRow>
@@ -210,52 +180,47 @@ export function PayrollClient({
 
                 return (
                   <TableRow key={r.id}>
-                    <TableCell>
+                    <TableCell className="pl-5">
                       <div className="flex items-center gap-3">
                         <Avatar initials={initials || 'EM'} size="sm" />
-                        <div>
-                          <p className="font-bold text-slate-900 dark:text-white text-xs">
+                        <div className="min-w-0">
+                          <p className="font-medium text-sm text-foreground whitespace-nowrap">
                             {fullName || 'Staff Member'}
                           </p>
-                          <p className="font-mono text-xs text-slate-400">
+                          <p className="text-xs tabular-nums text-muted-foreground">
                             {r.employee?.employeeCode}
                           </p>
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-xs text-slate-600 dark:text-slate-300">
+                    <TableCell className="text-sm text-foreground whitespace-nowrap">
                       {r.employee?.department?.name || 'Engineering'}
                     </TableCell>
-                    <TableCell className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <TableCell className="text-sm text-right tabular-nums text-foreground">
                       {formatCurrency(r.basicSalary)}
                     </TableCell>
-                    <TableCell className="text-xs font-semibold text-emerald-600">
+                    <TableCell className="text-sm text-right tabular-nums text-emerald-700 dark:text-emerald-400">
                       +{formatCurrency(r.allowances)}
                     </TableCell>
-                    <TableCell className="text-xs font-semibold text-rose-500">
+                    <TableCell className="text-sm text-right tabular-nums text-rose-700 dark:text-rose-400">
                       -{formatCurrency(r.deductions)}
                     </TableCell>
-                    <TableCell className="text-xs font-semibold text-primary">
+                    <TableCell className="text-sm text-right tabular-nums font-semibold text-foreground">
                       {formatCurrency(r.netSalary)}
                     </TableCell>
                     <TableCell>
                       <Badge variant={r.status === 'PAID' ? 'success' : 'warning'}>
-                        {r.status}
+                        {r.status === 'PAID' ? 'Paid' : r.status === 'PENDING' ? 'Pending' : r.status}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="pr-5 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setSelectedRecord(r)}
-                          className="h-7 text-xs font-semibold gap-1 text-primary border-primary/20 hover:bg-primary/10"
-                        >
-                          <Eye className="size-3" />
+                        <Button variant="outline" size="sm" onClick={() => setSelectedRecord(r)}>
+                          <Eye className="size-3.5" />
                           <span>Payslip</span>
                         </Button>
                         {r.status !== 'PAID' && (
-                          <Button size="sm" variant="default" onClick={() => handleMarkPaid(r.id)} className="h-7 text-xs font-semibold">
+                          <Button size="sm" onClick={() => handleMarkPaid(r.id)}>
                             Mark Paid
                           </Button>
                         )}
@@ -269,7 +234,7 @@ export function PayrollClient({
         </Table>
       </div>
 
-      {/* Payslip Modal */}
+      {/* Payslip modal */}
       <PayslipDialog
         open={Boolean(selectedRecord)}
         onOpenChange={(open) => !open && setSelectedRecord(null)}
