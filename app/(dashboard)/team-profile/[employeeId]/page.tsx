@@ -8,11 +8,7 @@ import {
   Phone,
   Building2,
   MapPin,
-  Calendar,
   Droplet,
-  UserCheck,
-  Briefcase,
-  Share2,
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -93,29 +89,29 @@ export default async function TeamProfileCardPage({
       <nav aria-label="Breadcrumb">
         <Link
           href="/team-profile"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
-          <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeft className="size-4" />
           <span>Back to Team Directory</span>
         </Link>
       </nav>
 
       {/* Main Digital Card Article */}
-      <article className="overflow-hidden rounded-md border border-border/80 bg-card shadow-md transition-all">
-        {/* SeloraX Brand Gradient Ribbon Bar */}
-        <div aria-hidden className="h-3 w-full bg-indigo-800" />
+      <article className="overflow-hidden rounded-none border-y bg-card shadow-xs sm:rounded-md sm:border -mx-4 sm:mx-0">
+        {/* SeloraX brand strip */}
+        <div aria-hidden className="h-1.5 w-full bg-indigo-800 dark:bg-indigo-500" />
 
-        <div className="flex flex-col items-center px-6 pt-8 pb-7 sm:px-8">
+        <div className="flex flex-col items-center px-4 pt-8 pb-7 sm:px-8">
           {/* Avatar */}
           <div className="relative">
-            <Avatar className="size-28 ring-4 ring-card shadow-lg bg-card">
+            <Avatar className="size-24 rounded-full ring-1 ring-border">
               {emp.photoUrl && <AvatarImage src={emp.photoUrl} alt={fullName} />}
-              <AvatarFallback className="bg-indigo-800 text-orange-500 font-semibold text-2xl">
+              <AvatarFallback className="rounded-full font-semibold text-2xl">
                 {getInitials(fullName)}
               </AvatarFallback>
             </Avatar>
             <span
-              className="absolute bottom-1 right-1 size-5 rounded-full bg-emerald-500 ring-3 ring-card"
+              className="absolute bottom-1 right-1 size-4 rounded-full bg-emerald-500 ring-2 ring-card"
               title="Active Team Member"
             />
           </div>
@@ -126,38 +122,38 @@ export default async function TeamProfileCardPage({
           </h1>
 
           {(tp?.headline || emp.headline) && (
-            <p className="mt-1 text-center text-sm text-muted-foreground max-w-md italic">
-              “{tp?.headline || emp.headline}”
+            <p className="mt-1 text-center text-sm text-muted-foreground max-w-md">
+              {tp?.headline || emp.headline}
             </p>
           )}
 
           {/* Badge Pills */}
           <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-            <span className="rounded-sm bg-accent px-3.5 py-1 text-xs font-semibold text-accent-foreground border border-primary/20">
+            <span className="rounded-sm border border-indigo-200 bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground dark:border-indigo-400/25">
               {emp.position?.title || 'Team Member'}
             </span>
-            <span className="rounded-sm bg-secondary px-3 py-1 font-mono text-xs font-medium text-muted-foreground">
+            <span className="rounded-sm border bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground">
               {emp.employeeCode}
             </span>
             {emp.bloodGroup && (
-              <span className="inline-flex items-center gap-1 rounded-sm bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-700 dark:text-rose-400 border border-rose-500/20">
-                <Droplet className="size-3 text-rose-600 fill-rose-600" />
+              <span className="inline-flex items-center gap-1 rounded-sm border bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+                <Droplet className="size-3.5 text-muted-foreground" />
                 {emp.bloodGroup}
               </span>
             )}
           </div>
 
           {/* Contact Information Block */}
-          <div className="mt-6 w-full rounded-md border border-border/80 bg-secondary/30 p-2 divide-y divide-border/60">
+          <div className="mt-6 w-full rounded-md border bg-card divide-y">
             {/* Email */}
             <div className="flex items-center gap-3.5 px-3 py-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
-                <Mail className="size-4.5 text-primary" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-muted text-muted-foreground">
+                <Mail className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
                 <a
                   href={`mailto:${emp.email}`}
-                  className="block truncate text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                  className="block truncate text-sm font-medium text-foreground hover:text-brand-blue hover:underline transition-colors"
                 >
                   {emp.email}
                 </a>
@@ -169,13 +165,13 @@ export default async function TeamProfileCardPage({
             {/* Business Phone */}
             {tp?.businessPhone && (
               <div className="flex items-center gap-3.5 px-3 py-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
-                  <Phone className="size-4.5 text-orange-500" />
+                <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-muted text-muted-foreground">
+                  <Phone className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <a
                     href={`tel:${tp.businessPhone}`}
-                    className="block truncate text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                    className="block truncate text-sm font-medium text-foreground hover:text-brand-blue hover:underline transition-colors"
                   >
                     {tp.businessPhone}
                   </a>
@@ -187,13 +183,13 @@ export default async function TeamProfileCardPage({
             {/* Personal Phone (if allowed) */}
             {tp?.showPersonalPhone !== false && emp.phone && (
               <div className="flex items-center gap-3.5 px-3 py-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
-                  <Phone className="size-4.5 text-primary" />
+                <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-muted text-muted-foreground">
+                  <Phone className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <a
                     href={`tel:${emp.phone}`}
-                    className="block truncate text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                    className="block truncate text-sm font-medium text-foreground hover:text-brand-blue hover:underline transition-colors"
                   >
                     {emp.phone}
                   </a>
@@ -204,11 +200,11 @@ export default async function TeamProfileCardPage({
 
             {/* Department */}
             <div className="flex items-center gap-3.5 px-3 py-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
-                <Building2 className="size-4.5 text-primary" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-muted text-muted-foreground">
+                <Building2 className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-foreground">
+                <span className="block truncate text-sm font-medium text-foreground">
                   {emp.department?.name || 'General'}
                 </span>
                 <span className="text-xs text-muted-foreground">
@@ -221,11 +217,11 @@ export default async function TeamProfileCardPage({
 
             {/* Location & Joining */}
             <div className="flex items-center gap-3.5 px-3 py-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
-                <MapPin className="size-4.5 text-primary" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-muted text-muted-foreground">
+                <MapPin className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-foreground">
+                <span className="block truncate text-sm font-medium text-foreground">
                   {emp.workLocation || 'Dhaka, Bangladesh'}
                 </span>
                 <span className="text-xs text-muted-foreground">
@@ -238,7 +234,7 @@ export default async function TeamProfileCardPage({
           {/* Social Links */}
           {links.length > 0 && (
             <div className="mt-6 w-full text-center">
-              <p className="text-xs font-semibold text-muted-foreground mb-2.5">
+              <p className="text-xs font-medium text-muted-foreground mb-2.5">
                 Profiles & Portfolio
               </p>
               <ProfileLinks links={links} />

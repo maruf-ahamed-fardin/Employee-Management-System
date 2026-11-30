@@ -6,7 +6,7 @@ import { EmployeeCard } from '@/components/employees/EmployeeCard';
 import { EmployeeTable } from '@/components/employees/EmployeeTable';
 import { AssignTaskModal, AssignEmployeeOption } from '@/components/employees/AssignTaskModal';
 import { useEmployeeStore } from '@/stores/employee.store';
-import { Users, Plus, CheckSquare } from 'lucide-react';
+import { Plus, CheckSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function EmployeeDirectoryClient({
@@ -99,21 +99,17 @@ export function EmployeeDirectoryClient({
       <EmployeeFilters departments={departments} />
 
       {/* Counter & Quick Global Assign Toolbar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5">
-            <Users className="size-3.5 text-primary" />
-            <span>
-              Showing {filteredEmployees.length} of {employees.length} employees
-            </span>
-          </div>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-1 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>
+            Showing <span className="font-medium text-foreground">{filteredEmployees.length}</span> of {employees.length} employees
+          </span>
 
-          <span>•</span>
+          <span aria-hidden>•</span>
 
-          <div className="flex items-center gap-1.5 text-foreground">
-            <CheckSquare className="size-3.5 text-amber-500" />
-            <span>{totalActiveTasks} active tasks across team</span>
-          </div>
+          <span>
+            <span className="font-medium text-foreground">{totalActiveTasks}</span> active tasks across team
+          </span>
         </div>
 
         <Button
@@ -121,9 +117,9 @@ export function EmployeeDirectoryClient({
           variant="outline"
           size="sm"
           onClick={() => handleOpenAssignModal(null)}
-          className="h-8 gap-1.5 text-xs font-semibold border-primary/30 text-primary hover:bg-primary/10"
+          className="h-8 gap-1.5"
         >
-          <Plus className="size-3.5" />
+          <Plus className="size-4" />
           <span>Quick Assign Task</span>
         </Button>
       </div>
@@ -131,11 +127,11 @@ export function EmployeeDirectoryClient({
       {/* Grid View vs Table View */}
       {viewMode === 'grid' ? (
         filteredEmployees.length === 0 ? (
-          <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 p-8">
-            <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <div className="text-center py-16 bg-card rounded-md border p-8">
+            <p className="text-sm font-medium text-foreground">
               No employees matched your filter criteria
             </p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Try adjusting your search query or clear the department filter
             </p>
           </div>

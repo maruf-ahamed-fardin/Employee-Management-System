@@ -72,11 +72,11 @@ export function ProfileLinks({
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-sm border border-border/70 bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-accent hover:text-accent-foreground shadow-xs"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
         >
           {getIcon(link.kind)}
           <span>{getLabel(link.kind)}</span>
-          <ExternalLink className="size-3 text-muted-foreground opacity-70" />
+          <ExternalLink className="size-3.5 text-muted-foreground" />
         </a>
       ))}
     </div>

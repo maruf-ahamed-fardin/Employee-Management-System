@@ -6,23 +6,14 @@ import {
   Mail,
   Phone,
   MapPin,
-  Calendar,
-  Building2,
-  Briefcase,
-  UserCheck,
   Droplet,
   Edit3,
   FileText,
-  CreditCard,
   QrCode as QrIcon,
   Download,
-  Share2,
-  CheckSquare,
   Plus,
   CheckCircle2,
   Circle,
-  Clock,
-  Laptop,
   ChevronRight,
 } from 'lucide-react';
 import { Avatar } from '@/components/ui/avatar';
@@ -81,62 +72,53 @@ export function EmployeeProfile({
   return (
     <div className="space-y-6">
       {/* Profile Header Banner */}
-      <div className="relative overflow-hidden rounded-md border border-slate-200/80 bg-white text-slate-900 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="h-40 bg-indigo-900 relative">
-          <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:16px_16px]" />
-          <div className="absolute top-4 right-4 flex items-center gap-2">
-            <span className="rounded-sm bg-white/20 px-3 py-1 font-mono text-xs font-bold text-white">
-              {employee.employeeCode}
-            </span>
-          </div>
-        </div>
-
-        <div className="px-6 pb-6 pt-0">
-          <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between -mt-16 gap-4">
-            <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 text-center sm:text-left">
-              <Avatar initials={initials} src={employee.photoUrl} size="xl" className="border-4 border-white dark:border-slate-900 shadow-lg" />
-              <div className="mb-2">
-                <div className="flex items-center gap-2 justify-center sm:justify-start">
-                  <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
-                    {fullName}
-                  </h1>
-                  <Badge variant={employee.status === 'ACTIVE' ? 'success' : 'secondary'}>
-                    {employee.status}
-                  </Badge>
-                </div>
-                <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-                  {employee.position?.title || 'Team Member'} · {employee.department?.name || 'Department'}
-                </p>
-                {employee.headline && (
-                  <p className="text-xs text-slate-600 dark:text-slate-300 italic mt-1 max-w-lg">
-                    “{employee.headline}”
-                  </p>
-                )}
+      <div className="rounded-md border bg-card p-4 shadow-xs sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+            <Avatar initials={initials} src={employee.photoUrl} size="lg" className="ring-1 ring-border" />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+                  {fullName}
+                </h1>
+                <Badge variant={employee.status === 'ACTIVE' ? 'success' : 'secondary'}>
+                  {employee.status}
+                </Badge>
               </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {employee.position?.title || 'Team Member'} · {employee.department?.name || 'Department'}
+                <span className="mx-1.5">·</span>
+                <span className="font-mono text-foreground">{employee.employeeCode}</span>
+              </p>
+              {employee.headline && (
+                <p className="mt-1.5 max-w-lg text-sm text-muted-foreground">
+                  {employee.headline}
+                </p>
+              )}
             </div>
+          </div>
 
-            <div className="flex items-center gap-2 flex-wrap justify-center mb-2">
-              <Button variant="outline" size="sm" onClick={handleDownloadVCard}>
-                <Download className="size-3.5 mr-1" />
-                vCard
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start lg:justify-end">
+            <Button variant="outline" size="sm" onClick={handleDownloadVCard}>
+              <Download className="size-4" />
+              vCard
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => setQrOpen(true)}>
+              <QrIcon className="size-4" />
+              QR Code
+            </Button>
+            <Link href={`/employees/${employee.id}/documents`}>
+              <Button variant="outline" size="sm">
+                <FileText className="size-4" />
+                Documents
               </Button>
-              <Button variant="outline" size="sm" onClick={() => setQrOpen(true)}>
-                <QrIcon className="size-3.5 mr-1" />
-                QR Code
+            </Link>
+            <Link href={`/employees/${employee.id}/edit`}>
+              <Button size="sm">
+                <Edit3 className="size-4" />
+                Edit Profile
               </Button>
-              <Link href={`/employees/${employee.id}/documents`}>
-                <Button variant="outline" size="sm">
-                  <FileText className="size-3.5 mr-1" />
-                  Documents
-                </Button>
-              </Link>
-              <Link href={`/employees/${employee.id}/edit`}>
-                <Button size="sm">
-                  <Edit3 className="size-3.5 mr-1" />
-                  Edit Profile
-                </Button>
-              </Link>
-            </div>
+            </Link>
           </div>
         </div>
       </div>
@@ -149,26 +131,26 @@ export function EmployeeProfile({
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Contact Information</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3.5 text-xs">
+            <CardContent className="space-y-4 text-sm">
               <div className="flex items-center gap-3">
-                <span className="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
                   <Mail className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-slate-400 text-xs uppercase font-bold">Work Email</p>
-                  <a href={`mailto:${employee.email}`} className="font-semibold text-slate-800 dark:text-slate-200 truncate hover:text-primary transition-colors">
+                  <p className="text-xs font-medium text-muted-foreground">Work Email</p>
+                  <a href={`mailto:${employee.email}`} className="block truncate font-medium text-foreground transition-colors hover:text-brand-blue hover:underline">
                     {employee.email}
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
                   <Phone className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-slate-400 text-xs uppercase font-bold">Personal Phone</p>
-                  <a href={`tel:${employee.phone}`} className="font-semibold text-slate-800 dark:text-slate-200 truncate hover:text-primary transition-colors">
+                  <p className="text-xs font-medium text-muted-foreground">Personal Phone</p>
+                  <a href={`tel:${employee.phone}`} className="block truncate font-medium text-foreground transition-colors hover:text-brand-blue hover:underline">
                     {employee.phone}
                   </a>
                 </div>
@@ -176,12 +158,12 @@ export function EmployeeProfile({
 
               {employee.businessPhone && (
                 <div className="flex items-center gap-3">
-                  <span className="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
                     <Phone className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-slate-400 text-xs uppercase font-bold">Direct / Business</p>
-                    <a href={`tel:${employee.businessPhone}`} className="font-semibold text-slate-800 dark:text-slate-200 truncate hover:text-primary transition-colors">
+                    <p className="text-xs font-medium text-muted-foreground">Direct / Business</p>
+                    <a href={`tel:${employee.businessPhone}`} className="block truncate font-medium text-foreground transition-colors hover:text-brand-blue hover:underline">
                       {employee.businessPhone}
                     </a>
                   </div>
@@ -189,12 +171,12 @@ export function EmployeeProfile({
               )}
 
               <div className="flex items-center gap-3">
-                <span className="p-2 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
                   <MapPin className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-slate-400 text-xs uppercase font-bold">Work Location</p>
-                  <p className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                  <p className="text-xs font-medium text-muted-foreground">Work Location</p>
+                  <p className="truncate font-medium text-foreground">
                     {employee.workLocation || 'Dhaka HQ, Bangladesh'}
                   </p>
                 </div>
@@ -202,12 +184,12 @@ export function EmployeeProfile({
 
               {employee.bloodGroup && (
                 <div className="flex items-center gap-3">
-                  <span className="p-2 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
                     <Droplet className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-slate-400 text-xs uppercase font-bold">Blood Group</p>
-                    <p className="font-semibold text-rose-600 dark:text-rose-400">
+                    <p className="text-xs font-medium text-muted-foreground">Blood Group</p>
+                    <p className="font-medium text-foreground">
                       {employee.bloodGroup}
                     </p>
                   </div>
@@ -221,15 +203,15 @@ export function EmployeeProfile({
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Emergency Contact</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2 text-xs">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
+            <CardContent className="space-y-1.5 text-sm">
+              <p className="font-semibold text-foreground">
                 {emergency.name || 'Not provided'}
               </p>
-              <p className="text-slate-500">
-                Relationship: <span className="font-semibold text-slate-700 dark:text-slate-300">{emergency.relationship || 'N/A'}</span>
+              <p className="text-muted-foreground">
+                Relationship: <span className="font-medium text-foreground">{emergency.relationship || 'N/A'}</span>
               </p>
-              <p className="text-slate-500">
-                Phone: <span className="font-semibold text-slate-700 dark:text-slate-300">{emergency.phone || 'N/A'}</span>
+              <p className="text-muted-foreground">
+                Phone: <span className="font-medium text-foreground">{emergency.phone || 'N/A'}</span>
               </p>
             </CardContent>
           </Card>
@@ -241,45 +223,45 @@ export function EmployeeProfile({
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Employment Overview</CardTitle>
             </CardHeader>
-            <CardContent className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-800/50">
-                <span className="text-slate-400 font-semibold">Department</span>
-                <p className="text-sm font-bold text-slate-900 dark:text-white mt-1">
+            <CardContent className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div className="rounded-sm border bg-muted/40 p-3">
+                <span className="font-medium text-muted-foreground">Department</span>
+                <p className="mt-1 text-sm font-semibold text-foreground">
                   {employee.department?.name || 'General'}
                 </p>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-800/50">
-                <span className="text-slate-400 font-semibold">Designation</span>
-                <p className="text-sm font-bold text-slate-900 dark:text-white mt-1">
+              <div className="rounded-sm border bg-muted/40 p-3">
+                <span className="font-medium text-muted-foreground">Designation</span>
+                <p className="mt-1 text-sm font-semibold text-foreground">
                   {employee.position?.title || 'Staff'}
                 </p>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-800/50">
-                <span className="text-slate-400 font-semibold">Employment Type</span>
-                <p className="text-sm font-bold text-slate-900 dark:text-white mt-1 capitalize">
+              <div className="rounded-sm border bg-muted/40 p-3">
+                <span className="font-medium text-muted-foreground">Employment Type</span>
+                <p className="mt-1 text-sm font-semibold text-foreground capitalize">
                   {employee.employmentType?.replace(/_/g, ' ') || 'Full Time'}
                 </p>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-800/50">
-                <span className="text-slate-400 font-semibold">Date of Joining</span>
-                <p className="text-sm font-bold text-slate-900 dark:text-white mt-1">
+              <div className="rounded-sm border bg-muted/40 p-3">
+                <span className="font-medium text-muted-foreground">Date of Joining</span>
+                <p className="mt-1 text-sm font-semibold text-foreground">
                   {formatDate(employee.joiningDate)}
                 </p>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-800/50">
-                <span className="text-slate-400 font-semibold">Base Compensation</span>
-                <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+              <div className="rounded-sm border bg-muted/40 p-3">
+                <span className="font-medium text-muted-foreground">Base Compensation</span>
+                <p className="mt-1 text-sm font-semibold text-foreground">
                   {formatCurrency(employee.salary || 65000)} / mo
                 </p>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-800/50">
-                <span className="text-slate-400 font-semibold">Direct Reports</span>
-                <p className="text-sm font-bold text-slate-900 dark:text-white mt-1">
+              <div className="rounded-sm border bg-muted/40 p-3">
+                <span className="font-medium text-muted-foreground">Direct Reports</span>
+                <p className="mt-1 text-sm font-semibold text-foreground">
                   {employee.directReports?.length || 0} direct reports
                 </p>
               </div>
@@ -288,11 +270,10 @@ export function EmployeeProfile({
 
           {/* Assigned Work & Tasks Card */}
           <Card>
-            <CardHeader className="pb-3 flex flex-row items-center justify-between">
+            <CardHeader className="pb-3 flex flex-row items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-base flex items-center gap-2">
-                  <CheckSquare className="size-4 text-primary" />
-                  <span>Assigned Tasks & Workload ({tasks.length})</span>
+                <CardTitle className="text-base">
+                  Assigned Tasks & Workload ({tasks.length})
                 </CardTitle>
               </div>
               <Button
@@ -300,15 +281,15 @@ export function EmployeeProfile({
                 size="sm"
                 variant="outline"
                 onClick={() => setAssignOpen(true)}
-                className="h-8 gap-1.5 text-xs font-semibold"
+                className="gap-1.5"
               >
-                <Plus className="size-3.5" />
+                <Plus className="size-4" />
                 <span>Assign Task</span>
               </Button>
             </CardHeader>
             <CardContent>
               {tasks.length === 0 ? (
-                <div className="py-6 text-center text-xs text-muted-foreground">
+                <div className="py-6 text-center text-sm text-muted-foreground">
                   No active tasks assigned to this employee.
                 </div>
               ) : (
@@ -318,10 +299,10 @@ export function EmployeeProfile({
                     return (
                       <div
                         key={task.id}
-                        className={`flex items-start gap-2.5 rounded-md border p-3 text-xs transition-all ${
+                        className={`flex items-start gap-2.5 rounded-sm border p-3 text-sm transition-colors ${
                           isDone
-                            ? 'border-border/40 bg-card/40 opacity-60'
-                            : 'border-border bg-card shadow-2xs hover:border-primary/30'
+                            ? 'bg-muted/40'
+                            : 'bg-card hover:border-input'
                         }`}
                       >
                         <button
@@ -339,11 +320,12 @@ export function EmployeeProfile({
                               if (d.success) toast.success(`Task status updated`);
                             });
                           }}
-                          className="mt-0.5 text-muted-foreground hover:text-primary transition-colors cursor-pointer shrink-0"
+                          className="mt-0.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
+                          aria-label={isDone ? 'Mark as In Progress' : 'Mark as Done'}
                           title={isDone ? 'Mark as In Progress' : 'Mark as Done'}
                         >
                           {isDone ? (
-                            <CheckCircle2 className="size-4 text-emerald-600" />
+                            <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400" />
                           ) : (
                             <Circle className="size-4" />
                           )}
@@ -351,7 +333,7 @@ export function EmployeeProfile({
 
                         <div className="min-w-0 flex-1">
                           <p
-                            className={`font-semibold ${
+                            className={`font-medium ${
                               isDone ? 'line-through text-muted-foreground' : 'text-foreground'
                             }`}
                           >
@@ -363,7 +345,7 @@ export function EmployeeProfile({
                             </p>
                           )}
                           <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
-                            <span className="rounded px-1.5 py-0.5 font-bold uppercase bg-primary/10 text-primary">
+                            <span className="rounded-sm bg-muted px-1.5 py-0.5 font-medium text-foreground">
                               {task.priority}
                             </span>
                             {task.category && (
@@ -386,24 +368,23 @@ export function EmployeeProfile({
 
           {/* Assigned Hardware & Assets */}
           <Card>
-            <CardHeader className="pb-3 flex flex-row items-center justify-between">
+            <CardHeader className="pb-3 flex flex-row items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-base flex items-center gap-2">
-                  <Laptop className="size-4 text-indigo-500" />
-                  <span>Assigned Hardware & Assets ({assets.length})</span>
+                <CardTitle className="text-base">
+                  Assigned Hardware & Assets ({assets.length})
                 </CardTitle>
               </div>
               <Link
                 href="/assets"
-                className="text-xs text-indigo-500 hover:text-indigo-400 font-medium flex items-center gap-1"
+                className="flex shrink-0 items-center gap-1 text-sm font-medium text-brand-blue hover:underline"
               >
                 <span>Inventory Hub</span>
-                <ChevronRight className="size-3" />
+                <ChevronRight className="size-4" />
               </Link>
             </CardHeader>
             <CardContent>
               {assets.length === 0 ? (
-                <div className="py-6 text-center text-xs text-muted-foreground">
+                <div className="py-6 text-center text-sm text-muted-foreground">
                   No company hardware or devices currently issued to this employee.
                 </div>
               ) : (
@@ -411,26 +392,26 @@ export function EmployeeProfile({
                   {assets.map((item: any) => (
                     <div
                       key={item.id}
-                      className="p-3 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex flex-col justify-between"
+                      className="flex flex-col justify-between rounded-sm border bg-muted/40 p-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-semibold text-xs text-slate-900 dark:text-white">
+                          <div className="text-sm font-medium text-foreground">
                             {item.name}
                           </div>
                           {item.model && (
-                            <div className="text-xs text-slate-500 mt-0.5">
+                            <div className="mt-0.5 text-xs text-muted-foreground">
                               {item.model}
                             </div>
                           )}
                         </div>
-                        <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
+                        <span className="shrink-0 rounded-sm border bg-card px-2 py-0.5 font-mono text-xs font-medium text-foreground">
                           {item.assetTag}
                         </span>
                       </div>
-                      <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+                      <div className="mt-2.5 flex items-center justify-between border-t pt-2 text-xs text-muted-foreground">
                         <span className="font-mono">SN: {item.serialNumber || 'N/A'}</span>
-                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">{item.condition}</span>
+                        <span className="font-medium text-foreground">{item.condition}</span>
                       </div>
                     </div>
                   ))}
@@ -451,11 +432,11 @@ export function EmployeeProfile({
                   <div>
                     <Link
                       href={`/employees/${employee.manager.id}`}
-                      className="font-bold text-sm text-slate-900 dark:text-white hover:text-primary transition-colors"
+                      className="text-sm font-semibold text-foreground transition-colors hover:text-brand-blue hover:underline"
                     >
                       {employee.manager.firstName} {employee.manager.lastName}
                     </Link>
-                    <p className="text-xs text-slate-400">Department Lead / Manager</p>
+                    <p className="text-xs text-muted-foreground">Department Lead / Manager</p>
                   </div>
                 </div>
               </CardContent>
@@ -470,13 +451,13 @@ export function EmployeeProfile({
               </CardHeader>
               <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {employee.directReports.map((report: any) => (
-                  <div key={report.id} className="flex items-center gap-3 p-2.5 rounded-md border border-slate-100 dark:border-slate-800">
+                  <div key={report.id} className="flex items-center gap-3 rounded-sm border p-2.5">
                     <Avatar initials={`${report.firstName[0]}${report.lastName[0]}`} size="sm" />
                     <div className="min-w-0">
-                      <Link href={`/employees/${report.id}`} className="text-xs font-bold text-slate-900 dark:text-white truncate hover:underline block">
+                      <Link href={`/employees/${report.id}`} className="block truncate text-sm font-medium text-foreground hover:underline">
                         {report.firstName} {report.lastName}
                       </Link>
-                      <p className="text-xs text-slate-400 truncate">{report.position?.title || 'Associate'}</p>
+                      <p className="truncate text-xs text-muted-foreground">{report.position?.title || 'Associate'}</p>
                     </div>
                   </div>
                 ))}
@@ -493,7 +474,7 @@ export function EmployeeProfile({
             <DialogTitle>{fullName}</DialogTitle>
             <DialogDescription>SeloraX Digital ID QR</DialogDescription>
           </DialogHeader>
-          <div className="flex flex-col items-center justify-center p-4 bg-white rounded-md border border-slate-200 dark:border-slate-700 my-2">
+          <div className="my-2 flex flex-col items-center justify-center rounded-md border bg-white p-4">
             <img
               src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
                 typeof window !== 'undefined' ? `${window.location.origin}/employees/${employee.id}` : ''
@@ -501,7 +482,7 @@ export function EmployeeProfile({
               alt="QR Code"
               className="size-44 object-contain"
             />
-            <p className="mt-2 text-xs font-mono font-bold text-slate-700">{employee.employeeCode}</p>
+            <p className="mt-2 text-xs font-mono font-semibold text-slate-900">{employee.employeeCode}</p>
           </div>
           <Button variant="secondary" onClick={() => setQrOpen(false)} className="w-full">
             Done

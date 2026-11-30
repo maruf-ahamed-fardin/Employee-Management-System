@@ -33,15 +33,16 @@ export default async function EditEmployeePage({
       <div className="flex items-center gap-3">
         <Link
           href={`/employees/${employeeId}`}
-          className="p-2 rounded-md border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+          aria-label="Back"
+          className="shrink-0 rounded-md border bg-card p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
         </Link>
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
             Edit Employee: {employee.firstName} {employee.lastName}
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-sm text-muted-foreground mt-1">
             Modify profile, salary, department or contact details
           </p>
         </div>

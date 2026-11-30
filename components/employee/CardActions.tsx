@@ -65,16 +65,16 @@ export function CardActions({
     <>
       {layout === 'grid' ? (
         <div className={`grid grid-cols-3 gap-2 ${className}`}>
-          <SaveContactButton card={card} size="sm" className="w-full text-xs px-2 truncate" />
+          <SaveContactButton card={card} size="sm" className="w-full px-2 truncate" />
 
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => setQrOpen(true)}
-            className="gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs px-2"
+            className="gap-1.5 px-2"
           >
-            <QrIcon className="size-3.5 text-primary shrink-0" />
+            <QrIcon className="size-4 shrink-0" />
             <span className="truncate">Show QR</span>
           </Button>
 
@@ -83,12 +83,12 @@ export function CardActions({
             variant="outline"
             size="sm"
             onClick={handleShare}
-            className="gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs px-2"
+            className="gap-1.5 px-2"
           >
             {copiedLink ? (
-              <Check className="size-3.5 text-emerald-600 shrink-0" />
+              <Check className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
             ) : (
-              <Share2 className="size-3.5 text-orange-500 shrink-0" />
+              <Share2 className="size-4 shrink-0" />
             )}
             <span className="truncate">{copiedLink ? 'Copied' : 'Share'}</span>
           </Button>
@@ -98,7 +98,7 @@ export function CardActions({
           <SaveContactButton
             card={card}
             size="sm"
-            className="w-full h-9 rounded-md text-xs font-semibold shadow-xs justify-center"
+            className="w-full h-9 justify-center"
           />
 
           <div className="grid grid-cols-2 gap-2">
@@ -107,9 +107,9 @@ export function CardActions({
               variant="outline"
               size="sm"
               onClick={() => setQrOpen(true)}
-              className="h-8.5 rounded-md gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs justify-center"
+              className="h-9 gap-1.5 justify-center"
             >
-              <QrIcon className="size-3.5 text-primary shrink-0" />
+              <QrIcon className="size-4 shrink-0" />
               <span>Show QR</span>
             </Button>
 
@@ -118,12 +118,12 @@ export function CardActions({
               variant="outline"
               size="sm"
               onClick={handleShare}
-              className="h-8.5 rounded-md gap-1.5 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground text-xs justify-center"
+              className="h-9 gap-1.5 justify-center"
             >
               {copiedLink ? (
-                <Check className="size-3.5 text-emerald-600 shrink-0" />
+                <Check className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
               ) : (
-                <Share2 className="size-3.5 text-orange-500 shrink-0" />
+                <Share2 className="size-4 shrink-0" />
               )}
               <span>{copiedLink ? 'Copied' : 'Share'}</span>
             </Button>
@@ -132,60 +132,59 @@ export function CardActions({
       )}
 
       <Dialog open={qrOpen} onOpenChange={setQrOpen}>
-        <DialogContent className="max-w-[380px] sm:max-w-md text-center p-6 bg-card border-border shadow-lg rounded-md">
-          <DialogHeader className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-indigo-800/10 dark:bg-indigo-500/15 border border-indigo-800/20 dark:border-indigo-500/30 text-xs font-bold text-primary mx-auto mb-1">
-              <Sparkles className="size-3 text-orange-500" />
-              <span>Digital Business Card</span>
-            </div>
-            <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
+        <DialogContent className="max-w-[380px] sm:max-w-md text-center p-6">
+          <DialogHeader className="space-y-1.5 sm:text-center">
+            <p className="text-xs font-medium text-muted-foreground">
+              Digital Business Card
+            </p>
+            <DialogTitle className="text-xl font-semibold tracking-tight text-foreground">
               {card.fullName}
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-sm text-muted-foreground">
               Scan with a smartphone camera to view this SeloraX Digital Profile
             </DialogDescription>
           </DialogHeader>
 
-          {/* QR Code Presentation - Pure QR Code with no background */}
+          {/* QR Code on a white tile so it scans reliably in both themes */}
           <div className="relative my-5 flex flex-col items-center justify-center">
-            <QrCode
-              value={getCardUrl()}
-              label={`QR Code for ${card.fullName}`}
-              className="w-52 h-52 sm:w-60 sm:h-60 max-w-full"
-              showLogo={true}
-              transparentBg={true}
-            />
+            <div className="rounded-md border bg-white p-3">
+              <QrCode
+                value={getCardUrl()}
+                label={`QR Code for ${card.fullName}`}
+                className="w-48 h-48 sm:w-56 sm:h-56 max-w-full"
+                showLogo={true}
+              />
+            </div>
 
             {/* Employee ID & Department Badge */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-xs">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono font-bold border border-slate-200/60 dark:border-slate-700/60 shadow-xs">
-                <span className="size-1.5 rounded-full bg-emerald-500" />
+              <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-muted text-foreground font-mono font-medium border">
                 {card.employeeCode}
               </span>
               <span className="text-muted-foreground">•</span>
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
+              <span className="font-medium text-foreground">
                 {card.department}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex flex-col-reverse items-stretch justify-center gap-2 sm:flex-row sm:items-center sm:gap-3">
             <Button
               variant="outline"
               size="sm"
               onClick={() => copyUrl(getCardUrl())}
-              className="gap-2 font-semibold h-10 px-4 rounded-md border-border/80"
+              className="gap-2 h-10 px-4"
             >
-              {copiedLink ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+              {copiedLink ? <Check className="size-4 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-4" />}
               Copy Link
             </Button>
             <Button
               variant="default"
               size="sm"
               onClick={() => downloadQrPng(getCardUrl(), `${card.employeeCode}-qr.png`)}
-              className="gap-2 font-semibold h-10 px-4 rounded-md bg-indigo-800 text-white hover:opacity-95 shadow-md cursor-pointer"
+              className="gap-2 h-10 px-4 cursor-pointer"
             >
-              <Download className="size-3.5" />
+              <Download className="size-4" />
               Download PNG
             </Button>
           </div>

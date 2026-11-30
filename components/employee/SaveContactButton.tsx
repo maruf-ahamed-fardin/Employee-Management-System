@@ -61,8 +61,9 @@ export function SaveContactButton({
         onClick={handleCopy}
         className={`size-8 text-muted-foreground hover:text-foreground ${className}`}
         title="Copy contact"
+        aria-label="Copy contact"
       >
-        {copied ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4" />}
+        {copied ? <Check className="size-4 text-emerald-700 dark:text-emerald-400" /> : <Copy className="size-4" />}
       </Button>
     );
   }
@@ -72,7 +73,7 @@ export function SaveContactButton({
       variant="default"
       size={size}
       onClick={handleDownload}
-      className={`font-semibold bg-primary hover:bg-primary/90 text-primary-foreground gap-2 ${className}`}
+      className={`gap-2 ${className}`}
     >
       <UserPlus className="size-4 shrink-0" />
       <span>{label}</span>

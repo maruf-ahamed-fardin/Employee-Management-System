@@ -34,18 +34,18 @@ export default async function EmployeesPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
             Employee Directory & Workload
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Manage team assignments, monitor active tasks & workload, and delegate work
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <BulkImportModal departments={departments} />
           <Link href="/employees/new">
             <Button size="sm">
-              <UserPlus className="size-3.5 mr-1" />
+              <UserPlus className="size-4" />
               Add New Employee
             </Button>
           </Link>

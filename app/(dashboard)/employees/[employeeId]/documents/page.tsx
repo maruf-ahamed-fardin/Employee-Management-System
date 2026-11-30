@@ -38,9 +38,9 @@ export default async function EmployeeDocumentsPage({
     <div className="space-y-6 max-w-5xl mx-auto">
       <Link
         href={`/employees/${employeeId}`}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft className="size-3.5" />
+        <ArrowLeft className="size-4" />
         Back to {employee.firstName}’s Profile
       </Link>
 

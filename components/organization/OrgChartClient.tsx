@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Users,
-  Building2,
   ChevronDown,
   ChevronRight,
   ZoomIn,
@@ -12,11 +11,6 @@ import {
   Maximize2,
   Search,
   ExternalLink,
-  Sparkles,
-  UserCheck,
-  Briefcase,
-  Layers,
-  ArrowRight,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -40,54 +34,15 @@ interface TreeNode extends OrgEmployee {
   children: TreeNode[];
 }
 
-const DEPT_COLORS: Record<string, { bg: string; text: string; border: string; bar: string }> = {
-  'Engineering & Technology': {
-    bg: 'bg-indigo-500/10 dark:bg-indigo-500/15',
-    text: 'text-indigo-600 dark:text-indigo-400',
-    border: 'border-indigo-500/30',
-    bar: 'bg-indigo-500',
-  },
-  'Product & Design': {
-    bg: 'bg-indigo-500/10 dark:bg-indigo-500/15',
-    text: 'text-indigo-600 dark:text-indigo-400',
-    border: 'border-indigo-500/30',
-    bar: 'bg-indigo-500',
-  },
-  'Human Resources': {
-    bg: 'bg-rose-500/10 dark:bg-rose-500/15',
-    text: 'text-rose-600 dark:text-rose-400',
-    border: 'border-rose-500/30',
-    bar: 'bg-rose-500',
-  },
-  'Finance & Operations': {
-    bg: 'bg-emerald-500/10 dark:bg-emerald-500/15',
-    text: 'text-emerald-600 dark:text-emerald-400',
-    border: 'border-emerald-500/30',
-    bar: 'bg-emerald-500',
-  },
-  'Sales & Business Development': {
-    bg: 'bg-amber-500/10 dark:bg-amber-500/15',
-    text: 'text-amber-600 dark:text-amber-400',
-    border: 'border-amber-500/30',
-    bar: 'bg-amber-500',
-  },
-  Marketing: {
-    bg: 'bg-orange-500/10 dark:bg-orange-500/15',
-    text: 'text-orange-500 dark:text-orange-400',
-    border: 'border-orange-500/30',
-    bar: 'bg-orange-500',
-  },
+// Departments are labels, not statuses — one neutral tag style for all of them.
+const DEPT_STYLE = {
+  bg: 'bg-muted',
+  text: 'text-foreground',
+  border: 'border-border',
 };
 
-function getDeptStyle(name: string) {
-  return (
-    DEPT_COLORS[name] || {
-      bg: 'bg-slate-500/10 dark:bg-slate-500/15',
-      text: 'text-slate-600 dark:text-slate-400',
-      border: 'border-slate-500/30',
-      bar: 'bg-slate-500',
-    }
-  );
+function getDeptStyle(_name: string) {
+  return DEPT_STYLE;
 }
 
 function getInitials(first: string, last: string) {
@@ -174,35 +129,31 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
         {/* The Card */}
         <div
           className={cn(
-            'group relative w-72 rounded-md border bg-card/90 p-4 shadow-sm transition-all duration-300 hover:shadow-md select-none',
-            deptStyle.border,
-            matchesSearch && 'ring-2 ring-orange-500 scale-105 shadow-md',
-            isDimmed && 'opacity-40 hover:opacity-100'
+            'relative w-72 rounded-md border bg-card p-4 shadow-xs transition-[opacity,border-color] duration-200 hover:border-input select-none',
+            level === 0 && 'border-t-2 border-t-indigo-800 dark:border-t-indigo-400',
+            matchesSearch && 'ring-2 ring-orange-500 ring-offset-2 ring-offset-background',
+            isDimmed && 'opacity-50 hover:opacity-100'
           )}
         >
-          {/* Top color indicator bar */}
-          <div className={cn('absolute top-0 left-4 right-4 h-1 rounded-sm', deptStyle.bar)} />
-
-          <div className="flex items-start gap-3 pt-1">
+          <div className="flex items-start gap-3">
             <div className="relative">
-              <Avatar className="size-12 ring-2 ring-card shadow-sm bg-muted shrink-0">
+              <Avatar className="size-11 rounded-full shrink-0">
                 {node.photoUrl && (
                   <AvatarImage
                     src={node.photoUrl}
                     alt={`${node.firstName} ${node.lastName}`}
                   />
                 )}
-                <AvatarFallback className="bg-primary/15 text-primary font-bold text-sm">
+                <AvatarFallback className="rounded-full text-sm">
                   {getInitials(node.firstName, node.lastName)}
                 </AvatarFallback>
               </Avatar>
               {level === 0 && (
                 <span
                   title="Leadership Executive"
-                  className="absolute -top-1 -right-1 size-4 rounded-full bg-orange-500 ring-2 ring-card flex items-center justify-center text-xs text-white font-bold"
-                >
-                  ★
-                </span>
+                  aria-label="Leadership Executive"
+                  className="absolute -top-0.5 -right-0.5 size-3 rounded-full bg-orange-500 ring-2 ring-card"
+                />
               )}
             </div>
 
@@ -210,23 +161,23 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               <div className="flex items-center justify-between gap-1">
                 <Link
                   href={`/team-profile/${node.id}`}
-                  className="font-bold text-sm text-foreground hover:text-primary transition-colors truncate"
+                  className="font-semibold text-sm text-foreground hover:text-brand-blue hover:underline transition-colors truncate"
                 >
                   {node.firstName} {node.lastName}
                 </Link>
-                <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground shrink-0">
+                <span className="font-mono text-xs px-1.5 py-0.5 rounded-sm bg-muted text-foreground shrink-0">
                   {node.employeeCode}
                 </span>
               </div>
 
-              <p className="text-xs font-medium text-muted-foreground truncate mt-0.5">
+              <p className="text-xs text-muted-foreground truncate mt-0.5">
                 {node.positionTitle}
               </p>
 
               <div className="mt-2.5 flex items-center justify-between gap-1.5">
                 <span
                   className={cn(
-                    'text-xs font-semibold px-2 py-0.5 rounded-sm border truncate',
+                    'text-xs font-medium px-2 py-0.5 rounded-sm border truncate',
                     deptStyle.bg,
                     deptStyle.text,
                     deptStyle.border
@@ -238,9 +189,10 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
                 <Link
                   href={`/team-profile/${node.id}`}
                   title="View Profile Card"
-                  className="size-6 rounded-sm bg-muted/60 hover:bg-primary hover:text-white flex items-center justify-center text-muted-foreground transition-all shrink-0"
+                  aria-label={`View profile card for ${node.firstName} ${node.lastName}`}
+                  className="size-7 rounded-md hover:bg-muted hover:text-foreground flex items-center justify-center text-muted-foreground transition-colors shrink-0"
                 >
-                  <ExternalLink className="size-3" />
+                  <ExternalLink className="size-3.5" />
                 </Link>
               </div>
             </div>
@@ -252,11 +204,12 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               type="button"
               onClick={() => toggleCollapse(node.id)}
               className={cn(
-                'absolute -bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-xs font-bold shadow-md ring-1 transition-all cursor-pointer z-20',
+                'absolute -bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-xs font-medium shadow-xs ring-1 transition-colors cursor-pointer z-20',
                 isCollapsed
-                  ? 'bg-orange-500 text-white ring-orange-500/50 hover:bg-orange-600'
-                  : 'bg-card text-foreground ring-border hover:bg-accent'
+                  ? 'bg-primary text-primary-foreground ring-primary hover:bg-indigo-900 dark:hover:bg-indigo-600'
+                  : 'bg-card text-foreground ring-input hover:bg-muted'
               )}
+              aria-expanded={!isCollapsed}
             >
               <span>{directCount} Direct</span>
               {isCollapsed ? (
@@ -304,15 +257,14 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
   return (
     <div className="space-y-6">
       {/* Top Header & Filters Bar */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-border/60 pb-5">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               Organization Chart
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-sm bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
-              <Layers className="size-3 text-orange-500" />
-              <span>{employees.length} Members</span>
+            <span className="inline-flex items-center rounded-sm border bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+              {employees.length} Members
             </span>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
@@ -323,14 +275,14 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
         {/* Toolbar & Controls */}
         <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
           {/* Search Input */}
-          <div className="relative flex-1 sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <div className="relative w-full sm:w-64 sm:flex-none">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <input
               type="text"
               placeholder="Search member or code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-9 rounded-md border border-input bg-card pl-9 pr-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+              className="w-full h-9 rounded-md border border-input bg-card pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shadow-xs"
             />
           </div>
 
@@ -338,7 +290,8 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
           <select
             value={selectedDept}
             onChange={(e) => setSelectedDept(e.target.value)}
-            className="h-9 rounded-md border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
+            aria-label="Filter by department"
+            className="h-9 min-w-0 flex-1 sm:flex-none rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shadow-xs cursor-pointer"
           >
             <option value="ALL">All Departments</option>
             {departments.map((d) => (
@@ -349,18 +302,19 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
           </select>
 
           {/* Zoom & Expand Controls */}
-          <div className="flex items-center gap-1 rounded-md border border-border bg-card p-0.5 shadow-xs">
+          <div className="flex items-center gap-0.5 rounded-md border bg-card p-0.5 shadow-xs">
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={() => setZoom((z) => Math.max(0.6, z - 0.1))}
               title="Zoom Out"
+              aria-label="Zoom Out"
               className="size-8 rounded-sm"
             >
-              <ZoomOut className="size-3.5" />
+              <ZoomOut className="size-4" />
             </Button>
-            <span className="font-mono text-xs font-bold px-1.5 text-muted-foreground">
+            <span className="tabular-nums text-xs font-medium px-1.5 text-foreground min-w-10 text-center">
               {Math.round(zoom * 100)}%
             </span>
             <Button
@@ -369,9 +323,10 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               size="icon"
               onClick={() => setZoom((z) => Math.min(1.4, z + 0.1))}
               title="Zoom In"
+              aria-label="Zoom In"
               className="size-8 rounded-sm"
             >
-              <ZoomIn className="size-3.5" />
+              <ZoomIn className="size-4" />
             </Button>
             <Button
               type="button"
@@ -379,9 +334,10 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               size="icon"
               onClick={() => setZoom(1)}
               title="Reset Zoom"
+              aria-label="Reset Zoom"
               className="size-8 rounded-sm"
             >
-              <Maximize2 className="size-3.5" />
+              <Maximize2 className="size-4" />
             </Button>
           </div>
 
@@ -390,7 +346,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
             variant="outline"
             size="sm"
             onClick={collapsedIds.size > 0 ? expandAll : collapseAll}
-            className="h-9 rounded-md text-xs font-semibold"
+            className="h-9"
           >
             {collapsedIds.size > 0 ? 'Expand All' : 'Collapse All'}
           </Button>
@@ -398,13 +354,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
       </div>
 
       {/* Interactive Infinite Canvas Container */}
-      <div className="relative rounded-md border border-border bg-card/40 overflow-x-auto overflow-y-hidden p-8 sm:p-12 shadow-inner min-h-[560px] flex items-start justify-center">
-        {/* Background Grid Accent */}
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-15 [background-image:radial-gradient(rgba(100,116,139,0.5)_1px,transparent_1px)] [background-size:20px_20px]"
-        />
-
+      <div className="relative rounded-md border bg-muted/40 overflow-x-auto overflow-y-hidden p-4 sm:p-12 min-h-[560px] flex items-start justify-center">
         <div
           className="transition-transform duration-200 origin-top flex flex-col items-center gap-12"
           style={{ transform: `scale(${zoom})` }}
@@ -416,9 +366,9 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
 
           {roots.length === 0 && (
             <div className="text-center py-20">
-              <Users className="size-12 text-muted-foreground/40 mx-auto mb-3" />
-              <p className="font-bold text-foreground">No employees found</p>
-              <p className="text-xs text-muted-foreground mt-1">
+              <Users className="size-6 text-muted-foreground mx-auto mb-3" />
+              <p className="font-semibold text-foreground">No employees found</p>
+              <p className="text-sm text-muted-foreground mt-1">
                 Add employees to the system to visualize your organization structure.
               </p>
             </div>
