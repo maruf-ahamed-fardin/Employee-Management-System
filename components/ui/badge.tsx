@@ -14,7 +14,7 @@ const badgeVariants = cva(
         brand:
           'bg-primary text-primary-foreground',
         secondary:
-          'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700',
+          'bg-muted text-foreground ring-1 ring-inset ring-border',
         success:
           'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
         warning:
@@ -22,7 +22,7 @@ const badgeVariants = cva(
         destructive:
           'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25',
         outline:
-          'text-slate-700 ring-1 ring-inset ring-slate-300 dark:text-slate-300 dark:ring-slate-700',
+          'text-foreground ring-1 ring-inset ring-input',
       },
     },
     defaultVariants: {
