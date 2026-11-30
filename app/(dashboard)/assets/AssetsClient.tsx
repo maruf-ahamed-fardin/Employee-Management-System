@@ -10,23 +10,10 @@ import {
   Box,
   Plus,
   Search,
-  Filter,
   RefreshCw,
-  CheckCircle2,
-  Clock,
   Wrench,
-  Archive,
-  ArrowRightLeft,
   RotateCcw,
   Trash2,
-  Tag,
-  User,
-  MapPin,
-  Calendar,
-  DollarSign,
-  ShieldCheck,
-  ChevronRight,
-  ExternalLink,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -188,39 +175,80 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
     }).format(amount);
   };
 
+  const conditionClass = (condition: string) =>
+    condition === 'NEW'
+      ? 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25'
+      : condition === 'GOOD'
+      ? 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25'
+      : condition === 'FAIR'
+      ? 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25'
+      : 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25';
+
+  const statusClass = (status: string) =>
+    status === 'AVAILABLE'
+      ? 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25'
+      : status === 'ASSIGNED'
+      ? 'bg-indigo-50 text-indigo-800 ring-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-200 dark:ring-indigo-400/25'
+      : status === 'MAINTENANCE'
+      ? 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25'
+      : 'bg-muted text-muted-foreground ring-border';
+
+  const statusDot = (status: string) =>
+    status === 'AVAILABLE'
+      ? 'bg-emerald-500'
+      : status === 'ASSIGNED'
+      ? 'bg-indigo-500 dark:bg-indigo-400'
+      : status === 'MAINTENANCE'
+      ? 'bg-amber-500'
+      : 'bg-slate-400';
+
+  const kpis = [
+    {
+      label: 'Total inventory',
+      value: summary.total,
+      unit: 'items',
+      meta: `Valuation: ${formatCurrency(summary.valuation)}`,
+    },
+    {
+      label: 'Assigned to staff',
+      value: summary.assigned,
+      unit: `(${summary.total > 0 ? Math.round((summary.assigned / summary.total) * 100) : 0}% in use)`,
+      meta: 'Actively issued & tracked',
+    },
+    {
+      label: 'Available in stock',
+      value: summary.available,
+      unit: 'ready to deploy',
+      meta: 'In IT lockers & storage',
+    },
+    {
+      label: 'In repair / service',
+      value: summary.maintenance,
+      unit: 'units',
+      meta: 'Hardware servicing & upgrades',
+    },
+  ];
+
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-              Hardware & Equipment Hub
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-white tracking-tight mt-1">
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
             Asset Inventory & Hardware Tracking
           </h1>
-          <p className="text-slate-400 text-sm mt-0.5">
+          <p className="text-muted-foreground text-sm mt-1">
             Manage company-issued laptops, displays, mobile testing gear, and office assets.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={fetchAssets}
-            className="border-slate-800 hover:bg-slate-800 text-slate-300 gap-1.5"
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={fetchAssets}>
+            <RefreshCw className={`size-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
-          <Button
-            onClick={() => setAddModalOpen(true)}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium gap-2 shadow-lg"
-          >
-            <Plus className="w-4 h-4" />
+          <Button onClick={() => setAddModalOpen(true)}>
+            <Plus className="size-4" />
             Register Asset
           </Button>
         </div>
@@ -228,201 +256,128 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Total Assets & Valuation */}
-        <div className="p-4 rounded-md bg-slate-900/80 border border-slate-800/80 relative overflow-hidden group hover:border-slate-700 transition-all">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Total Inventory
-            </span>
-            <div className="w-8 h-8 rounded-md bg-slate-800 flex items-center justify-center text-slate-300">
-              <Box className="w-4 h-4" />
+        {kpis.map((kpi) => (
+          <div key={kpi.label} className="p-4 sm:p-5 rounded-md bg-card border border-border shadow-xs">
+            <span className="text-xs font-medium text-muted-foreground">{kpi.label}</span>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-foreground tabular-nums">{kpi.value}</span>
+              <span className="text-xs text-muted-foreground">{kpi.unit}</span>
             </div>
+            <div className="mt-1 text-xs text-muted-foreground">{kpi.meta}</div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-white">{summary.total}</span>
-            <span className="text-xs text-slate-500">items</span>
-          </div>
-          <div className="mt-1 text-xs text-indigo-400 font-medium">
-            Valuation: {formatCurrency(summary.valuation)}
-          </div>
-        </div>
-
-        {/* Assigned */}
-        <div className="p-4 rounded-md bg-indigo-950/20 border border-indigo-900/40 relative overflow-hidden group hover:border-indigo-800/60 transition-all">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
-              Assigned to Staff
-            </span>
-            <div className="w-8 h-8 rounded-md bg-indigo-500/10 flex items-center justify-center text-indigo-400">
-              <User className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-indigo-200">{summary.assigned}</span>
-            <span className="text-xs text-indigo-400/80">
-              ({summary.total > 0 ? Math.round((summary.assigned / summary.total) * 100) : 0}% in use)
-            </span>
-          </div>
-          <div className="mt-1 text-xs text-indigo-300/70">Actively issued & tracked</div>
-        </div>
-
-        {/* Available In Stock */}
-        <div className="p-4 rounded-md bg-emerald-950/20 border border-emerald-900/40 relative overflow-hidden group hover:border-emerald-800/60 transition-all">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
-              Available in Stock
-            </span>
-            <div className="w-8 h-8 rounded-md bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-emerald-200">{summary.available}</span>
-            <span className="text-xs text-emerald-400/80">ready to deploy</span>
-          </div>
-          <div className="mt-1 text-xs text-emerald-400/70">In IT lockers & storage</div>
-        </div>
-
-        {/* Maintenance / Repair */}
-        <div className="p-4 rounded-md bg-amber-950/20 border border-amber-900/40 relative overflow-hidden group hover:border-amber-800/60 transition-all">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-              In Repair / Service
-            </span>
-            <div className="w-8 h-8 rounded-md bg-amber-500/10 flex items-center justify-center text-amber-400">
-              <Wrench className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-amber-200">{summary.maintenance}</span>
-            <span className="text-xs text-amber-400/80">units</span>
-          </div>
-          <div className="mt-1 text-xs text-amber-400/70">Hardware servicing & upgrades</div>
-        </div>
+        ))}
       </div>
 
-      {/* Filter Tabs & Search Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-md border border-slate-800/80">
-        {/* Status Tabs */}
-        <div className="flex items-center gap-1 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
-          {[
-            { id: 'ALL', label: 'All Equipment', count: summary.total },
-            { id: 'AVAILABLE', label: 'Available', count: summary.available },
-            { id: 'ASSIGNED', label: 'Assigned', count: summary.assigned },
-            { id: 'MAINTENANCE', label: 'Maintenance', count: summary.maintenance },
-            { id: 'RETIRED', label: 'Retired', count: summary.retired },
-          ].map((tab) => {
-            const active = statusFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 ${
-                  active
-                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span
-                  className={`text-xs px-1.5 py-0.2 rounded-sm font-mono ${
-                    active ? 'bg-indigo-800/80 text-white' : 'bg-slate-800 text-slate-400'
+      {/* Inventory panel: status tabs, filters, table */}
+      <div className="rounded-md border border-border bg-card shadow-xs overflow-hidden">
+        {/* Status Tabs (underline) & Search */}
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 px-4 pt-2 lg:pt-0 border-b border-border">
+          <div className="flex items-center gap-4 overflow-x-auto scrollbar-none -mb-px" role="tablist">
+            {[
+              { id: 'ALL', label: 'All Equipment', count: summary.total },
+              { id: 'AVAILABLE', label: 'Available', count: summary.available },
+              { id: 'ASSIGNED', label: 'Assigned', count: summary.assigned },
+              { id: 'MAINTENANCE', label: 'Maintenance', count: summary.maintenance },
+              { id: 'RETIRED', label: 'Retired', count: summary.retired },
+            ].map((tab) => {
+              const active = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`h-11 border-b-2 text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                    active
+                      ? 'border-indigo-800 text-foreground dark:border-indigo-400'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`text-xs px-1.5 rounded-sm tabular-nums ${
+                      active ? 'bg-accent text-accent-foreground' : 'bg-muted text-muted-foreground'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search */}
+          <form onSubmit={handleSearchSubmit} className="w-full lg:w-72 pb-3 lg:pb-0">
+            <div className="relative">
+              <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+              <Input
+                placeholder="Search by tag, name, serial, staff..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-9 pr-3 h-9"
+              />
+            </div>
+          </form>
         </div>
 
-        {/* Search */}
-        <form onSubmit={handleSearchSubmit} className="relative min-w-[260px] lg:w-72">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-          <Input
-            placeholder="Search by tag, name, serial, staff..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 pr-3 h-9 text-xs bg-slate-950/70 border-slate-800 text-white placeholder:text-slate-500 rounded-md focus:border-indigo-500"
-          />
-        </form>
-      </div>
+        {/* Category filter chips */}
+        <div className="flex items-center gap-1.5 overflow-x-auto px-4 py-3 border-b border-border scrollbar-none">
+          <span className="text-xs font-medium text-muted-foreground shrink-0 mr-1">Category</span>
+          {[['ALL', 'All Categories'] as const, ...Object.entries(CATEGORY_MAP).map(([key, item]) => [key, item.label] as const)].map(
+            ([key, label]) => {
+              const active = categoryFilter === key;
+              return (
+                <button
+                  key={key}
+                  onClick={() => setCategoryFilter(key)}
+                  aria-pressed={active}
+                  className={`h-7 px-2.5 rounded-sm text-xs font-medium whitespace-nowrap border transition-colors ${
+                    active
+                      ? 'bg-primary border-primary text-primary-foreground'
+                      : 'bg-card border-border text-foreground hover:bg-muted'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            }
+          )}
+        </div>
 
-      {/* Category Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-        <span className="text-xs font-semibold text-slate-500 flex items-center gap-1 shrink-0">
-          <Filter className="w-3.5 h-3.5" /> Category:
-        </span>
-        <button
-          onClick={() => setCategoryFilter('ALL')}
-          className={`px-2.5 py-1 rounded-sm text-xs font-medium transition-all ${
-            categoryFilter === 'ALL'
-              ? 'bg-slate-700 text-white'
-              : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
-          }`}
-        >
-          All Categories
-        </button>
-        {Object.entries(CATEGORY_MAP).map(([key, item]) => {
-          const Icon = item.icon;
-          const active = categoryFilter === key;
-          return (
-            <button
-              key={key}
-              onClick={() => setCategoryFilter(key)}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-medium transition-all ${
-                active
-                  ? 'bg-indigo-600/20 border border-indigo-500 text-indigo-300'
-                  : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Inventory Table / Cards */}
-      <div className="rounded-md border border-slate-800/80 bg-slate-900/60 overflow-hidden">
+        {/* Inventory Table */}
         {loading ? (
-          <div className="p-12 text-center text-slate-500 flex flex-col items-center justify-center gap-3">
-            <RefreshCw className="w-6 h-6 animate-spin text-indigo-400" />
+          <div className="p-12 text-center text-muted-foreground flex flex-col items-center justify-center gap-3">
+            <RefreshCw className="size-5 animate-spin" />
             <p className="text-sm">Loading hardware inventory...</p>
           </div>
         ) : assets.length === 0 ? (
-          <div className="p-12 text-center text-slate-500 flex flex-col items-center justify-center gap-3">
-            <Box className="w-10 h-10 text-slate-600" />
+          <div className="p-12 text-center flex flex-col items-center justify-center gap-3">
+            <Box className="size-8 text-muted-foreground" />
             <div>
-              <p className="text-white font-medium">No assets found</p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-foreground font-medium">No assets found</p>
+              <p className="text-sm text-muted-foreground mt-1">
                 Try modifying your search or filter criteria, or register a new asset.
               </p>
             </div>
-            <Button
-              onClick={() => setAddModalOpen(true)}
-              variant="outline"
-              size="sm"
-              className="mt-2 border-slate-700 text-slate-300"
-            >
-              <Plus className="w-4 h-4 mr-1.5" /> Register Asset
+            <Button onClick={() => setAddModalOpen(true)} variant="outline" size="sm" className="mt-2">
+              <Plus className="size-4" /> Register Asset
             </Button>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/70 border-b border-slate-800 text-slate-400 uppercase font-semibold tracking-wider">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-muted/60 border-b border-border text-xs text-muted-foreground uppercase font-medium tracking-wide">
                 <tr>
-                  <th className="py-3.5 px-4">Asset & Model</th>
-                  <th className="py-3.5 px-4">Tag & Serial</th>
-                  <th className="py-3.5 px-4">Condition</th>
-                  <th className="py-3.5 px-4">Current Assignee</th>
-                  <th className="py-3.5 px-4">Location / Value</th>
-                  <th className="py-3.5 px-4">Status</th>
-                  <th className="py-3.5 px-4 text-right">Actions</th>
+                  <th className="py-2.5 px-4 font-medium">Asset & Model</th>
+                  <th className="py-2.5 px-4 font-medium">Tag & Serial</th>
+                  <th className="py-2.5 px-4 font-medium">Condition</th>
+                  <th className="py-2.5 px-4 font-medium">Current Assignee</th>
+                  <th className="py-2.5 px-4 font-medium">Location / Value</th>
+                  <th className="py-2.5 px-4 font-medium">Status</th>
+                  <th className="py-2.5 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-border">
                 {assets.map((asset) => {
                   const CategoryIcon = CATEGORY_MAP[asset.category]?.icon || Box;
                   const isAssigned = asset.status === 'ASSIGNED';
@@ -430,21 +385,16 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                   const isMaintenance = asset.status === 'MAINTENANCE';
 
                   return (
-                    <tr
-                      key={asset.id}
-                      className="hover:bg-slate-800/30 transition-colors group"
-                    >
+                    <tr key={asset.id} className="hover:bg-muted/50 transition-colors">
                       {/* Asset & Model */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-md bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-indigo-400 shrink-0 group-hover:border-indigo-500/40 transition-colors">
-                            <CategoryIcon className="w-4 h-4" />
+                          <div className="size-9 rounded-sm bg-muted border border-border flex items-center justify-center text-muted-foreground shrink-0">
+                            <CategoryIcon className="size-4" />
                           </div>
-                          <div>
-                            <div className="font-semibold text-white text-sm">
-                              {asset.name}
-                            </div>
-                            <div className="text-xs text-slate-400 truncate max-w-[220px]">
+                          <div className="min-w-0">
+                            <div className="font-medium text-foreground">{asset.name}</div>
+                            <div className="text-xs text-muted-foreground truncate max-w-[220px]">
                               {asset.model || CATEGORY_MAP[asset.category]?.label}
                             </div>
                           </div>
@@ -452,13 +402,13 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                       </td>
 
                       {/* Tag & Serial */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         <div className="space-y-0.5">
-                          <div className="inline-block font-mono text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 px-2 py-0.5 rounded">
+                          <div className="inline-block font-mono text-xs font-medium bg-muted text-foreground border border-border px-1.5 py-0.5 rounded-sm">
                             {asset.assetTag}
                           </div>
                           {asset.serialNumber && (
-                            <div className="text-xs font-mono text-slate-500 truncate max-w-[140px]">
+                            <div className="text-xs font-mono text-muted-foreground truncate max-w-[140px]">
                               SN: {asset.serialNumber}
                             </div>
                           )}
@@ -466,89 +416,62 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                       </td>
 
                       {/* Condition */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-semibold ${
-                            asset.condition === 'NEW'
-                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                              : asset.condition === 'GOOD'
-                              ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-                              : asset.condition === 'FAIR'
-                              ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                              : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                          }`}
+                          className={`inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-medium ring-1 ring-inset ${conditionClass(
+                            asset.condition
+                          )}`}
                         >
                           {asset.condition}
                         </span>
                       </td>
 
                       {/* Current Assignee */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         {asset.assignedToId && asset.firstName ? (
                           <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-full bg-indigo-600/30 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-bold text-xs shrink-0">
+                            <div className="size-7 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200 flex items-center justify-center font-semibold text-xs shrink-0">
                               {asset.firstName[0]}
                             </div>
                             <div>
-                              <div className="font-medium text-white text-xs">
+                              <div className="font-medium text-foreground">
                                 {asset.firstName} {asset.lastName}
                               </div>
-                              <div className="text-xs text-slate-500">
+                              <div className="text-xs text-muted-foreground">
                                 {asset.employeeCode} • {asset.departmentName || 'Staff'}
                               </div>
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-500 italic bg-slate-800/40 px-2 py-1 rounded">
-                            In Storage (Available)
-                          </span>
+                          <span className="text-xs text-muted-foreground">In Storage (Available)</span>
                         )}
                       </td>
 
                       {/* Location & Value */}
-                      <td className="py-3.5 px-4">
-                        <div>
-                          <div className="text-white font-medium text-xs">
-                            {formatCurrency(asset.purchaseCost || 0)}
-                          </div>
-                          <div className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                            <MapPin className="w-3 h-3" />
-                            <span className="truncate max-w-[120px]">{asset.location || 'Dhaka HQ'}</span>
-                          </div>
+                      <td className="py-3 px-4">
+                        <div className="text-foreground font-medium tabular-nums">
+                          {formatCurrency(asset.purchaseCost || 0)}
+                        </div>
+                        <div className="text-xs text-muted-foreground mt-0.5 truncate max-w-[140px]">
+                          {asset.location || 'Dhaka HQ'}
                         </div>
                       </td>
 
                       {/* Status */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-semibold ${
-                            asset.status === 'AVAILABLE'
-                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                              : asset.status === 'ASSIGNED'
-                              ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
-                              : asset.status === 'MAINTENANCE'
-                              ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                              : 'bg-slate-800 text-slate-400 border border-slate-700'
-                          }`}
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-xs font-medium ring-1 ring-inset ${statusClass(
+                            asset.status
+                          )}`}
                         >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              asset.status === 'AVAILABLE'
-                                ? 'bg-emerald-400'
-                                : asset.status === 'ASSIGNED'
-                                ? 'bg-indigo-400'
-                                : asset.status === 'MAINTENANCE'
-                                ? 'bg-amber-400'
-                                : 'bg-slate-500'
-                            }`}
-                          />
+                          <span className={`size-1.5 rounded-full ${statusDot(asset.status)}`} />
                           {asset.status}
                         </span>
                       </td>
 
                       {/* Quick Actions */}
-                      <td className="py-3.5 px-4 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <td className="py-3 px-4 text-right">
+                        <div className="flex items-center justify-end gap-1">
                           {isAvailable && (
                             <Button
                               size="sm"
@@ -557,7 +480,6 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                                 setSelectedAsset(asset);
                                 setAssignModalOpen(true);
                               }}
-                              className="h-7 px-2.5 text-xs bg-indigo-600/10 hover:bg-indigo-600/20 border-indigo-500/30 text-indigo-300 font-medium"
                             >
                               Assign
                             </Button>
@@ -568,10 +490,9 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                               size="sm"
                               variant="outline"
                               onClick={() => handleReturnAsset(asset)}
-                              className="h-7 px-2.5 text-xs border-slate-700 hover:bg-slate-800 text-slate-300"
                               title="Check in / return asset back to IT storage"
                             >
-                              <RotateCcw className="w-3.5 h-3.5 mr-1 text-slate-400" />
+                              <RotateCcw className="size-3.5 text-muted-foreground" />
                               Return
                             </Button>
                           )}
@@ -581,10 +502,11 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                               size="sm"
                               variant="ghost"
                               onClick={() => handleMaintenance(asset)}
-                              className="h-7 w-7 p-0 text-slate-400 hover:text-amber-300 hover:bg-amber-500/10"
+                              className="size-8 p-0 rounded-md text-muted-foreground hover:text-foreground"
                               title="Mark for repair/maintenance"
+                              aria-label="Mark for repair/maintenance"
                             >
-                              <Wrench className="w-3.5 h-3.5" />
+                              <Wrench className="size-4" />
                             </Button>
                           )}
 
@@ -592,10 +514,11 @@ export function AssetsClient({ employees = [] }: { employees: any[] }) {
                             size="sm"
                             variant="ghost"
                             onClick={() => handleDelete(asset)}
-                            className="h-7 w-7 p-0 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10"
+                            className="size-8 p-0 rounded-md text-muted-foreground hover:text-rose-700 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-500/10"
                             title="Delete asset"
+                            aria-label="Delete asset"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="size-4" />
                           </Button>
                         </div>
                       </td>

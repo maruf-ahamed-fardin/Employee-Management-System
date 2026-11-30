@@ -5,33 +5,20 @@ import {
   ListTodo,
   Clock,
   CheckCircle2,
-  CheckCircle,
   AlertTriangle,
   Plus,
   Search,
-  Filter,
   Calendar,
-  Flag,
-  Tag,
-  User,
-  Trash2,
-  Sparkles,
-  Flame,
   CheckSquare,
   Circle,
   LayoutList,
   Kanban,
   X,
-  ChevronRight,
   ChevronDown,
   ChevronUp,
-  MoreHorizontal,
   Users,
   ExternalLink,
-  BarChart3,
-  TrendingUp,
-  Layers,
-  ArrowUpDown,
+  Trash2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -85,52 +72,66 @@ const STATUS_CONFIG: Record<
 > = {
   TODO: {
     label: 'To Do',
-    badge: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20',
+    badge: 'bg-muted text-foreground ring-1 ring-inset ring-border',
     dot: 'bg-slate-400',
     icon: ListTodo,
   },
   IN_PROGRESS: {
     label: 'In Progress',
-    badge: 'bg-orange-500/10 text-orange-500 dark:text-orange-400 border-orange-500/30 font-medium',
-    dot: 'bg-orange-500',
+    badge: 'bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25',
+    dot: 'bg-blue-500',
     icon: Clock,
   },
   IN_REVIEW: {
     label: 'In Review',
-    badge: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20',
-    dot: 'bg-indigo-400',
+    badge: 'bg-indigo-50 text-indigo-800 ring-1 ring-inset ring-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-200 dark:ring-indigo-400/25',
+    dot: 'bg-indigo-500 dark:bg-indigo-400',
     icon: Clock,
   },
   DONE: {
     label: 'Completed',
-    badge: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 font-medium',
+    badge: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
     dot: 'bg-emerald-500',
     icon: CheckCircle2,
   },
 };
 
-const PRIORITY_CONFIG: Record<string, { label: string; badge: string; color: string }> = {
+// Priority is shown as a small colored dot + neutral label — never a colored card.
+const PRIORITY_CONFIG: Record<string, { label: string; dot: string; color: string }> = {
   URGENT: {
     label: 'Urgent',
-    badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30 font-bold',
-    color: 'text-rose-500',
+    dot: 'bg-rose-500',
+    color: 'text-rose-700 dark:text-rose-400',
   },
   HIGH: {
     label: 'High',
-    badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 font-medium',
-    color: 'text-amber-500',
+    dot: 'bg-amber-500',
+    color: 'text-amber-700 dark:text-amber-400',
   },
   MEDIUM: {
     label: 'Medium',
-    badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-    color: 'text-blue-500',
+    dot: 'bg-blue-500',
+    color: 'text-blue-700 dark:text-blue-400',
   },
   LOW: {
     label: 'Low',
-    badge: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20',
-    color: 'text-slate-400',
+    dot: 'bg-slate-400',
+    color: 'text-muted-foreground',
   },
 };
+
+const SELECT_CLASS =
+  'h-9 rounded-md border border-input bg-card text-foreground px-2.5 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 cursor-pointer truncate';
+
+function PriorityTag({ priority }: { priority: string }) {
+  const p = PRIORITY_CONFIG[priority] || PRIORITY_CONFIG.MEDIUM;
+  return (
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground shrink-0">
+      <span className={`size-2 rounded-full ${p.dot}`} aria-hidden="true" />
+      {p.label}
+    </span>
+  );
+}
 
 export function TasksKanbanClient({
   initialTasks,
@@ -184,7 +185,7 @@ export function TasksKanbanClient({
 
       let loadStatus: { label: string; badge: string; dot: string; type: string } = {
         label: 'Optimal',
-        badge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+        badge: 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
         dot: 'bg-emerald-500',
         type: 'OPTIMAL',
       };
@@ -192,29 +193,29 @@ export function TasksKanbanClient({
       if (overdue > 0) {
         loadStatus = {
           label: `${overdue} Overdue`,
-          badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
-          dot: 'bg-rose-500 animate-pulse',
+          badge: 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25',
+          dot: 'bg-rose-500',
           type: 'OVERDUE',
         };
       } else if (totalAssigned >= 4) {
         loadStatus = {
           label: 'Heavy Load',
-          badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+          badge: 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25',
           dot: 'bg-amber-500',
           type: 'HEAVY',
         };
       } else if (totalAssigned === 0) {
         loadStatus = {
           label: 'Available',
-          badge: 'bg-slate-500/10 text-slate-500 dark:text-slate-400 border-slate-500/20',
+          badge: 'bg-muted text-muted-foreground ring-border',
           dot: 'bg-slate-400',
           type: 'AVAILABLE',
         };
       } else if (completed === totalAssigned && totalAssigned > 0) {
         loadStatus = {
           label: '100% Done',
-          badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-          dot: 'bg-blue-400',
+          badge: 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25',
+          dot: 'bg-blue-500',
           type: 'DONE',
         };
       }
@@ -391,7 +392,7 @@ export function TasksKanbanClient({
   };
 
   const renderDueDate = (dueDateStr?: string | null, isDone?: boolean) => {
-    if (!dueDateStr) return <span className="text-muted-foreground/60 text-xs">—</span>;
+    if (!dueDateStr) return <span className="text-muted-foreground text-xs">—</span>;
     const due = new Date(dueDateStr);
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -400,8 +401,8 @@ export function TasksKanbanClient({
 
     if (isDone) {
       return (
-        <span className="text-xs text-muted-foreground flex items-center gap-1">
-          <Calendar className="size-3" />
+        <span className="text-xs text-muted-foreground inline-flex items-center gap-1">
+          <Calendar className="size-3.5" />
           {due.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
         </span>
       );
@@ -409,91 +410,83 @@ export function TasksKanbanClient({
 
     if (diffDays < 0) {
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-sm border border-rose-500/20">
-          <AlertTriangle className="size-3" />
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 px-1.5 py-0.5 rounded-sm ring-1 ring-inset ring-rose-200 dark:ring-rose-400/25">
+          <AlertTriangle className="size-3.5" />
           Overdue ({Math.abs(diffDays)}d)
         </span>
       );
     }
     if (diffDays === 0) {
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-sm border border-amber-500/20">
-          <Clock className="size-3" />
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-1.5 py-0.5 rounded-sm ring-1 ring-inset ring-amber-200 dark:ring-amber-400/25">
+          <Clock className="size-3.5" />
           Today
         </span>
       );
     }
     return (
-      <span className="text-xs text-muted-foreground flex items-center gap-1 font-medium">
-        <Calendar className="size-3" />
+      <span className="text-xs text-muted-foreground inline-flex items-center gap-1">
+        <Calendar className="size-3.5" />
         {due.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
       </span>
     );
   };
 
+  const viewToggleClass = (active: boolean) =>
+    `flex-1 sm:flex-initial flex items-center justify-center gap-1.5 h-8 px-3 rounded-sm text-sm font-medium transition-colors cursor-pointer ${
+      active
+        ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+        : 'text-muted-foreground hover:text-foreground'
+    }`;
+
   return (
     <div className="space-y-5 pb-12">
       {/* ─── Page Title Header ────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2.5">
-            <div className="flex size-10 items-center justify-center rounded-md bg-indigo-800 text-orange-500 shadow-md ring-1 ring-white/10">
-              <CheckSquare className="size-5" />
-            </div>
-            <div>
-              <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                Tasks & Workload
-              </h1>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Manage team assignments, deliverables, and track completion progress.
-              </p>
-            </div>
-          </div>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            Tasks & Workload
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Manage team assignments, deliverables, and track completion progress.
+          </p>
         </div>
 
         {/* Action Header: View Toggle + Create Task */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          {/* List vs Board vs Team Workload Toggle */}
-          <div className="flex items-center rounded-md border border-border/70 bg-card/60 p-1 w-full sm:w-auto justify-between sm:justify-start">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          {/* List vs Board vs Team Workload Toggle (segmented) */}
+          <div
+            className="flex items-center gap-0.5 rounded-md border border-border bg-muted p-0.5 w-full sm:w-auto"
+            role="tablist"
+            aria-label="View mode"
+          >
             <button
+              role="tab"
+              aria-selected={viewMode === 'list'}
               onClick={() => setViewMode('list')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all cursor-pointer ${
-                viewMode === 'list'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
+              className={viewToggleClass(viewMode === 'list')}
             >
-              <LayoutList className="size-3.5" />
+              <LayoutList className="size-4" />
               <span>List</span>
             </button>
             <button
+              role="tab"
+              aria-selected={viewMode === 'board'}
               onClick={() => setViewMode('board')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all cursor-pointer ${
-                viewMode === 'board'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
+              className={viewToggleClass(viewMode === 'board')}
             >
-              <Kanban className="size-3.5" />
+              <Kanban className="size-4" />
               <span>Board</span>
             </button>
             <button
+              role="tab"
+              aria-selected={viewMode === 'team'}
               onClick={() => setViewMode('team')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all cursor-pointer ${
-                viewMode === 'team'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
+              className={viewToggleClass(viewMode === 'team')}
             >
-              <Users className="size-3.5" />
+              <Users className="size-4" />
               <span>Team</span>
-              <span
-                className={`rounded-sm px-1.5 py-0.2 text-xs font-mono ${
-                  viewMode === 'team'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-muted text-muted-foreground'
-                }`}
-              >
+              <span className="rounded-sm px-1.5 text-xs tabular-nums bg-muted text-muted-foreground">
                 {employees.length}
               </span>
             </button>
@@ -504,52 +497,45 @@ export function TasksKanbanClient({
               setAssigneeForNewTask(undefined);
               setCreateModalOpen(true);
             }}
-            className="w-full sm:w-auto bg-indigo-800 hover:bg-indigo-900 text-white shadow-md font-semibold text-xs h-9 px-3.5 rounded-md gap-1.5 cursor-pointer justify-center"
+            className="w-full sm:w-auto"
           >
-            <Plus className="size-4 text-orange-500" />
+            <Plus className="size-4" />
             <span>New Task</span>
           </Button>
         </div>
       </div>
 
-      {/* ─── List & Board View Controls: Status Pill Tabs & Filter Bar ─────── */}
+      {/* ─── List & Board View Controls: Status Tabs & Filter Bar ─────────── */}
       {viewMode !== 'team' && (
         <>
           {/* Active Employee Filter Banner */}
           {selectedEmployeeId !== 'ALL' && (
-            <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-xs">
-              <div className="flex items-center gap-2">
-                <User className="size-4 text-indigo-400 shrink-0" />
-                <span className="text-slate-200">
-                  Filtered by assignee:{' '}
-                  <strong className="text-white">
-                    {employees.find((e) => e.id === selectedEmployeeId)?.firstName}{' '}
-                    {employees.find((e) => e.id === selectedEmployeeId)?.lastName}
-                  </strong>{' '}
-                  ({filteredTasks.length} tasks)
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedEmployeeId('ALL')}
-                  className="text-xs font-bold text-indigo-400 hover:text-indigo-300 underline cursor-pointer"
-                >
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-md bg-accent border border-indigo-200 dark:border-indigo-400/25 text-sm">
+              <span className="text-foreground">
+                Filtered by assignee:{' '}
+                <strong className="font-semibold">
+                  {employees.find((e) => e.id === selectedEmployeeId)?.firstName}{' '}
+                  {employees.find((e) => e.id === selectedEmployeeId)?.lastName}
+                </strong>{' '}
+                <span className="text-muted-foreground">({filteredTasks.length} tasks)</span>
+              </span>
+              <div className="flex items-center gap-1">
+                <Button type="button" variant="ghost" size="sm" onClick={() => setSelectedEmployeeId('ALL')}>
                   Show All Staff
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('team')}
-                  className="text-xs font-bold text-slate-300 hover:text-white bg-white/10 px-2.5 py-1 rounded-sm transition-colors cursor-pointer"
-                >
+                </Button>
+                <Button type="button" variant="outline" size="sm" onClick={() => setViewMode('team')}>
                   View Workload Matrix →
-                </button>
+                </Button>
               </div>
             </div>
           )}
 
-          {/* Simple Status Pill Tabs */}
-          <div className="flex items-center gap-2 border-b border-border/60 pb-3 overflow-x-auto no-scrollbar scroll-smooth">
+          {/* Status Tabs (underline) */}
+          <div
+            className="flex items-center gap-5 border-b border-border overflow-x-auto scrollbar-none scroll-smooth"
+            role="tablist"
+            aria-label="Filter by status"
+          >
             {[
               { key: 'ALL', label: 'All Tasks', count: counts.total },
               { key: 'TODO', label: 'To Do', count: counts.todo },
@@ -558,49 +544,57 @@ export function TasksKanbanClient({
               ...(counts.overdue > 0
                 ? [{ key: 'OVERDUE', label: 'Overdue', count: counts.overdue, isAlert: true }]
                 : []),
-            ].map((tab) => (
-              <button
-                key={tab.key}
-                onClick={() => setStatusTab(tab.key)}
-                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                  statusTab === tab.key
-                    ? tab.isAlert
-                      ? 'bg-rose-500 text-white shadow-xs'
-                      : 'bg-primary text-primary-foreground shadow-xs'
-                    : 'bg-card/70 border border-border/70 text-muted-foreground hover:text-foreground hover:bg-card'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span
-                  className={`rounded-sm px-1.5 py-0.2 text-xs font-mono ${
-                    statusTab === tab.key
-                      ? 'bg-white/20 text-white'
-                      : 'bg-muted text-muted-foreground'
+            ].map((tab) => {
+              const active = statusTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setStatusTab(tab.key)}
+                  className={`-mb-px flex items-center gap-2 h-10 border-b-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? tab.isAlert
+                        ? 'border-rose-600 text-rose-700 dark:border-rose-400 dark:text-rose-300'
+                        : 'border-indigo-800 text-foreground dark:border-indigo-400'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  {tab.count}
-                </span>
-              </button>
-            ))}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-sm px-1.5 text-xs tabular-nums ${
+                      tab.isAlert
+                        ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
+                        : active
+                        ? 'bg-accent text-accent-foreground'
+                        : 'bg-muted text-muted-foreground'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Search & Filters Bar */}
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             {/* Search */}
             <div className="relative flex-1 w-full sm:max-w-md">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
               <Input
                 type="text"
                 placeholder="Search by task title, category, or employee..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-9 h-9 text-xs rounded-md bg-card/60 border-border/70 w-full"
+                className="pl-9 pr-9 h-9 w-full"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                  aria-label="Clear search"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -609,60 +603,58 @@ export function TasksKanbanClient({
 
             {/* Filter Dropdowns: Employee & Priority */}
             <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
-              {/* Employee filter */}
               <select
                 value={selectedEmployeeId}
                 onChange={(e) => setSelectedEmployeeId(e.target.value)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer truncate"
+                aria-label="Filter by team member"
+                className={SELECT_CLASS}
               >
-                <option value="ALL" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">All Team Members</option>
+                <option value="ALL">All Team Members</option>
                 {employees.map((emp) => (
-                  <option key={emp.id} value={emp.id} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+                  <option key={emp.id} value={emp.id}>
                     {emp.firstName} {emp.lastName} ({emp.employeeCode})
                   </option>
                 ))}
               </select>
 
-              {/* Priority filter */}
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer truncate"
+                aria-label="Filter by priority"
+                className={SELECT_CLASS}
               >
-                <option value="ALL" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">All Priorities</option>
-                <option value="URGENT" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">🔴 Urgent</option>
-                <option value="HIGH" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">🟡 High</option>
-                <option value="MEDIUM" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">🔵 Medium</option>
-                <option value="LOW" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">🟢 Low</option>
+                <option value="ALL">All Priorities</option>
+                <option value="URGENT">Urgent</option>
+                <option value="HIGH">High</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="LOW">Low</option>
               </select>
             </div>
           </div>
         </>
       )}
 
-      {/* ─── View 1: Spacious, User-Friendly LIST VIEW ───────────────────── */}
+      {/* ─── View 1: LIST VIEW ────────────────────────────────────────────── */}
       {viewMode === 'list' && (
-        <div className="rounded-md border border-border/70 bg-card/40 shadow-xs overflow-hidden">
+        <div className="rounded-md border border-border bg-card shadow-xs overflow-hidden">
           {filteredTasks.length === 0 ? (
-            <div className="py-16 text-center text-muted-foreground">
-              <CheckSquare className="size-10 mx-auto opacity-30 mb-2" />
-              <p className="font-semibold text-sm">No tasks found matching your filters</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
+            <div className="py-16 px-4 text-center">
+              <CheckSquare className="size-8 mx-auto text-muted-foreground mb-3" />
+              <p className="font-medium text-sm text-foreground">No tasks found matching your filters</p>
+              <p className="text-sm text-muted-foreground mt-1">
                 Try selecting a different status tab or employee filter.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-border/50">
+            <div className="divide-y divide-border">
               {filteredTasks.map((task) => {
                 const isDone = task.status === 'DONE';
-                const priority = PRIORITY_CONFIG[task.priority] || PRIORITY_CONFIG.MEDIUM;
-                const status = STATUS_CONFIG[task.status] || STATUS_CONFIG.TODO;
 
                 return (
                   <div
                     key={task.id}
-                    className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 gap-3 transition-colors hover:bg-card/70 ${
-                      isDone ? 'opacity-70 bg-secondary/15' : ''
+                    className={`flex flex-col sm:flex-row sm:items-center justify-between px-4 py-3 gap-3 transition-colors hover:bg-muted/50 ${
+                      isDone ? 'bg-muted/30' : ''
                     }`}
                   >
                     {/* Left: Complete toggle + Title + Category */}
@@ -671,13 +663,14 @@ export function TasksKanbanClient({
                         onClick={() =>
                           handleUpdateStatus(task.id, isDone ? 'IN_PROGRESS' : 'DONE')
                         }
-                        className="mt-0.5 sm:mt-0 text-muted-foreground hover:text-emerald-500 transition-colors shrink-0"
+                        className="mt-0.5 sm:mt-0 rounded-full text-muted-foreground hover:text-foreground transition-colors shrink-0"
                         title={isDone ? 'Reopen task' : 'Mark as Completed'}
+                        aria-label={isDone ? 'Reopen task' : 'Mark as Completed'}
                       >
                         {isDone ? (
-                          <CheckCircle2 className="size-5 text-emerald-500" />
+                          <CheckCircle2 className="size-5 text-emerald-600 dark:text-emerald-400" />
                         ) : (
-                          <Circle className="size-5 hover:text-primary" />
+                          <Circle className="size-5" />
                         )}
                       </button>
 
@@ -685,14 +678,14 @@ export function TasksKanbanClient({
                         <div className="flex items-center gap-2 flex-wrap">
                           <h3
                             onClick={() => setSelectedTask(task)}
-                            className={`text-sm font-bold cursor-pointer transition-colors hover:text-primary ${
+                            className={`text-sm font-medium cursor-pointer transition-colors hover:underline underline-offset-2 ${
                               isDone ? 'line-through text-muted-foreground' : 'text-foreground'
                             }`}
                           >
                             {task.title}
                           </h3>
                           {task.category && (
-                            <span className="rounded-sm bg-secondary/80 px-2 py-0.5 text-xs font-mono text-muted-foreground">
+                            <span className="rounded-sm bg-muted border border-border px-1.5 text-xs text-muted-foreground">
                               #{task.category}
                             </span>
                           )}
@@ -708,53 +701,46 @@ export function TasksKanbanClient({
 
                     {/* Right Meta: Assignee + Priority + Due Date + Status Dropdown */}
                     <div className="flex items-center gap-3 sm:gap-4 pl-8 sm:pl-0 flex-wrap shrink-0">
-                      {/* Assignee */}
                       <div className="flex items-center gap-2 min-w-[130px]">
-                        <Avatar className="size-6 ring-1 ring-border">
+                        <Avatar className="size-6">
                           {task.assignedTo.photoUrl && (
                             <AvatarImage
                               src={task.assignedTo.photoUrl}
                               alt={task.assignedTo.firstName}
                             />
                           )}
-                          <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
+                          <AvatarFallback className="text-[0.625rem]">
                             {getInitials(task.assignedTo.firstName, task.assignedTo.lastName)}
                           </AvatarFallback>
                         </Avatar>
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold text-foreground truncate">
-                            {task.assignedTo.firstName} {task.assignedTo.lastName}
-                          </p>
-                        </div>
+                        <p className="text-xs font-medium text-foreground truncate">
+                          {task.assignedTo.firstName} {task.assignedTo.lastName}
+                        </p>
                       </div>
 
-                      {/* Priority Badge */}
-                      <span
-                        className={`rounded-sm px-2.5 py-0.5 text-xs border shrink-0 ${priority.badge}`}
-                      >
-                        {priority.label}
-                      </span>
+                      <div className="min-w-[64px]">
+                        <PriorityTag priority={task.priority} />
+                      </div>
 
-                      {/* Due Date */}
                       <div className="min-w-[90px]">{renderDueDate(task.dueDate, isDone)}</div>
 
-                      {/* Interactive Status Changer */}
                       <select
                         value={task.status}
                         onChange={(e) => handleUpdateStatus(task.id, e.target.value)}
-                        className="h-8 rounded-sm px-2.5 text-xs font-semibold border border-border/80 bg-card dark:bg-slate-800 text-slate-800 dark:text-slate-100 cursor-pointer focus:outline-none shadow-xs"
+                        aria-label="Change status"
+                        className="h-8 rounded-sm px-2 text-xs font-medium border border-input bg-card text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/20"
                       >
-                        <option value="TODO" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium">To Do</option>
-                        <option value="IN_PROGRESS" className="bg-white dark:bg-slate-900 text-orange-500 dark:text-orange-400 font-medium">In Progress</option>
-                        <option value="IN_REVIEW" className="bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 font-medium">In Review</option>
-                        <option value="DONE" className="bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 font-medium">Completed</option>
+                        <option value="TODO">To Do</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="IN_REVIEW">In Review</option>
+                        <option value="DONE">Completed</option>
                       </select>
 
-                      {/* Delete */}
                       <button
                         onClick={() => handleDeleteTask(task.id, task.title)}
-                        className="text-muted-foreground/50 hover:text-rose-500 p-1 rounded-sm transition-colors"
+                        className="text-muted-foreground hover:text-rose-700 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 p-2 rounded-md transition-colors"
                         title="Delete task"
+                        aria-label="Delete task"
                       >
                         <Trash2 className="size-4" />
                       </button>
@@ -767,13 +753,13 @@ export function TasksKanbanClient({
         </div>
       )}
 
-      {/* ─── View 2: Clean, Spacious BOARD VIEW ───────────────────────────── */}
+      {/* ─── View 2: BOARD VIEW ───────────────────────────────────────────── */}
       {viewMode === 'board' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           {[
-            { id: 'TODO', label: 'To Do', color: 'border-slate-500/30' },
-            { id: 'IN_PROGRESS', label: 'In Progress', color: 'border-orange-500/40' },
-            { id: 'DONE', label: 'Completed', color: 'border-emerald-500/40' },
+            { id: 'TODO', label: 'To Do', dot: STATUS_CONFIG.TODO.dot },
+            { id: 'IN_PROGRESS', label: 'In Progress', dot: STATUS_CONFIG.IN_PROGRESS.dot },
+            { id: 'DONE', label: 'Completed', dot: STATUS_CONFIG.DONE.dot },
           ].map((col) => {
             const colTasks = filteredTasks.filter((t) => {
               if (col.id === 'IN_PROGRESS') {
@@ -785,17 +771,14 @@ export function TasksKanbanClient({
             return (
               <div
                 key={col.id}
-                className="flex flex-col rounded-md border border-border/70 bg-card/40 p-4 min-h-[420px]"
+                className="flex flex-col rounded-md border border-border bg-muted/40 p-3 min-h-[420px]"
               >
                 {/* Column Header */}
-                <div
-                  className={`flex items-center justify-between pb-3 border-b ${col.color}`}
-                >
+                <div className="flex items-center justify-between px-1 pb-3">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-xs uppercase tracking-wider text-foreground">
-                      {col.label}
-                    </h3>
-                    <span className="rounded-sm bg-secondary px-2 py-0.5 text-xs font-bold text-muted-foreground">
+                    <span className={`size-2 rounded-full ${col.dot}`} aria-hidden="true" />
+                    <h3 className="font-semibold text-sm text-foreground">{col.label}</h3>
+                    <span className="rounded-sm bg-card border border-border px-1.5 text-xs font-medium tabular-nums text-muted-foreground">
                       {colTasks.length}
                     </span>
                   </div>
@@ -805,40 +788,33 @@ export function TasksKanbanClient({
                       setNewStatus(col.id as any);
                       setCreateModalOpen(true);
                     }}
-                    className="p-1 rounded-sm hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+                    className="p-1.5 rounded-md hover:bg-card text-muted-foreground hover:text-foreground transition-colors"
                     title={`Add task to ${col.label}`}
+                    aria-label={`Add task to ${col.label}`}
                   >
                     <Plus className="size-4" />
                   </button>
                 </div>
 
-                {/* Cards Container without ugly thick scrollbars */}
-                <div className="mt-3.5 space-y-3 flex-1">
+                {/* Cards */}
+                <div className="space-y-2 flex-1">
                   {colTasks.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-10 text-center text-muted-foreground/60 border border-dashed border-border/50 rounded-md">
-                      <p className="text-xs font-medium">No tasks in {col.label}</p>
+                    <div className="flex flex-col items-center justify-center py-10 text-center border border-dashed border-border rounded-md">
+                      <p className="text-xs font-medium text-muted-foreground">No tasks in {col.label}</p>
                     </div>
                   ) : (
                     colTasks.map((task) => {
                       const isDone = task.status === 'DONE';
-                      const priority =
-                        PRIORITY_CONFIG[task.priority] || PRIORITY_CONFIG.MEDIUM;
 
                       return (
                         <div
                           key={task.id}
-                          className={`rounded-md border border-border/80 bg-card p-3.5 shadow-2xs transition-all hover:border-primary/40 ${
-                            isDone ? 'opacity-70 bg-card/50' : ''
-                          }`}
+                          className="rounded-md border border-border bg-card p-3 shadow-xs transition-colors hover:border-input"
                         >
-                          <div className="flex items-center justify-between gap-1 mb-2">
-                            <span
-                              className={`rounded-sm px-2 py-0.5 text-xs border ${priority.badge}`}
-                            >
-                              {priority.label}
-                            </span>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <PriorityTag priority={task.priority} />
                             {task.category && (
-                              <span className="text-xs font-mono text-muted-foreground">
+                              <span className="text-xs text-muted-foreground truncate">
                                 #{task.category}
                               </span>
                             )}
@@ -846,7 +822,7 @@ export function TasksKanbanClient({
 
                           <h4
                             onClick={() => setSelectedTask(task)}
-                            className={`text-xs font-bold cursor-pointer hover:text-primary transition-colors leading-snug ${
+                            className={`text-sm font-medium cursor-pointer hover:underline underline-offset-2 leading-snug ${
                               isDone ? 'line-through text-muted-foreground' : 'text-foreground'
                             }`}
                           >
@@ -862,16 +838,16 @@ export function TasksKanbanClient({
                           <div className="mt-2.5">{renderDueDate(task.dueDate, isDone)}</div>
 
                           {/* Footer */}
-                          <div className="mt-3 pt-2.5 border-t border-border/50 flex items-center justify-between gap-2">
+                          <div className="mt-3 pt-2.5 border-t border-border flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5 min-w-0">
-                              <Avatar className="size-5 shrink-0 ring-1 ring-border">
+                              <Avatar className="size-5 shrink-0">
                                 {task.assignedTo.photoUrl && (
                                   <AvatarImage
                                     src={task.assignedTo.photoUrl}
                                     alt={task.assignedTo.firstName}
                                   />
                                 )}
-                                <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
+                                <AvatarFallback className="text-[0.5625rem]">
                                   {getInitials(
                                     task.assignedTo.firstName,
                                     task.assignedTo.lastName
@@ -886,11 +862,12 @@ export function TasksKanbanClient({
                             <select
                               value={task.status}
                               onChange={(e) => handleUpdateStatus(task.id, e.target.value)}
-                              className="text-xs font-semibold bg-secondary dark:bg-slate-800 rounded px-2 py-0.5 border border-border text-foreground dark:text-slate-100 cursor-pointer focus:outline-none"
+                              aria-label="Change status"
+                              className="h-7 text-xs font-medium bg-card rounded-sm px-1.5 border border-input text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/20"
                             >
-                              <option value="TODO" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium">To Do</option>
-                              <option value="IN_PROGRESS" className="bg-white dark:bg-slate-900 text-orange-500 dark:text-orange-400 font-medium">In Progress</option>
-                              <option value="DONE" className="bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 font-medium">Completed</option>
+                              <option value="TODO">To Do</option>
+                              <option value="IN_PROGRESS">In Progress</option>
+                              <option value="DONE">Completed</option>
                             </select>
                           </div>
                         </div>
@@ -904,98 +881,77 @@ export function TasksKanbanClient({
         </div>
       )}
 
-      {/* ─── View 3: Comprehensive Superadmin TEAM WORKLOAD MATRIX ────────── */}
+      {/* ─── View 3: TEAM WORKLOAD MATRIX ─────────────────────────────────── */}
       {viewMode === 'team' && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Top KPI Metrics Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-            <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground font-medium truncate">Total Workforce</p>
-                <h3 className="text-xl sm:text-2xl font-semibold text-foreground mt-0.5">{teamSummary.totalStaff}</h3>
-                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
-                  {teamSummary.staffWithTasks} assigned tasks
-                </p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {[
+              {
+                label: 'Total Workforce',
+                value: teamSummary.totalStaff,
+                meta: `${teamSummary.staffWithTasks} assigned tasks`,
+                tone: 'text-foreground',
+              },
+              {
+                label: 'Completion Rate',
+                value: `${teamSummary.teamVelocity}%`,
+                meta: `${teamSummary.totalDoneTasks}/${teamSummary.totalAssignedTasks} tasks done`,
+                tone: 'text-foreground',
+              },
+              {
+                label: 'In-Flight Tasks',
+                value: teamSummary.totalAssignedTasks - teamSummary.totalDoneTasks,
+                meta: 'Active in-progress & todo',
+                tone: 'text-foreground',
+              },
+              {
+                label: 'Overdue / Blocked',
+                value: teamSummary.totalOverdueTasks,
+                meta: teamSummary.totalOverdueTasks > 0 ? 'Action required' : 'Deadlines on track',
+                tone:
+                  teamSummary.totalOverdueTasks > 0
+                    ? 'text-rose-700 dark:text-rose-400'
+                    : 'text-foreground',
+              },
+            ].map((kpi) => (
+              <div key={kpi.label} className="p-4 rounded-md border border-border bg-card shadow-xs min-w-0">
+                <p className="text-xs text-muted-foreground font-medium truncate">{kpi.label}</p>
+                <p className={`text-xl sm:text-2xl font-bold tabular-nums mt-1 ${kpi.tone}`}>{kpi.value}</p>
+                <p className="text-xs text-muted-foreground mt-0.5 truncate">{kpi.meta}</p>
               </div>
-              <div className="size-8 sm:size-11 rounded-md sm:rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 shrink-0">
-                <Users className="size-4 sm:size-5" />
-              </div>
-            </div>
-
-            <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground font-medium truncate">Completion Rate</p>
-                <h3 className="text-xl sm:text-2xl font-semibold text-emerald-500 mt-0.5">{teamSummary.teamVelocity}%</h3>
-                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
-                  {teamSummary.totalDoneTasks}/{teamSummary.totalAssignedTasks} tasks done
-                </p>
-              </div>
-              <div className="size-8 sm:size-11 rounded-md sm:rounded-md bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 shrink-0">
-                <CheckCircle2 className="size-4 sm:size-5" />
-              </div>
-            </div>
-
-            <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground font-medium truncate">In-Flight Tasks</p>
-                <h3 className="text-xl sm:text-2xl font-semibold text-orange-500 mt-0.5">
-                  {teamSummary.totalAssignedTasks - teamSummary.totalDoneTasks}
-                </h3>
-                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
-                  Active in-progress & todo
-                </p>
-              </div>
-              <div className="size-8 sm:size-11 rounded-md sm:rounded-md bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-500 shrink-0">
-                <Clock className="size-4 sm:size-5" />
-              </div>
-            </div>
-
-            <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground font-medium truncate">Overdue / Blocked</p>
-                <h3 className={`text-xl sm:text-2xl font-semibold mt-0.5 ${teamSummary.totalOverdueTasks > 0 ? 'text-rose-500' : 'text-slate-400'}`}>
-                  {teamSummary.totalOverdueTasks}
-                </h3>
-                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
-                  {teamSummary.totalOverdueTasks > 0 ? 'Action required' : 'Deadlines on track'}
-                </p>
-              </div>
-              <div className={`size-8 sm:size-11 rounded-md sm:rounded-md border flex items-center justify-center shrink-0 ${teamSummary.totalOverdueTasks > 0 ? 'bg-rose-500/10 border-rose-500/20 text-rose-500' : 'bg-slate-500/10 border-slate-500/20 text-slate-400'}`}>
-                <AlertTriangle className="size-4 sm:size-5" />
-              </div>
-            </div>
+            ))}
           </div>
 
-          {/* Team Workload Controls Toolbar: Search, Dept Filter, Status Filter, Sort */}
-          <div className="flex flex-col gap-2.5 p-3 sm:p-4 rounded-md border border-border/70 bg-card/40">
-            {/* Search Input */}
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          {/* Team Workload Controls Toolbar */}
+          <div className="flex flex-col md:flex-row md:items-center gap-2">
+            <div className="relative w-full md:flex-1">
+              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
               <Input
                 type="text"
                 placeholder="Search staff by name, code (e.g. SX-001), or department..."
                 value={teamSearch}
                 onChange={(e) => setTeamSearch(e.target.value)}
-                className="pl-9 h-9 text-xs rounded-md bg-background/50 border-border/80 w-full"
+                className="pl-9 pr-9 h-9 w-full"
               />
               {teamSearch && (
                 <button
                   type="button"
                   onClick={() => setTeamSearch('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                  aria-label="Clear search"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
               )}
             </div>
 
-            {/* Filter controls */}
             <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full md:w-auto">
-              {/* Department Filter */}
               <select
                 value={teamDeptFilter}
                 onChange={(e) => setTeamDeptFilter(e.target.value)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-xs font-semibold focus:outline-none cursor-pointer truncate"
+                aria-label="Filter by department"
+                className={SELECT_CLASS}
               >
                 <option value="ALL">All Depts</option>
                 {uniqueDepartments.map((dept) => (
@@ -1003,24 +959,24 @@ export function TasksKanbanClient({
                 ))}
               </select>
 
-              {/* Workload Status Filter */}
               <select
                 value={teamWorkloadFilter}
                 onChange={(e) => setTeamWorkloadFilter(e.target.value as any)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-xs font-semibold focus:outline-none cursor-pointer truncate"
+                aria-label="Filter by workload"
+                className={SELECT_CLASS}
               >
                 <option value="ALL">All Workloads</option>
                 <option value="ACTIVE">With Active Tasks</option>
-                <option value="OVERDUE">⚠️ Overdue</option>
-                <option value="COMPLETED">✅ 100% Done</option>
-                <option value="AVAILABLE">🟢 Available (0)</option>
+                <option value="OVERDUE">Overdue</option>
+                <option value="COMPLETED">100% Done</option>
+                <option value="AVAILABLE">Available (0)</option>
               </select>
 
-              {/* Sort By */}
               <select
                 value={teamSortBy}
                 onChange={(e) => setTeamSortBy(e.target.value as any)}
-                className="col-span-2 sm:col-span-1 h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-xs font-semibold focus:outline-none cursor-pointer truncate"
+                aria-label="Sort team members"
+                className={`col-span-2 sm:col-span-1 ${SELECT_CLASS}`}
               >
                 <option value="assigned">Sort: Most Tasks</option>
                 <option value="completion">Sort: Highest %</option>
@@ -1032,10 +988,10 @@ export function TasksKanbanClient({
 
           {/* Employee Workload Cards Grid */}
           {filteredEmployeeStats.length === 0 ? (
-            <div className="py-16 text-center text-muted-foreground rounded-md border border-border/70 bg-card/30">
-              <Users className="size-10 mx-auto opacity-30 mb-2" />
-              <p className="font-semibold text-sm">No team members match your filters</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
+            <div className="py-16 px-4 text-center rounded-md border border-border bg-card">
+              <Users className="size-8 mx-auto text-muted-foreground mb-3" />
+              <p className="font-medium text-sm text-foreground">No team members match your filters</p>
+              <p className="text-sm text-muted-foreground mt-1">
                 Try clearing the search query or changing department filters.
               </p>
               <Button
@@ -1046,44 +1002,44 @@ export function TasksKanbanClient({
                   setTeamDeptFilter('ALL');
                   setTeamWorkloadFilter('ALL');
                 }}
-                className="mt-3 text-xs"
+                className="mt-4"
               >
                 Reset Filters
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {filteredEmployeeStats.map((emp) => {
                 const isExpanded = expandedEmpId === emp.id;
 
                 return (
                   <div
                     key={emp.id}
-                    className="flex flex-col rounded-md border border-border/70 bg-card/60 p-5 transition-all hover:border-primary/40 shadow-xs relative overflow-hidden"
+                    className="flex flex-col rounded-md border border-border bg-card p-4 sm:p-5 shadow-xs"
                   >
                     {/* Top Identity Row */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <Avatar className="size-12 rounded-md ring-2 ring-primary/20 shrink-0">
+                        <Avatar className="size-10 shrink-0">
                           {emp.photoUrl && (
                             <AvatarImage src={emp.photoUrl} alt={emp.firstName} />
                           )}
-                          <AvatarFallback className="bg-indigo-800 text-white font-mono font-bold text-sm">
+                          <AvatarFallback className="text-sm">
                             {getInitials(emp.firstName, emp.lastName)}
                           </AvatarFallback>
                         </Avatar>
                         <div className="min-w-0">
-                          <h4 className="font-bold text-sm text-foreground truncate">
+                          <h4 className="font-semibold text-sm text-foreground truncate">
                             {emp.firstName} {emp.lastName}
                           </h4>
                           <p className="text-xs text-muted-foreground truncate">
                             {emp.positionTitle || 'Staff Member'}
                           </p>
                           <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                            <span className="font-mono text-xs px-1.5 py-0.2 rounded-sm bg-secondary text-muted-foreground font-semibold">
+                            <span className="font-mono text-xs px-1.5 rounded-sm bg-muted border border-border text-muted-foreground">
                               {emp.employeeCode}
                             </span>
-                            <span className="text-xs px-2 py-0.2 rounded-sm bg-primary/10 text-primary font-medium truncate max-w-[120px]">
+                            <span className="text-xs px-1.5 rounded-sm bg-muted border border-border text-foreground truncate max-w-[120px]">
                               {emp.departmentName || 'General'}
                             </span>
                           </div>
@@ -1091,116 +1047,121 @@ export function TasksKanbanClient({
                       </div>
 
                       {/* Workload Status Badge */}
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-xs font-bold border shrink-0 ${emp.loadStatus.badge}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-xs font-medium ring-1 ring-inset shrink-0 ${emp.loadStatus.badge}`}>
                         <span className={`size-1.5 rounded-full ${emp.loadStatus.dot}`} />
                         {emp.loadStatus.label}
                       </span>
                     </div>
 
                     {/* Progress Bar & Rate */}
-                    <div className="mt-4 pt-4 border-t border-border/60">
+                    <div className="mt-4 pt-4 border-t border-border">
                       <div className="flex items-center justify-between text-xs mb-1.5">
-                        <span className="font-semibold text-muted-foreground">Completion Velocity</span>
-                        <span className="font-mono font-bold text-foreground">
+                        <span className="font-medium text-muted-foreground">Completion Velocity</span>
+                        <span className="font-medium tabular-nums text-foreground">
                           {emp.completed} / {emp.totalAssigned} done ({emp.completionRate}%)
                         </span>
                       </div>
-                      <div className="h-2 w-full rounded-sm bg-secondary/80 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                         <div
-                          className="h-full rounded-sm bg-indigo-500 transition-all duration-500"
+                          className="h-full rounded-full bg-indigo-800 dark:bg-indigo-400 transition-all duration-500"
                           style={{ width: `${emp.completionRate}%` }}
                         />
                       </div>
                     </div>
 
                     {/* 4-Item Telemetry Matrix */}
-                    <div className="grid grid-cols-4 gap-2 mt-4 p-3 rounded-md bg-secondary/30 border border-border/50 text-center">
-                      <div>
-                        <span className="text-xs uppercase font-bold text-muted-foreground tracking-wider block">Assigned</span>
-                        <span className="text-base font-semibold text-foreground font-mono">{emp.totalAssigned}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs uppercase font-bold text-emerald-500 tracking-wider block">Done</span>
-                        <span className="text-base font-semibold text-emerald-500 font-mono">{emp.completed}</span>
-                      </div>
-                      <div>
-                        <span className="text-xs uppercase font-bold text-amber-500 tracking-wider block">Pending</span>
-                        <span className="text-base font-semibold text-amber-500 font-mono">{emp.inProgress + emp.todo}</span>
-                      </div>
-                      <div>
-                        <span className={`text-xs uppercase font-bold tracking-wider block ${emp.overdue > 0 ? 'text-rose-500' : 'text-muted-foreground'}`}>Overdue</span>
-                        <span className={`text-base font-semibold font-mono ${emp.overdue > 0 ? 'text-rose-500' : 'text-muted-foreground'}`}>{emp.overdue}</span>
-                      </div>
+                    <div className="grid grid-cols-4 mt-4 rounded-sm border border-border divide-x divide-border text-center">
+                      {[
+                        { label: 'Assigned', value: emp.totalAssigned, tone: 'text-foreground' },
+                        { label: 'Done', value: emp.completed, tone: 'text-foreground' },
+                        { label: 'Pending', value: emp.inProgress + emp.todo, tone: 'text-foreground' },
+                        {
+                          label: 'Overdue',
+                          value: emp.overdue,
+                          tone: emp.overdue > 0 ? 'text-rose-700 dark:text-rose-400' : 'text-muted-foreground',
+                        },
+                      ].map((stat) => (
+                        <div key={stat.label} className="py-2 px-1">
+                          <span className="text-xs text-muted-foreground block truncate">{stat.label}</span>
+                          <span className={`text-base font-semibold tabular-nums ${stat.tone}`}>{stat.value}</span>
+                        </div>
+                      ))}
                     </div>
 
                     {/* Action Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-border/60">
-                      <div className="flex items-center gap-1.5 flex-wrap">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-border">
+                      <div className="flex items-center gap-1 flex-wrap">
                         {emp.totalAssigned > 0 && (
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="sm"
                             onClick={() => setExpandedEmpId(isExpanded ? null : emp.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-secondary hover:bg-secondary/80 text-xs font-semibold text-foreground transition-all cursor-pointer whitespace-nowrap"
+                            aria-expanded={isExpanded}
+                            className="-ml-2"
                           >
                             <span>Tasks ({emp.totalAssigned})</span>
                             {isExpanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
-                          </button>
+                          </Button>
                         )}
-                        <button
+                        <Button
                           type="button"
+                          variant="ghost"
+                          size="sm"
                           onClick={() => {
                             setSelectedEmployeeId(emp.id);
                             setViewMode('list');
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-primary/10 text-xs font-semibold text-primary transition-all cursor-pointer whitespace-nowrap"
                           title="Open detailed list view filtered for this staff"
+                          className="text-muted-foreground hover:text-foreground"
                         >
                           <span>Inspect in List</span>
-                          <ExternalLink className="size-3" />
-                        </button>
+                          <ExternalLink className="size-3.5" />
+                        </Button>
                       </div>
 
-                      <button
+                      <Button
                         type="button"
+                        size="sm"
                         onClick={() => {
                           setAssigneeForNewTask(emp.id);
                           setCreateModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-indigo-800 hover:bg-indigo-900 text-xs font-bold text-white transition-all cursor-pointer shadow-xs ml-auto sm:ml-0 whitespace-nowrap"
+                        className="ml-auto sm:ml-0"
                       >
-                        <Plus className="size-3.5 text-orange-500" />
+                        <Plus className="size-3.5" />
                         <span>Assign</span>
-                      </button>
+                      </Button>
                     </div>
 
                     {/* Expanded Task Roster within Card */}
                     {isExpanded && emp.tasks.length > 0 && (
-                      <div className="mt-4 pt-3 border-t border-border/60 space-y-2 animate-fadeIn">
-                        <div className="flex items-center justify-between text-xs font-bold text-muted-foreground uppercase tracking-wider pb-1">
-                          <span>Assigned Tasks</span>
+                      <div className="mt-4 pt-3 border-t border-border space-y-2">
+                        <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                          <span>Assigned tasks</span>
                           <span>Status</span>
                         </div>
-                        <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                        <div className="max-h-56 overflow-y-auto rounded-sm border border-border divide-y divide-border">
                           {emp.tasks.map((task) => {
                             const isDone = task.status === 'DONE';
-                            const priority = PRIORITY_CONFIG[task.priority] || PRIORITY_CONFIG.MEDIUM;
 
                             return (
                               <div
                                 key={task.id}
-                                className={`flex items-center justify-between p-2 rounded-md border border-border/50 text-xs transition-colors hover:bg-secondary/40 ${
-                                  isDone ? 'opacity-60 bg-secondary/20' : 'bg-background/40'
+                                className={`flex items-center justify-between px-2.5 py-2 text-xs transition-colors hover:bg-muted/50 ${
+                                  isDone ? 'bg-muted/30' : ''
                                 }`}
                               >
                                 <div className="flex items-center gap-2 min-w-0 flex-1">
                                   <button
                                     onClick={() => handleUpdateStatus(task.id, isDone ? 'IN_PROGRESS' : 'DONE')}
-                                    className="shrink-0 text-muted-foreground hover:text-emerald-500 transition-colors"
+                                    aria-label={isDone ? 'Reopen task' : 'Mark as Completed'}
+                                    className="shrink-0 rounded-full text-muted-foreground hover:text-foreground transition-colors"
                                   >
                                     {isDone ? (
-                                      <CheckCircle2 className="size-4 text-emerald-500" />
+                                      <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
                                     ) : (
-                                      <Circle className="size-4 hover:text-primary" />
+                                      <Circle className="size-4" />
                                     )}
                                   </button>
                                   <span
@@ -1213,14 +1174,16 @@ export function TasksKanbanClient({
                                   </span>
                                 </div>
 
-                                <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                                  <span className={`text-xs px-1.5 py-0.2 rounded-sm font-bold border ${priority.badge}`}>
-                                    {priority.label}
-                                  </span>
+                                <div className="flex items-center gap-2 shrink-0 ml-2">
+                                  <span
+                                    className={`size-2 rounded-full ${(PRIORITY_CONFIG[task.priority] || PRIORITY_CONFIG.MEDIUM).dot}`}
+                                    title={`${(PRIORITY_CONFIG[task.priority] || PRIORITY_CONFIG.MEDIUM).label} priority`}
+                                  />
                                   <select
                                     value={task.status}
                                     onChange={(e) => handleUpdateStatus(task.id, e.target.value)}
-                                    className="h-6 rounded-sm px-1 text-xs font-bold border border-border bg-card text-foreground cursor-pointer focus:outline-none"
+                                    aria-label="Change status"
+                                    className="h-7 rounded-sm px-1 text-xs font-medium border border-input bg-card text-foreground cursor-pointer focus-visible:outline-none"
                                   >
                                     <option value="TODO">To Do</option>
                                     <option value="IN_PROGRESS">In Progress</option>
@@ -1245,34 +1208,27 @@ export function TasksKanbanClient({
       {/* ─── Task Details Modal ───────────────────────────────────────────── */}
       {selectedTask && (
         <Dialog open={!!selectedTask} onOpenChange={() => setSelectedTask(null)}>
-          <DialogContent className="sm:max-w-lg bg-card border-border shadow-lg">
+          <DialogContent className="sm:max-w-lg p-4 sm:p-6">
             <DialogHeader>
-              <div className="flex items-center gap-2 text-primary mb-1">
-                <CheckSquare className="size-4" />
-                <span className="text-xs font-bold tracking-wider uppercase">
-                  Task Specification
-                </span>
-              </div>
-              <DialogTitle className="text-lg font-bold text-foreground">
-                {selectedTask.title}
-              </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
+              <span className="text-xs font-medium text-muted-foreground">Task specification</span>
+              <DialogTitle className="text-lg">{selectedTask.title}</DialogTitle>
+              <DialogDescription>
                 Assigned to {selectedTask.assignedTo.firstName}{' '}
                 {selectedTask.assignedTo.lastName} ({selectedTask.assignedTo.employeeCode})
               </DialogDescription>
             </DialogHeader>
 
-            <div className="space-y-3.5 pt-2 text-xs">
+            <div className="space-y-4 text-sm">
               {/* Assignee Card */}
-              <div className="flex items-center gap-3 p-3 rounded-md border border-border bg-secondary/30">
-                <Avatar className="size-10 ring-2 ring-primary/20">
+              <div className="flex items-center gap-3 p-3 rounded-sm border border-border bg-muted/50">
+                <Avatar className="size-10">
                   {selectedTask.assignedTo.photoUrl && (
                     <AvatarImage
                       src={selectedTask.assignedTo.photoUrl}
                       alt={selectedTask.assignedTo.firstName}
                     />
                   )}
-                  <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
+                  <AvatarFallback className="text-xs">
                     {getInitials(
                       selectedTask.assignedTo.firstName,
                       selectedTask.assignedTo.lastName
@@ -1280,7 +1236,7 @@ export function TasksKanbanClient({
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-foreground text-sm">
+                  <p className="font-medium text-foreground">
                     {selectedTask.assignedTo.firstName} {selectedTask.assignedTo.lastName}
                   </p>
                   <p className="text-muted-foreground text-xs truncate">
@@ -1288,7 +1244,7 @@ export function TasksKanbanClient({
                     {selectedTask.assignedTo.department?.name || 'Department'}
                   </p>
                 </div>
-                <span className="rounded-sm bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
+                <span className="rounded-sm bg-card border border-border px-1.5 py-0.5 font-mono text-xs text-foreground">
                   {selectedTask.assignedTo.employeeCode}
                 </span>
               </div>
@@ -1296,9 +1252,7 @@ export function TasksKanbanClient({
               {/* Status and Priority */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-slate-700 dark:text-slate-300">
-                    Status
-                  </label>
+                  <label className="block text-xs font-medium text-foreground mb-1.5">Status</label>
                   <select
                     value={selectedTask.status}
                     onChange={(e) => {
@@ -1306,72 +1260,65 @@ export function TasksKanbanClient({
                       handleUpdateStatus(selectedTask.id, next);
                       setSelectedTask({ ...selectedTask, status: next });
                     }}
-                    className="mt-1 w-full h-9 rounded-md border border-border bg-card dark:bg-slate-800 px-3 text-xs font-semibold text-foreground dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"
+                    className={`w-full ${SELECT_CLASS}`}
                   >
-                    <option value="TODO" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">To Do</option>
-                    <option value="IN_PROGRESS" className="bg-white dark:bg-slate-900 text-orange-500 dark:text-orange-400">In Progress</option>
-                    <option value="IN_REVIEW" className="bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300">In Review</option>
-                    <option value="DONE" className="bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400">Completed</option>
+                    <option value="TODO">To Do</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="IN_REVIEW">In Review</option>
+                    <option value="DONE">Completed</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="font-bold text-slate-700 dark:text-slate-300">
-                    Priority
-                  </label>
-                  <div className="mt-1">
-                    <span
-                      className={`inline-block rounded-sm px-2.5 py-1.5 text-xs font-bold border ${
-                        PRIORITY_CONFIG[selectedTask.priority]?.badge || ''
-                      }`}
-                    >
-                      {selectedTask.priority}
-                    </span>
+                  <label className="block text-xs font-medium text-foreground mb-1.5">Priority</label>
+                  <div className="flex h-9 items-center">
+                    <PriorityTag priority={selectedTask.priority} />
                   </div>
                 </div>
               </div>
 
               {/* Description */}
               <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-medium text-foreground mb-1.5">
                   Description / Instructions
                 </label>
-                <div className="mt-1 p-3 rounded-md border border-border bg-background/50 text-foreground leading-relaxed min-h-[60px]">
+                <div
+                  className={`p-3 rounded-sm border border-border bg-muted/40 leading-relaxed min-h-[60px] ${
+                    selectedTask.description ? 'text-foreground' : 'text-muted-foreground'
+                  }`}
+                >
                   {selectedTask.description || 'No detailed instructions provided.'}
                 </div>
               </div>
 
               {/* Meta */}
-              <div className="grid grid-cols-2 gap-2 text-muted-foreground pt-1">
+              <dl className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <span className="font-semibold">Category: </span>
-                  #{selectedTask.category || 'General'}
+                  <dt className="text-muted-foreground">Category</dt>
+                  <dd className="text-foreground font-medium mt-0.5">#{selectedTask.category || 'General'}</dd>
                 </div>
                 <div>
-                  <span className="font-semibold">Due Date: </span>
-                  {selectedTask.dueDate
-                    ? new Date(selectedTask.dueDate).toLocaleDateString()
-                    : 'No deadline set'}
+                  <dt className="text-muted-foreground">Due Date</dt>
+                  <dd className="text-foreground font-medium mt-0.5">
+                    {selectedTask.dueDate
+                      ? new Date(selectedTask.dueDate).toLocaleDateString()
+                      : 'No deadline set'}
+                  </dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
-            <DialogFooter className="pt-3 gap-2">
+            <DialogFooter className="mt-4 gap-2">
               <Button
-                variant="destructive"
+                variant="outline"
                 size="sm"
                 onClick={() => handleDeleteTask(selectedTask.id, selectedTask.title)}
-                className="gap-1.5 text-xs"
+                className="text-rose-700 hover:text-rose-800 hover:bg-rose-50 dark:text-rose-400 dark:hover:text-rose-300 dark:hover:bg-rose-500/10"
               >
                 <Trash2 className="size-3.5" />
                 Delete Task
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setSelectedTask(null)}
-                className="text-xs"
-              >
+              <Button variant="outline" size="sm" onClick={() => setSelectedTask(null)}>
                 Close
               </Button>
             </DialogFooter>

@@ -5,18 +5,10 @@ import {
   ClipboardCheck,
   CheckCircle2,
   Circle,
-  Clock,
   Plus,
   Search,
-  Filter,
   RefreshCw,
-  User,
-  Building2,
-  ShieldCheck,
   Trash2,
-  Laptop,
-  FileText,
-  AlertCircle,
   ExternalLink,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -146,32 +138,37 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
     );
   });
 
+  const completionRate =
+    metrics.totalTasks > 0 ? Math.round((metrics.completedTasks / metrics.totalTasks) * 100) : 0;
+
+  const kpis = [
+    { label: 'Active cases', value: metrics.totalCases, unit: 'employees tracked', meta: 'New hire & exit workflows' },
+    {
+      label: 'Completed tasks',
+      value: metrics.completedTasks,
+      unit: `of ${metrics.totalTasks} milestones`,
+      meta: `${completionRate}% compliance achieved`,
+    },
+    { label: 'Pending actions', value: metrics.pendingTasks, unit: 'awaiting completion', meta: 'IT, NDA, & verification' },
+    { label: 'Hardware alignment', value: 'Active', unit: 'linked to /assets', meta: 'Direct inventory dispatch' },
+  ];
+
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-              Employee Lifecycle & Clearances
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight mt-1">
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
             Onboarding & Offboarding Pipelines
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
+          <p className="text-muted-foreground text-sm mt-1">
             Automate new hire IT provisioning, compliance verification, and offboarding handover checklists.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={fetchCases}
-            className="border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 gap-1.5"
-          >
-            <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={fetchCases}>
+            <RefreshCw className={`size-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
           <Button
@@ -179,7 +176,6 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
               setSelectedEmpId(undefined);
               setModalOpen(true);
             }}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium gap-1.5 shadow-md text-xs"
           >
             <Plus className="size-4" />
             Add Lifecycle Task
@@ -189,227 +185,168 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-md bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Cases</span>
-            <div className="size-8 rounded-md bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
-              <User className="size-4" />
+        {kpis.map((kpi) => (
+          <div key={kpi.label} className="p-4 sm:p-5 rounded-md bg-card border border-border shadow-xs">
+            <span className="text-xs font-medium text-muted-foreground">{kpi.label}</span>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-foreground tabular-nums">{kpi.value}</span>
+              <span className="text-xs text-muted-foreground">{kpi.unit}</span>
             </div>
+            <div className="mt-1 text-xs text-muted-foreground">{kpi.meta}</div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900 dark:text-white font-mono">
-              {metrics.totalCases}
-            </span>
-            <span className="text-xs text-slate-400">employees tracked</span>
-          </div>
-          <div className="mt-1 text-xs text-indigo-500 font-medium">New hire & exit workflows</div>
-        </div>
-
-        <div className="p-4 rounded-md bg-emerald-500/5 border border-emerald-500/20">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-              Completed Tasks
-            </span>
-            <div className="size-8 rounded-md bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
-              <CheckCircle2 className="size-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-300 font-mono">
-              {metrics.completedTasks}
-            </span>
-            <span className="text-xs text-emerald-500/80">of {metrics.totalTasks} milestones</span>
-          </div>
-          <div className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">
-            {metrics.totalTasks > 0 ? Math.round((metrics.completedTasks / metrics.totalTasks) * 100) : 0}% compliance achieved
-          </div>
-        </div>
-
-        <div className="p-4 rounded-md bg-amber-500/5 border border-amber-500/20">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-              Pending Actions
-            </span>
-            <div className="size-8 rounded-md bg-amber-500/15 text-amber-500 flex items-center justify-center">
-              <Clock className="size-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-amber-600 dark:text-amber-300 font-mono">
-              {metrics.pendingTasks}
-            </span>
-            <span className="text-xs text-amber-500/80">awaiting completion</span>
-          </div>
-          <div className="mt-1 text-xs text-amber-600 dark:text-amber-400">IT, NDA, & verification</div>
-        </div>
-
-        <div className="p-4 rounded-md bg-blue-500/5 border border-blue-500/20">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
-              Hardware Alignment
-            </span>
-            <div className="size-8 rounded-md bg-blue-500/15 text-blue-500 flex items-center justify-center">
-              <Laptop className="size-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-blue-600 dark:text-blue-300 font-mono">
-              Active
-            </span>
-            <span className="text-xs text-blue-500/80">linked to /assets</span>
-          </div>
-          <div className="mt-1 text-xs text-blue-600 dark:text-blue-400">Direct inventory dispatch</div>
-        </div>
+        ))}
       </div>
 
-      {/* Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900/60 p-3 rounded-md border border-slate-200/80 dark:border-slate-800">
-        <div className="flex items-center gap-1.5">
+      {/* Filter Tabs (underline) & Search */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3 border-b border-border">
+        <div className="flex items-center gap-5 overflow-x-auto scrollbar-none -mb-px" role="tablist">
           {[
             { id: 'ALL', label: 'All Lifecycle Cases' },
-            { id: 'ONBOARDING', label: '🐣 New Hire Onboarding' },
-            { id: 'OFFBOARDING', label: '🚪 Exit Clearance' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setTypeFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                typeFilter === tab.id
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+            { id: 'ONBOARDING', label: 'New Hire Onboarding' },
+            { id: 'OFFBOARDING', label: 'Exit Clearance' },
+          ].map((tab) => {
+            const active = typeFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTypeFilter(tab.id)}
+                className={`h-10 border-b-2 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  active
+                    ? 'border-indigo-800 text-foreground dark:border-indigo-400'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="relative min-w-[240px]">
-          <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <Input
-            placeholder="Search employee or department..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-8 h-9 text-xs bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800"
-          />
+        <div className="w-full sm:w-64 pb-2">
+          <div className="relative">
+            <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <Input
+              placeholder="Search employee or department..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9 h-9"
+            />
+          </div>
         </div>
       </div>
 
       {/* Lifecycle Cases Grid */}
       {loading ? (
-        <div className="p-12 text-center text-slate-400 flex flex-col items-center gap-2">
-          <RefreshCw className="size-6 animate-spin text-indigo-400" />
-          <p className="text-xs">Loading employee lifecycle checklists...</p>
+        <div className="p-12 text-center text-muted-foreground flex flex-col items-center gap-2">
+          <RefreshCw className="size-5 animate-spin" />
+          <p className="text-sm">Loading employee lifecycle checklists...</p>
         </div>
       ) : filteredCases.length === 0 ? (
-        <div className="p-12 text-center text-slate-400 rounded-md border border-dashed border-slate-300 dark:border-slate-800">
-          <ClipboardCheck className="size-10 mx-auto text-slate-400 mb-2" />
-          <p className="font-bold text-slate-700 dark:text-slate-300 text-sm">No lifecycle cases found</p>
-          <p className="text-xs text-slate-400 mt-1">Add tasks for employees joining or leaving the company.</p>
+        <div className="p-12 text-center rounded-md border border-dashed border-border bg-card">
+          <ClipboardCheck className="size-8 mx-auto text-muted-foreground mb-3" />
+          <p className="font-medium text-foreground text-sm">No lifecycle cases found</p>
+          <p className="text-sm text-muted-foreground mt-1">Add tasks for employees joining or leaving the company.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           {filteredCases.map((c) => (
             <div
               key={c.employeeId}
-              className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-sm space-y-4 hover:border-indigo-500/30 transition-all flex flex-col justify-between"
+              className="rounded-md border border-border bg-card p-4 sm:p-5 shadow-xs space-y-4 flex flex-col justify-between"
             >
               {/* Employee Top Profile & Progress */}
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <Avatar className="size-12 ring-2 ring-indigo-500/20">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Avatar className="size-10">
                     {c.photoUrl && <AvatarImage src={c.photoUrl} alt={c.fullName} />}
-                    <AvatarFallback className="bg-indigo-600 text-white font-bold text-xs">
+                    <AvatarFallback className="text-xs">
                       {c.firstName[0]}
                       {c.lastName[0]}
                     </AvatarFallback>
                   </Avatar>
-                  <div>
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-sm text-foreground flex flex-wrap items-center gap-1.5">
                       <span>{c.fullName}</span>
-                      <span className="font-mono text-xs text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded">
+                      <span className="font-mono text-xs font-normal text-muted-foreground bg-muted border border-border px-1.5 rounded-sm">
                         {c.employeeCode}
                       </span>
                     </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {c.positionTitle || 'Associate'} • {c.departmentName || 'General'}
                     </p>
                   </div>
                 </div>
 
-                <div className="text-right">
+                <div className="text-right shrink-0">
                   <span
-                    className={`inline-block font-mono text-xs font-semibold px-2 py-0.5 rounded-sm ${
+                    className={`inline-block text-xs font-medium px-2 py-0.5 rounded-sm ring-1 ring-inset tabular-nums ${
                       c.completionPercent === 100
-                        ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
-                        : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
+                        ? 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25'
+                        : 'bg-muted text-foreground ring-border'
                     }`}
                   >
                     {c.completionPercent}% Ready
                   </span>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     {c.completedTasks} of {c.totalTasks} done
                   </p>
                 </div>
               </div>
 
               {/* Progress Bar */}
-              <div className="h-1.5 w-full rounded-sm bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                 <div
-                  className={`h-full rounded-sm transition-all duration-500 ${
-                    c.completionPercent === 100
-                      ? 'bg-emerald-500'
-                      : 'bg-indigo-500'
+                  className={`h-full rounded-full transition-all duration-500 ${
+                    c.completionPercent === 100 ? 'bg-emerald-500' : 'bg-indigo-800 dark:bg-indigo-400'
                   }`}
                   style={{ width: `${Math.max(5, c.completionPercent)}%` }}
                 />
               </div>
 
               {/* Checklist Items */}
-              <div className="space-y-2 flex-1">
+              <div className="flex-1 rounded-sm border border-border divide-y divide-border overflow-hidden">
                 {c.tasks.map((task) => {
                   const isDone = task.status === 'COMPLETED';
                   return (
                     <div
                       key={task.id}
-                      className={`flex items-start justify-between gap-2.5 p-2.5 rounded-md border text-xs transition-all ${
-                        isDone
-                          ? 'border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-950/40 opacity-75'
-                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/80 shadow-2xs'
+                      className={`flex items-start justify-between gap-2.5 px-3 py-2.5 text-sm transition-colors ${
+                        isDone ? 'bg-muted/40' : 'bg-card hover:bg-muted/40'
                       }`}
                     >
                       <div className="flex items-start gap-2.5 min-w-0">
                         <button
                           type="button"
                           onClick={() => handleToggleTask(task)}
-                          className="mt-0.5 text-slate-400 hover:text-indigo-400 transition-colors cursor-pointer shrink-0"
+                          aria-label={isDone ? 'Mark as pending' : 'Mark as completed'}
+                          className="mt-0.5 rounded-full text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
                         >
                           {isDone ? (
-                            <CheckCircle2 className="size-4 text-emerald-500" />
+                            <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
                           ) : (
-                            <Circle className="size-4 text-slate-400" />
+                            <Circle className="size-4" />
                           )}
                         </button>
                         <div className="min-w-0">
                           <p
                             className={`font-medium ${
-                              isDone
-                                ? 'line-through text-slate-400'
-                                : 'text-slate-800 dark:text-slate-200'
+                              isDone ? 'line-through text-muted-foreground' : 'text-foreground'
                             }`}
                           >
                             {task.title}
                           </p>
-                          <div className="flex items-center gap-2 mt-1 text-xs text-slate-400">
-                            <span className="px-1.5 py-0.2 rounded font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-muted-foreground">
+                            <span className="px-1.5 rounded-sm font-medium bg-muted text-foreground border border-border">
                               {task.category}
                             </span>
-                            <span>•</span>
+                            <span aria-hidden="true">•</span>
                             <span>{task.assignedTo}</span>
                             {task.notes && (
                               <>
-                                <span>•</span>
-                                <span className="italic truncate max-w-[120px]">{task.notes}</span>
+                                <span aria-hidden="true">•</span>
+                                <span className="truncate max-w-[160px]">{task.notes}</span>
                               </>
                             )}
                           </div>
@@ -418,10 +355,11 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
 
                       <button
                         onClick={() => handleDeleteTask(task.id)}
-                        className="text-slate-400 hover:text-rose-500 p-1 rounded transition-colors shrink-0"
+                        className="text-muted-foreground hover:text-rose-700 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 p-1.5 rounded-md transition-colors shrink-0"
                         title="Delete task"
+                        aria-label="Delete task"
                       >
-                        <Trash2 className="size-3" />
+                        <Trash2 className="size-3.5" />
                       </button>
                     </div>
                   );
@@ -429,7 +367,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
               </div>
 
               {/* Bottom Card Actions */}
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+              <div className="pt-3 border-t border-border flex items-center justify-between">
                 <Button
                   size="sm"
                   variant="ghost"
@@ -437,18 +375,18 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                     setSelectedEmpId(c.employeeId);
                     setModalOpen(true);
                   }}
-                  className="h-7 text-xs text-indigo-500 hover:text-indigo-400 gap-1 px-2"
+                  className="-ml-2 px-2"
                 >
-                  <Plus className="size-3" />
+                  <Plus className="size-3.5" />
                   Add Milestone
                 </Button>
 
                 <Link
                   href={`/employees/${c.employeeId}`}
-                  className="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1 font-medium"
+                  className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 font-medium transition-colors"
                 >
                   <span>Employee Record</span>
-                  <ExternalLink className="size-3" />
+                  <ExternalLink className="size-3.5" />
                 </Link>
               </div>
             </div>
