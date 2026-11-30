@@ -19,29 +19,30 @@ export function MobileNav() {
   const userRole = user?.role || 'employee';
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden flex">
+    <div className="fixed inset-0 z-50 flex md:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/50 transition-opacity"
         onClick={() => setMobileMenuOpen(false)}
       />
 
       {/* Drawer */}
-      <div className="relative z-50 flex flex-col w-72 max-w-[80vw] bg-white dark:bg-slate-950 border-r border-border shadow-lg h-full p-4">
-        <div className="flex items-center justify-between pb-4 border-b border-border">
-          <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)}>
+      <div className="relative z-50 flex h-full w-72 max-w-[85vw] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-sidebar-border pl-5 pr-3">
+          <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} aria-label="SeloraX EMS home">
             <SeloraLogo size="sm" subtitle="EMS Enterprise" />
           </Link>
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close menu"
-            className="p-1.5 rounded-sm text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
           >
             <X className="size-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto py-3 space-y-3 scrollbar-none">
+        <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4 space-y-5 scrollbar-none">
           {(['Workspace', 'Finance & Operations', 'Organization', 'Administration'] as const).map((sectionName) => {
             const sectionItems = navigationConfig.filter(
               (item) => item.section === sectionName && (!item.roles || item.roles.includes(userRole))
@@ -50,8 +51,8 @@ export function MobileNav() {
             if (sectionItems.length === 0) return null;
 
             return (
-              <div key={sectionName} className="space-y-1">
-                <div className="px-3 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              <div key={sectionName} className="space-y-0.5">
+                <div className="px-3 pb-1.5 text-xs font-medium text-muted-foreground">
                   {sectionName}
                 </div>
 
@@ -64,27 +65,39 @@ export function MobileNav() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
+                      aria-current={isActive ? 'page' : undefined}
                       className={cn(
-                        'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors',
+                        'relative flex h-10 items-center gap-3 rounded-sm px-3 text-sm transition-colors',
                         isActive
-                          ? 'bg-primary text-primary-foreground font-bold shadow-sm'
-                          : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                          ? 'bg-accent text-accent-foreground font-semibold'
+                          : 'font-medium text-sidebar-foreground hover:bg-muted hover:text-foreground'
                       )}
                     >
+                      {isActive && (
+                        <span
+                          aria-hidden
+                          className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-sm bg-orange-500"
+                        />
+                      )}
                       <Icon
                         className={cn(
-                          'size-4.5 shrink-0',
-                          isActive ? 'text-orange-500 dark:text-orange-400' : 'text-slate-400'
+                          'size-4 shrink-0',
+                          isActive ? 'text-accent-foreground' : 'text-muted-foreground'
                         )}
                       />
-                      <span>{item.title}</span>
+                      <span className="truncate">{item.title}</span>
+                      {item.badge && (
+                        <span className="ml-auto rounded-sm bg-orange-100 px-1.5 py-0.5 text-xs font-semibold leading-none text-orange-800 dark:bg-orange-500/15 dark:text-orange-300">
+                          {item.badge}
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
               </div>
             );
           })}
-        </div>
+        </nav>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import { navigationConfig } from '@/config/navigation';
 import { useUIStore } from '@/stores/ui.store';
 import { useAuthStore } from '@/stores/auth.store';
 import { cn } from '@/lib/utils/format';
-import { ChevronLeft, Sparkles } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { SeloraLogo, SeloraIcon } from '@/components/brand/SeloraLogo';
 
 export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizationName?: string }) {
@@ -19,46 +19,44 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
   return (
     <aside
       className={cn(
-        'hidden md:flex flex-col border-r border-border bg-sidebar text-sidebar-foreground transition-all duration-300 relative z-30',
+        'hidden md:flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 relative z-30',
         sidebarCollapsed ? 'w-20' : 'w-64'
       )}
     >
-      {/* Floating Edge Collapse / Expand Toggle Button */}
+      {/* Edge collapse / expand toggle */}
       <button
+        type="button"
         onClick={toggleSidebar}
         aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        className="absolute -right-3 top-5 z-40 flex size-6 items-center justify-center rounded-md border border-border bg-card shadow-md hover:bg-accent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-all cursor-pointer"
+        className="absolute -right-3 top-5 z-40 flex size-6 items-center justify-center rounded-md border border-border bg-card text-muted-foreground shadow-xs transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
       >
         <ChevronLeft
           className={cn('size-3.5 transition-transform duration-200', sidebarCollapsed && 'rotate-180')}
         />
       </button>
 
-      {/* Brand Header with SeloraX Logo */}
+      {/* Brand */}
       <div
         className={cn(
-          'flex h-16 items-center border-b border-border',
-          sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-4 pr-5'
+          'flex h-16 shrink-0 items-center border-b border-sidebar-border',
+          sidebarCollapsed ? 'justify-center px-2' : 'px-5'
         )}
       >
         <Link
           href="/dashboard"
-          className="flex items-center gap-2.5 overflow-hidden group focus-visible:outline-none"
+          aria-label="SeloraX EMS home"
+          className="flex items-center overflow-hidden rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {sidebarCollapsed ? (
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-slate-50 dark:bg-slate-800/80 ring-1 ring-border transition-transform">
-              <SeloraIcon size={26} />
-            </div>
+            <SeloraIcon size={28} />
           ) : (
-            <div className="flex items-center pl-1 group-hover:opacity-90 transition-opacity">
-              <SeloraLogo size="md" subtitle="EMS Enterprise" />
-            </div>
+            <SeloraLogo size="md" subtitle="EMS Enterprise" />
           )}
         </Link>
       </div>
 
-      {/* Navigation Items Grouped by Section */}
-      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3 scrollbar-none">
+      {/* Navigation grouped by section */}
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4 space-y-5 scrollbar-none">
         {(['Workspace', 'Finance & Operations', 'Organization', 'Administration'] as const).map((sectionName) => {
           const sectionItems = navigationConfig.filter(
             (item) => item.section === sectionName && (!item.roles || item.roles.includes(userRole))
@@ -67,13 +65,13 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
           if (sectionItems.length === 0) return null;
 
           return (
-            <div key={sectionName} className="space-y-1">
+            <div key={sectionName} className="space-y-0.5">
               {!sidebarCollapsed ? (
-                <div className="px-3 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400/90 dark:text-slate-500">
+                <div className="px-3 pb-1.5 text-xs font-medium text-muted-foreground">
                   {sectionName}
                 </div>
               ) : (
-                <div className="my-2 border-t border-border/50" />
+                <div className="mx-2 mb-2 border-t border-sidebar-border" />
               )}
 
               {sectionItems.map((item) => {
@@ -86,31 +84,33 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
                     href={item.href}
                     prefetch={true}
                     title={sidebarCollapsed ? item.title : undefined}
+                    aria-label={sidebarCollapsed ? item.title : undefined}
+                    aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold transition-all duration-150',
+                      'group relative flex h-9 items-center gap-3 rounded-sm text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      sidebarCollapsed ? 'justify-center px-0' : 'px-3',
                       isActive
-                        ? 'bg-primary text-primary-foreground shadow-sm font-bold'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white'
+                        ? 'bg-accent text-accent-foreground font-semibold'
+                        : 'font-medium text-sidebar-foreground hover:bg-muted hover:text-foreground'
                     )}
                   >
+                    {isActive && (
+                      <span
+                        aria-hidden
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-sm bg-orange-500"
+                      />
+                    )}
                     <Icon
                       className={cn(
-                        'size-4.5 shrink-0 transition-colors',
+                        'size-4 shrink-0 transition-colors',
                         isActive
-                          ? 'text-orange-500 dark:text-orange-400'
-                          : 'text-slate-400 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200'
+                          ? 'text-accent-foreground'
+                          : 'text-muted-foreground group-hover:text-foreground'
                       )}
                     />
                     {!sidebarCollapsed && <span className="truncate">{item.title}</span>}
                     {!sidebarCollapsed && item.badge && (
-                      <span
-                        className={cn(
-                          'ml-auto rounded-sm px-2 py-0.5 text-xs font-bold',
-                          isActive
-                            ? 'bg-white/20 text-white'
-                            : 'bg-orange-500/15 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400'
-                        )}
-                      >
+                      <span className="ml-auto rounded-sm bg-orange-100 px-1.5 py-0.5 text-xs font-semibold leading-none text-orange-800 dark:bg-orange-500/15 dark:text-orange-300">
                         {item.badge}
                       </span>
                     )}
@@ -120,18 +120,13 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
             </div>
           );
         })}
-      </div>
+      </nav>
 
-      {/* Enterprise Status Footer */}
+      {/* Organization footer */}
       {!sidebarCollapsed && (
-        <div className="p-3 m-3 rounded-md bg-indigo-800/8 border border-indigo-800/15 dark:border-indigo-400/20 dark:bg-indigo-600/10">
-          <div className="flex items-center gap-2 text-xs font-bold text-indigo-800 dark:text-indigo-400">
-            <Sparkles className="size-3.5 text-orange-500" />
-            <span className="truncate">{organizationName}</span>
-          </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            Workforce telemetry & active operations.
-          </p>
+        <div className="shrink-0 border-t border-sidebar-border px-5 py-3">
+          <p className="text-xs text-muted-foreground">Organization</p>
+          <p className="truncate text-sm font-medium text-foreground">{organizationName}</p>
         </div>
       )}
     </aside>

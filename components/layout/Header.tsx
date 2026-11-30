@@ -5,97 +5,97 @@ import { useAuth } from '@/hooks/useAuth';
 import { Breadcrumb } from './Breadcrumb';
 import { Avatar } from '@/components/ui/avatar';
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from '@/components/ui/dropdown';
-import { Menu, Moon, Sun, Bell, LogOut, UserCircle, Shield } from 'lucide-react';
+import { Menu, Moon, Sun, LogOut, UserCircle, Shield } from 'lucide-react';
 import Link from 'next/link';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { CommandSearch } from './CommandSearch';
 import { HeaderPunchWidget } from '@/components/attendance/HeaderPunchWidget';
+
+const iconButton =
+  'inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer';
 
 export function Header() {
   const { setMobileMenuOpen, theme, toggleTheme } = useUIStore();
   const { user, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 w-full items-center justify-between border-b border-slate-200/80 bg-white/80 px-4 md:px-6 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80">
-      {/* Left: Mobile hamburger & Breadcrumb */}
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-20 flex h-16 w-full shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 md:px-6">
+      {/* Left: mobile menu & breadcrumb */}
+      <div className="flex min-w-0 items-center gap-2">
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="md:hidden rounded-sm p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          className={`md:hidden ${iconButton}`}
         >
           <Menu className="size-5" />
-          <span className="sr-only">Toggle navigation</span>
+          <span className="sr-only">Open navigation</span>
         </button>
-        <div className="hidden sm:block">
+        <div className="hidden min-w-0 sm:block">
           <Breadcrumb />
         </div>
       </div>
 
-      {/* Middle: Universal Search Bar */}
-      <div className="flex items-center gap-2">
+      {/* Middle: search */}
+      <div className="flex items-center">
         <CommandSearch />
       </div>
 
-      {/* Right Action Icons & User Menu */}
-      <div className="flex items-center gap-2.5">
-        {/* Quick Punch Terminal Widget */}
+      {/* Right: actions & user menu */}
+      <div className="flex items-center gap-1.5 sm:gap-2">
         <HeaderPunchWidget />
-        {/* Theme Toggle */}
+
         <button
           type="button"
           onClick={toggleTheme}
-          title="Toggle Theme"
-          className="rounded-md p-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors cursor-pointer"
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          className={iconButton}
         >
-          {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          {theme === 'dark' ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
           <span className="sr-only">Toggle theme</span>
         </button>
 
-        {/* Live Notification Bell */}
         <NotificationBell />
 
-        <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-1" />
+        <div className="mx-1 hidden h-6 w-px bg-border sm:block" />
 
-        {/* User Profile Menu */}
         <Dropdown>
           <DropdownTrigger>
-            <div className="flex items-center gap-2.5 p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <div className="flex items-center gap-2.5 rounded-md p-1 transition-colors hover:bg-muted lg:pr-2">
               <Avatar
                 initials={user?.employeeName ? user.employeeName.slice(0, 2).toUpperCase() : 'AD'}
                 size="sm"
                 src={user?.photoUrl}
               />
               <div className="hidden text-left lg:block">
-                <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
+                <p className="max-w-40 truncate text-sm font-medium leading-tight text-foreground">
                   {user?.employeeName || user?.email || 'Super Admin'}
                 </p>
-                <p className="text-xs font-semibold text-slate-400 capitalize">
+                <p className="text-xs leading-tight text-muted-foreground capitalize">
                   {user?.role || 'admin'}
                 </p>
               </div>
             </div>
           </DropdownTrigger>
-          <DropdownMenu align="right" className="w-56">
-            <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800">
-              <p className="text-xs font-bold text-slate-900 dark:text-white">
+          <DropdownMenu align="right" className="w-60">
+            <div className="mb-1 border-b border-border px-3 pb-2.5 pt-1.5">
+              <p className="truncate text-sm font-semibold text-foreground">
                 {user?.employeeName || 'Super Admin'}
               </p>
-              <p className="text-xs text-slate-400 truncate">{user?.email || 'admin@selorax.test'}</p>
+              <p className="truncate text-xs text-muted-foreground">{user?.email || 'admin@selorax.test'}</p>
             </div>
-            <DropdownItem>
-              <Link href="/profile" className="flex items-center gap-2 size-full">
-                <UserCircle className="size-4" />
+            <DropdownItem className="rounded-sm">
+              <Link href="/profile" className="flex size-full items-center gap-2">
+                <UserCircle className="size-4 text-muted-foreground" />
                 <span>My Profile</span>
               </Link>
             </DropdownItem>
-            <DropdownItem>
-              <Link href="/profile/security" className="flex items-center gap-2 size-full">
-                <Shield className="size-4" />
+            <DropdownItem className="rounded-sm">
+              <Link href="/profile/security" className="flex size-full items-center gap-2">
+                <Shield className="size-4 text-muted-foreground" />
                 <span>Password & Sign-in</span>
               </Link>
             </DropdownItem>
-            <DropdownItem onClick={signOut} destructive>
+            <DropdownItem onClick={signOut} destructive className="rounded-sm">
               <LogOut className="size-4" />
               <span>Sign out</span>
             </DropdownItem>

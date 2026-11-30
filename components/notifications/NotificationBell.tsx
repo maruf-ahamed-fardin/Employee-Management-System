@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Bell, CheckCheck, Loader2, ExternalLink } from 'lucide-react';
+import { Bell, CheckCheck, Loader2 } from 'lucide-react';
 import { NotificationList, NotificationItem } from './NotificationList';
 import { toast } from 'sonner';
 
@@ -90,24 +90,25 @@ export function NotificationBell() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
-        className="relative size-10 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors cursor-pointer"
+        aria-expanded={open}
+        className="relative inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
       >
-        <Bell className="size-5" />
+        <Bell className="size-4.5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-sm bg-orange-500 px-1 text-xs leading-none font-bold text-white shadow-xs">
+          <span className="absolute -top-1 -right-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-orange-700 px-1 text-xs leading-none font-semibold text-white ring-2 ring-card dark:bg-orange-600">
             {badgeText}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-80 sm:w-96 rounded-md border border-border/80 bg-card shadow-lg overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
+        <div className="fixed inset-x-4 top-16 z-50 mt-1 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-4 py-3">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-sm text-foreground">Notifications</span>
+              <span className="text-sm font-semibold text-foreground">Notifications</span>
               {unreadCount > 0 && (
-                <span className="rounded-sm bg-orange-500/15 px-2 py-0.5 text-xs font-bold text-orange-500">
+                <span className="rounded-sm bg-orange-100 px-1.5 py-0.5 text-xs font-medium text-orange-800 dark:bg-orange-500/15 dark:text-orange-300">
                   {unreadCount} new
                 </span>
               )}
@@ -118,10 +119,10 @@ export function NotificationBell() {
                 type="button"
                 onClick={handleMarkAllRead}
                 disabled={markingAll}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-sm px-2 -mr-2 text-xs font-medium text-indigo-700 transition-colors hover:bg-muted dark:text-indigo-300 disabled:opacity-50 cursor-pointer"
               >
                 {markingAll ? (
-                  <Loader2 className="size-3 animate-spin" />
+                  <Loader2 className="size-3.5 animate-spin" />
                 ) : (
                   <CheckCheck className="size-3.5" />
                 )}
@@ -133,8 +134,8 @@ export function NotificationBell() {
           {/* List Content */}
           <div className="max-h-80 overflow-y-auto">
             {loading ? (
-              <div className="flex items-center justify-center p-8 text-xs text-muted-foreground gap-2">
-                <Loader2 className="size-4 animate-spin text-primary" />
+              <div className="flex items-center justify-center p-8 text-sm text-muted-foreground gap-2">
+                <Loader2 className="size-4 animate-spin" />
                 <span>Loading notifications...</span>
               </div>
             ) : (
@@ -147,13 +148,13 @@ export function NotificationBell() {
           </div>
 
           {/* Footer */}
-          <div className="border-t border-border/60 bg-muted/20 p-2 text-center">
+          <div className="border-t border-border p-1.5">
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="block py-1.5 text-xs font-bold text-primary hover:text-primary/80 transition-colors"
+              className="block rounded-sm py-2 text-center text-sm font-medium text-indigo-700 transition-colors hover:bg-muted dark:text-indigo-300"
             >
-              View All Notifications →
+              View all notifications
             </Link>
           </div>
         </div>

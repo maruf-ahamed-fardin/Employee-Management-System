@@ -6,7 +6,6 @@ import { getSession } from '@/lib/auth/session';
 import { prisma } from '@/lib/prisma';
 import { NotificationList } from '@/components/notifications/NotificationList';
 import { MarkAllReadButton } from '@/components/notifications/MarkAllReadButton';
-import { Bell, CheckCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Notifications - SeloraX EMS',
@@ -58,7 +57,7 @@ export default async function NotificationsPage({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-            Notifications Center
+            Notifications
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {unreadCount > 0
@@ -71,32 +70,30 @@ export default async function NotificationsPage({
       </div>
 
       {/* Tabs */}
-      <nav aria-label="Views" className="flex items-center gap-2">
+      <nav aria-label="Views" className="flex items-center gap-6 border-b border-border">
         <Link
           href="/notifications"
-          className={`px-4 py-2 rounded-md text-xs font-bold transition-all ${
+          aria-current={!isUnreadOnly ? 'page' : undefined}
+          className={`-mb-px inline-flex h-10 items-center border-b-2 text-sm transition-colors ${
             !isUnreadOnly
-              ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
-              : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
+              ? 'border-orange-500 font-semibold text-foreground'
+              : 'border-transparent font-medium text-muted-foreground hover:border-input hover:text-foreground'
           }`}
         >
-          All Notifications
+          All notifications
         </Link>
         <Link
           href="/notifications?unread=true"
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold transition-all ${
+          aria-current={isUnreadOnly ? 'page' : undefined}
+          className={`-mb-px inline-flex h-10 items-center gap-2 border-b-2 text-sm transition-colors ${
             isUnreadOnly
-              ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
-              : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
+              ? 'border-orange-500 font-semibold text-foreground'
+              : 'border-transparent font-medium text-muted-foreground hover:border-input hover:text-foreground'
           }`}
         >
-          <span>Unread Only</span>
+          <span>Unread</span>
           {unreadCount > 0 && (
-            <span
-              className={`rounded-sm px-1.5 py-0.2 text-xs font-bold ${
-                isUnreadOnly ? 'bg-white/20 text-white' : 'bg-orange-500 text-white'
-              }`}
-            >
+            <span className="rounded-sm bg-orange-100 px-1.5 py-0.5 text-xs font-semibold leading-none text-orange-800 dark:bg-orange-500/15 dark:text-orange-300">
               {unreadCount}
             </span>
           )}
@@ -104,7 +101,7 @@ export default async function NotificationsPage({
       </nav>
 
       {/* List Container */}
-      <section className="overflow-hidden rounded-md border border-border/80 bg-card shadow-xs">
+      <section className="overflow-hidden rounded-none border-y border-border bg-card shadow-xs -mx-4 sm:mx-0 sm:rounded-md sm:border-x">
         <NotificationList items={formattedItems} />
       </section>
     </div>

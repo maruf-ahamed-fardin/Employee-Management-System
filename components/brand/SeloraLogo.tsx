@@ -105,11 +105,11 @@ export function SeloraLogo({
             Selora
           </span>
           <div className="relative -ml-0.5 inline-flex items-center">
-            <SeloraIcon size={currentIconSize} className="drop-shadow-sm" />
+            <SeloraIcon size={currentIconSize} />
           </div>
         </div>
         {subtitle && (
-          <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-0.5">
+          <span className="mt-1 text-xs font-medium leading-none text-muted-foreground">
             {subtitle}
           </span>
         )}

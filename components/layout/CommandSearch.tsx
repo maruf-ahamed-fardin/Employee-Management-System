@@ -11,7 +11,6 @@ import {
   ArrowRight,
   Loader2,
   X,
-  Sparkles,
 } from 'lucide-react';
 import {
   Dialog,
@@ -109,9 +108,9 @@ export function CommandSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="hidden md:inline-flex items-center gap-2 h-9 w-60 lg:w-72 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 px-3 text-xs text-muted-foreground hover:bg-slate-100 hover:text-foreground dark:hover:bg-slate-800 transition-colors cursor-pointer"
+        className="hidden md:inline-flex items-center gap-2 h-9 w-60 lg:w-72 rounded-md border border-input bg-background px-3 text-sm text-muted-foreground shadow-xs transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
       >
-        <Search className="size-3.5 text-muted-foreground" />
+        <Search className="size-4" />
         <span className="truncate">Search people, teams...</span>
         <kbd className="ml-auto rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
           Ctrl K
@@ -123,9 +122,9 @@ export function CommandSearch() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search"
-        className="md:hidden size-10 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors cursor-pointer"
+        className="md:hidden size-9 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
       >
-        <Search className="size-5" />
+        <Search className="size-4.5" />
       </button>
 
       {/* Modal Dialog */}
@@ -140,8 +139,8 @@ export function CommandSearch() {
             Find colleagues, departments, job positions, and navigate pages
           </DialogDescription>
 
-          <div className="relative flex items-center border-b border-border/80 px-3 sm:px-4 py-2 sm:py-2.5 bg-background">
-            <Search className="size-4 text-primary shrink-0 mr-2.5" />
+          <div className="relative flex items-center border-b border-border px-3 sm:px-4 py-2 sm:py-2.5">
+            <Search className="size-4 text-muted-foreground shrink-0 mr-2.5" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -154,7 +153,7 @@ export function CommandSearch() {
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear query"
-                className="size-7 rounded-sm flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors mr-1 cursor-pointer"
+                className="size-8 rounded-sm flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors mr-1 cursor-pointer"
               >
                 <X className="size-3.5" />
               </button>
@@ -166,7 +165,7 @@ export function CommandSearch() {
                 setOpen(false);
                 setQuery('');
               }}
-              className="sm:hidden px-2 py-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors cursor-pointer"
+              className="sm:hidden h-8 px-2 rounded-sm text-sm font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -177,8 +176,9 @@ export function CommandSearch() {
                 setOpen(false);
                 setQuery('');
               }}
-              className="hidden sm:flex size-7 rounded-sm items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors cursor-pointer"
+              className="hidden sm:flex size-8 rounded-sm items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
               title="Close (Esc)"
+              aria-label="Close search"
             >
               <X className="size-4" />
             </button>
@@ -186,20 +186,20 @@ export function CommandSearch() {
 
           <div className="max-h-[380px] overflow-y-auto p-2 sm:p-3 space-y-4">
             {query.trim().length < 2 ? (
-              <div className="p-6 text-center text-xs text-muted-foreground">
-                <p className="font-semibold text-foreground">Quick Universal Search</p>
+              <div className="p-6 text-center text-sm text-muted-foreground">
+                <p className="font-medium text-foreground">Quick search</p>
                 <p className="mt-1 text-xs">
                   Type at least 2 characters to search across staff directory, departments, and system modules.
                 </p>
               </div>
             ) : loading ? (
-              <div className="flex items-center justify-center p-8 text-xs text-muted-foreground gap-2">
-                <Loader2 className="size-4 animate-spin text-primary" />
+              <div className="flex items-center justify-center p-8 text-sm text-muted-foreground gap-2">
+                <Loader2 className="size-4 animate-spin" />
                 <span>Searching SeloraX directory...</span>
               </div>
             ) : !hasAnyResults ? (
-              <div className="p-8 text-center text-xs text-muted-foreground">
-                <p className="font-semibold text-foreground">No matches found for &quot;{query}&quot;</p>
+              <div className="p-8 text-center text-sm text-muted-foreground">
+                <p className="font-medium text-foreground">No matches found for &quot;{query}&quot;</p>
                 <p className="mt-1 text-xs">
                   Try searching by employee name, ID (e.g. SX-001), or department name.
                 </p>
@@ -209,22 +209,22 @@ export function CommandSearch() {
                 {/* People Results */}
                 {results.employees.length > 0 && (
                   <div className="space-y-1">
-                    <p className="px-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                      Colleagues & Staff
+                    <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
+                      Colleagues & staff
                     </p>
                     {results.employees.map((e) => (
                       <button
                         key={e.id}
                         type="button"
                         onClick={() => handleSelect(`/team-profile/${e.id}`)}
-                        className="w-full flex items-center justify-between gap-3 p-2.5 rounded-md hover:bg-secondary/70 text-left transition-colors cursor-pointer group"
+                        className="w-full flex items-center justify-between gap-3 px-2 py-2 rounded-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none text-left transition-colors cursor-pointer group"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="size-8 rounded-md bg-accent text-accent-foreground font-bold text-xs flex items-center justify-center shrink-0">
+                          <span className="size-8 rounded-full bg-accent text-accent-foreground font-semibold text-xs flex items-center justify-center shrink-0">
                             {e.name.charAt(0)}
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                            <p className="text-sm font-medium text-foreground truncate">
                               {e.name}
                             </p>
                             <p className="text-xs text-muted-foreground truncate">
@@ -232,7 +232,7 @@ export function CommandSearch() {
                             </p>
                           </div>
                         </div>
-                        <span className="text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="hidden sm:inline text-xs font-medium text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
                           View Card →
                         </span>
                       </button>
@@ -242,8 +242,8 @@ export function CommandSearch() {
 
                 {/* Departments Results */}
                 {results.departments.length > 0 && (
-                  <div className="space-y-1 border-t border-border/60 pt-2">
-                    <p className="px-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <div className="space-y-1 border-t border-border pt-3">
+                    <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
                       Departments
                     </p>
                     {results.departments.map((d) => (
@@ -251,13 +251,13 @@ export function CommandSearch() {
                         key={d.id}
                         type="button"
                         onClick={() => handleSelect(`/departments/${d.id}`)}
-                        className="w-full flex items-center justify-between gap-3 p-2.5 rounded-md hover:bg-secondary/70 text-left transition-colors cursor-pointer group"
+                        className="w-full flex items-center justify-between gap-3 px-2 py-2 rounded-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none text-left transition-colors cursor-pointer group"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="size-8 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                          <span className="size-8 rounded-sm bg-muted text-muted-foreground flex items-center justify-center shrink-0">
                             <Building2 className="size-4" />
                           </span>
-                          <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                          <span className="text-sm font-medium text-foreground">
                             {d.name}
                           </span>
                         </div>
@@ -269,22 +269,22 @@ export function CommandSearch() {
 
                 {/* Positions Results */}
                 {results.positions.length > 0 && (
-                  <div className="space-y-1 border-t border-border/60 pt-2">
-                    <p className="px-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                      Job Positions
+                  <div className="space-y-1 border-t border-border pt-3">
+                    <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
+                      Job positions
                     </p>
                     {results.positions.map((p) => (
                       <button
                         key={p.id}
                         type="button"
                         onClick={() => handleSelect('/positions')}
-                        className="w-full flex items-center justify-between gap-3 p-2.5 rounded-md hover:bg-secondary/70 text-left transition-colors cursor-pointer group"
+                        className="w-full flex items-center justify-between gap-3 px-2 py-2 rounded-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none text-left transition-colors cursor-pointer group"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="size-8 rounded-md bg-secondary text-foreground flex items-center justify-center shrink-0">
-                            <Briefcase className="size-4 text-orange-500" />
+                          <span className="size-8 rounded-sm bg-muted text-muted-foreground flex items-center justify-center shrink-0">
+                            <Briefcase className="size-4" />
                           </span>
-                          <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                          <span className="text-sm font-medium text-foreground">
                             {p.title}
                           </span>
                         </div>
@@ -296,26 +296,26 @@ export function CommandSearch() {
 
                 {/* Navigation Results */}
                 {results.navigation.length > 0 && (
-                  <div className="space-y-1 border-t border-border/60 pt-2">
-                    <p className="px-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                      System Features & Pages
+                  <div className="space-y-1 border-t border-border pt-3">
+                    <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
+                      Pages
                     </p>
                     {results.navigation.map((nav, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => handleSelect(nav.href)}
-                        className="w-full flex items-center justify-between gap-3 p-2.5 rounded-md hover:bg-secondary/70 text-left transition-colors cursor-pointer group"
+                        className="w-full flex items-center justify-between gap-3 px-2 py-2 rounded-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none text-left transition-colors cursor-pointer group"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="size-8 rounded-md bg-accent text-accent-foreground flex items-center justify-center shrink-0">
-                            <Navigation className="size-4 text-primary" />
+                          <span className="size-8 rounded-sm bg-muted text-muted-foreground flex items-center justify-center shrink-0">
+                            <Navigation className="size-4" />
                           </span>
-                          <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                          <span className="text-sm font-medium text-foreground">
                             {nav.name}
                           </span>
                         </div>
-                        <ArrowRight className="size-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                        <ArrowRight className="size-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
                       </button>
                     ))}
                   </div>
@@ -324,11 +324,11 @@ export function CommandSearch() {
             )}
           </div>
 
-          <div className="border-t border-border/60 bg-muted/30 px-3.5 sm:px-4 py-2 flex items-center justify-between text-xs text-muted-foreground">
+          <div className="border-t border-border bg-muted/50 px-3.5 sm:px-4 py-2 flex items-center justify-between text-xs text-muted-foreground">
             {/* Desktop: Keyboard shortcut indicator */}
             <span className="hidden sm:inline-flex items-center gap-1.5">
               <span>Press</span>
-              <kbd className="font-mono text-xs px-1.5 py-0.5 rounded border border-border/70 bg-background shadow-xs font-semibold">
+              <kbd className="font-mono text-xs px-1.5 py-0.5 rounded-sm border border-border bg-card font-medium text-foreground">
                 Esc
               </kbd>
               <span>to close</span>
@@ -341,15 +341,12 @@ export function CommandSearch() {
                 setOpen(false);
                 setQuery('');
               }}
-              className="sm:hidden inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline cursor-pointer"
+              className="sm:hidden inline-flex items-center gap-1 text-xs font-medium text-foreground hover:underline cursor-pointer"
             >
               <span>Tap to close</span>
             </button>
 
-            <span className="flex items-center gap-1 text-xs">
-              <Sparkles className="size-3 text-orange-500" />
-              <span>SeloraX Quick Command</span>
-            </span>
+            <span className="text-xs">SeloraX quick search</span>
           </div>
         </DialogContent>
       </Dialog>

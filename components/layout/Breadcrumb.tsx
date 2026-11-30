@@ -11,12 +11,13 @@ export function Breadcrumb() {
   if (segments.length === 0) return null;
 
   return (
-    <nav className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
       <Link
         href="/dashboard"
-        className="flex items-center gap-1 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+        aria-label="Dashboard"
+        className="flex items-center rounded-sm transition-colors hover:text-foreground"
       >
-        <Home className="size-3.5" />
+        <Home className="size-4" />
       </Link>
       {segments.map((segment, index) => {
         const href = `/${segments.slice(0, index + 1).join('/')}`;
@@ -26,17 +27,14 @@ export function Breadcrumb() {
           .replace(/\b\w/g, (c) => c.toUpperCase());
 
         return (
-          <div key={href} className="flex items-center gap-1.5">
-            <ChevronRight className="size-3 text-slate-400" />
+          <div key={href} className="flex min-w-0 items-center gap-1.5">
+            <ChevronRight className="size-3.5 text-muted-foreground/70" aria-hidden />
             {isLast ? (
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+              <span aria-current="page" className="truncate font-medium text-foreground">
                 {formatted}
               </span>
             ) : (
-              <Link
-                href={href}
-                className="hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
-              >
+              <Link href={href} className="truncate transition-colors hover:text-foreground">
                 {formatted}
               </Link>
             )}
