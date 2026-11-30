@@ -184,11 +184,11 @@ export function SecurityForms() {
               <div>
                 <div className="flex items-center gap-2">
                   <p className="text-xs font-bold text-foreground">Current Active Session</p>
-                  <span className="rounded-sm bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="rounded-sm bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                     This Device
                   </span>
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   Web Browser · Windows 11 · Active now
                 </p>
               </div>
@@ -199,7 +199,7 @@ export function SecurityForms() {
         <div className="border-t border-border/60 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold text-foreground">Sign out of other devices</p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Revoke active logins on all other computers, tablets, or phones immediately.
             </p>
           </div>

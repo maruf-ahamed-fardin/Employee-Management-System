@@ -301,7 +301,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
           <div className="flex items-center gap-2">
             <span className="truncate text-sm font-semibold text-foreground">{doc.title}</span>
             {doc.isSensitive && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-brand-orange/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-orange-hover dark:text-brand-orange">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-brand-orange/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-brand-orange-hover dark:text-brand-orange">
                 <Lock className="size-2.5" />
                 Confidential
               </span>
@@ -339,14 +339,14 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               )}
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="text-[11px] font-semibold uppercase leading-4 tracking-wider text-muted-foreground">{label}</p>
+                <p className="text-xs font-semibold uppercase leading-4 tracking-wider text-muted-foreground">{label}</p>
                 <span className={cn('relative flex size-8 shrink-0 items-center justify-center rounded-sm', tone)}>
                   <Icon className="size-4" />
                   {alert && <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-current ring-2 ring-card" />}
                 </span>
               </div>
               <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{counts[key]}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
             </button>
           );
         })}
@@ -421,7 +421,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="border-b bg-muted/40">
-                  <tr className="text-left text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <tr className="text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     <th scope="col" className="px-6 py-3">Document</th>
                     {canManage && <th scope="col" className="px-6 py-3">Employee</th>}
                     <th scope="col" className="px-6 py-3">Type</th>

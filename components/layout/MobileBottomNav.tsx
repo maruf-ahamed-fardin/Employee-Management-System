@@ -132,7 +132,7 @@ export function MobileBottomNav() {
               {/* Label */}
               <span
                 className={cn(
-                  'text-[11px] mt-1 font-semibold tracking-tight transition-colors',
+                  'text-xs mt-1 font-semibold tracking-tight transition-colors',
                   isActive
                     ? item.activeLabelColor
                     : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200'

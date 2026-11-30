@@ -70,7 +70,7 @@ export function Header() {
                 <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
                   {user?.employeeName || user?.email || 'Super Admin'}
                 </p>
-                <p className="text-[11px] font-semibold text-slate-400 capitalize">
+                <p className="text-xs font-semibold text-slate-400 capitalize">
                   {user?.role || 'admin'}
                 </p>
               </div>
@@ -81,7 +81,7 @@ export function Header() {
               <p className="text-xs font-bold text-slate-900 dark:text-white">
                 {user?.employeeName || 'Super Admin'}
               </p>
-              <p className="text-[11px] text-slate-400 truncate">{user?.email || 'admin@selorax.test'}</p>
+              <p className="text-xs text-slate-400 truncate">{user?.email || 'admin@selorax.test'}</p>
             </div>
             <DropdownItem>
               <Link href="/profile" className="flex items-center gap-2 size-full">

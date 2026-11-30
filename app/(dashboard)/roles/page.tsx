@@ -59,7 +59,7 @@ export default async function RolesPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
           Roles & Access Permissions
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -83,7 +83,7 @@ export default async function RolesPage({
             >
               <span>{r.name}</span>
               <span
-                className={`rounded-sm px-2 py-0.5 text-[11px] font-mono ${
+                className={`rounded-sm px-2 py-0.5 text-xs font-mono ${
                   isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
                 }`}
               >

@@ -97,7 +97,7 @@ export default async function DepartmentDetailPage({
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {dept.name}
               </h1>
               <span className="rounded-sm bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-bold text-primary">
@@ -172,7 +172,7 @@ export default async function DepartmentDetailPage({
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Department Head
                   </p>
                   <Link
@@ -185,7 +185,7 @@ export default async function DepartmentDetailPage({
               </>
             ) : (
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   Department Head
                 </p>
                 <p className="text-xs font-semibold text-muted-foreground italic">Not assigned</p>
@@ -210,7 +210,7 @@ export default async function DepartmentDetailPage({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-[11px] font-bold tracking-wider">
+              <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-xs font-bold tracking-wider">
                 <tr>
                   <th className="py-3 pl-6 pr-4">Job Title</th>
                   <th className="py-3 px-4">Level</th>
@@ -274,7 +274,7 @@ export default async function DepartmentDetailPage({
                         >
                           {fullName}
                         </Link>
-                        <span className="rounded-sm bg-secondary px-2 py-0.2 font-mono text-[11px] text-muted-foreground">
+                        <span className="rounded-sm bg-secondary px-2 py-0.2 font-mono text-xs text-muted-foreground">
                           {emp.employeeCode}
                         </span>
                       </div>
@@ -285,7 +285,7 @@ export default async function DepartmentDetailPage({
                   <div className="flex items-center gap-4 text-xs text-muted-foreground shrink-0">
                     <div className="hidden md:flex flex-col items-end">
                       <span className="text-foreground">{emp.email}</span>
-                      <span className="text-[11px]">{emp.phone}</span>
+                      <span className="text-xs">{emp.phone}</span>
                     </div>
 
                     <Button asChild variant="outline" size="sm" className="h-8 text-xs font-semibold gap-1">

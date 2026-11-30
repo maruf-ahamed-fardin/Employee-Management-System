@@ -409,7 +409,7 @@ export function TasksKanbanClient({
 
     if (diffDays < 0) {
       return (
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-sm border border-rose-500/20">
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-sm border border-rose-500/20">
           <AlertTriangle className="size-3" />
           Overdue ({Math.abs(diffDays)}d)
         </span>
@@ -417,7 +417,7 @@ export function TasksKanbanClient({
     }
     if (diffDays === 0) {
       return (
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-sm border border-amber-500/20">
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-sm border border-amber-500/20">
           <Clock className="size-3" />
           Today
         </span>
@@ -441,7 +441,7 @@ export function TasksKanbanClient({
               <CheckSquare className="size-5" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 Tasks & Workload
               </h1>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -457,7 +457,7 @@ export function TasksKanbanClient({
           <div className="flex items-center rounded-md border border-border/70 bg-card/60 p-1 w-full sm:w-auto justify-between sm:justify-start">
             <button
               onClick={() => setViewMode('list')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-primary text-primary-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -468,7 +468,7 @@ export function TasksKanbanClient({
             </button>
             <button
               onClick={() => setViewMode('board')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'board'
                   ? 'bg-primary text-primary-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -479,7 +479,7 @@ export function TasksKanbanClient({
             </button>
             <button
               onClick={() => setViewMode('team')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'team'
                   ? 'bg-indigo-600 text-white shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -488,7 +488,7 @@ export function TasksKanbanClient({
               <Users className="size-3.5" />
               <span>Team</span>
               <span
-                className={`rounded-sm px-1.5 py-0.2 text-[11px] font-mono ${
+                className={`rounded-sm px-1.5 py-0.2 text-xs font-mono ${
                   viewMode === 'team'
                     ? 'bg-white/20 text-white'
                     : 'bg-muted text-muted-foreground'
@@ -572,7 +572,7 @@ export function TasksKanbanClient({
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`rounded-sm px-1.5 py-0.2 text-[11px] font-mono ${
+                  className={`rounded-sm px-1.5 py-0.2 text-xs font-mono ${
                     statusTab === tab.key
                       ? 'bg-white/20 text-white'
                       : 'bg-muted text-muted-foreground'
@@ -613,7 +613,7 @@ export function TasksKanbanClient({
               <select
                 value={selectedEmployeeId}
                 onChange={(e) => setSelectedEmployeeId(e.target.value)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 text-[11px] sm:text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer truncate"
+                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer truncate"
               >
                 <option value="ALL" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">All Team Members</option>
                 {employees.map((emp) => (
@@ -627,7 +627,7 @@ export function TasksKanbanClient({
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 text-[11px] sm:text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer truncate"
+                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer truncate"
               >
                 <option value="ALL" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">All Priorities</option>
                 <option value="URGENT" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">🔴 Urgent</option>
@@ -692,7 +692,7 @@ export function TasksKanbanClient({
                             {task.title}
                           </h3>
                           {task.category && (
-                            <span className="rounded-sm bg-secondary/80 px-2 py-0.5 text-[11px] font-mono text-muted-foreground">
+                            <span className="rounded-sm bg-secondary/80 px-2 py-0.5 text-xs font-mono text-muted-foreground">
                               #{task.category}
                             </span>
                           )}
@@ -717,7 +717,7 @@ export function TasksKanbanClient({
                               alt={task.assignedTo.firstName}
                             />
                           )}
-                          <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
+                          <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
                             {getInitials(task.assignedTo.firstName, task.assignedTo.lastName)}
                           </AvatarFallback>
                         </Avatar>
@@ -730,7 +730,7 @@ export function TasksKanbanClient({
 
                       {/* Priority Badge */}
                       <span
-                        className={`rounded-sm px-2.5 py-0.5 text-[11px] border shrink-0 ${priority.badge}`}
+                        className={`rounded-sm px-2.5 py-0.5 text-xs border shrink-0 ${priority.badge}`}
                       >
                         {priority.label}
                       </span>
@@ -833,12 +833,12 @@ export function TasksKanbanClient({
                         >
                           <div className="flex items-center justify-between gap-1 mb-2">
                             <span
-                              className={`rounded-sm px-2 py-0.5 text-[11px] border ${priority.badge}`}
+                              className={`rounded-sm px-2 py-0.5 text-xs border ${priority.badge}`}
                             >
                               {priority.label}
                             </span>
                             {task.category && (
-                              <span className="text-[11px] font-mono text-muted-foreground">
+                              <span className="text-xs font-mono text-muted-foreground">
                                 #{task.category}
                               </span>
                             )}
@@ -854,7 +854,7 @@ export function TasksKanbanClient({
                           </h4>
 
                           {task.description && (
-                            <p className="text-[11px] text-muted-foreground mt-1 line-clamp-2 leading-relaxed">
+                            <p className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-relaxed">
                               {task.description}
                             </p>
                           )}
@@ -871,14 +871,14 @@ export function TasksKanbanClient({
                                     alt={task.assignedTo.firstName}
                                   />
                                 )}
-                                <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
+                                <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
                                   {getInitials(
                                     task.assignedTo.firstName,
                                     task.assignedTo.lastName
                                   )}
                                 </AvatarFallback>
                               </Avatar>
-                              <span className="text-[11px] font-medium text-foreground truncate">
+                              <span className="text-xs font-medium text-foreground truncate">
                                 {task.assignedTo.firstName} {task.assignedTo.lastName}
                               </span>
                             </div>
@@ -886,7 +886,7 @@ export function TasksKanbanClient({
                             <select
                               value={task.status}
                               onChange={(e) => handleUpdateStatus(task.id, e.target.value)}
-                              className="text-[11px] font-semibold bg-secondary dark:bg-slate-800 rounded px-2 py-0.5 border border-border text-foreground dark:text-slate-100 cursor-pointer focus:outline-none"
+                              className="text-xs font-semibold bg-secondary dark:bg-slate-800 rounded px-2 py-0.5 border border-border text-foreground dark:text-slate-100 cursor-pointer focus:outline-none"
                             >
                               <option value="TODO" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium">To Do</option>
                               <option value="IN_PROGRESS" className="bg-white dark:bg-slate-900 text-orange-500 dark:text-orange-400 font-medium">In Progress</option>
@@ -911,9 +911,9 @@ export function TasksKanbanClient({
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-muted-foreground font-medium truncate">Total Workforce</p>
+                <p className="text-xs text-muted-foreground font-medium truncate">Total Workforce</p>
                 <h3 className="text-xl sm:text-2xl font-semibold text-foreground mt-0.5">{teamSummary.totalStaff}</h3>
-                <p className="text-[11px] sm:text-[11px] text-muted-foreground/80 mt-0.5 truncate">
+                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
                   {teamSummary.staffWithTasks} assigned tasks
                 </p>
               </div>
@@ -924,9 +924,9 @@ export function TasksKanbanClient({
 
             <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-muted-foreground font-medium truncate">Completion Rate</p>
+                <p className="text-xs text-muted-foreground font-medium truncate">Completion Rate</p>
                 <h3 className="text-xl sm:text-2xl font-semibold text-emerald-500 mt-0.5">{teamSummary.teamVelocity}%</h3>
-                <p className="text-[11px] sm:text-[11px] text-muted-foreground/80 mt-0.5 truncate">
+                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
                   {teamSummary.totalDoneTasks}/{teamSummary.totalAssignedTasks} tasks done
                 </p>
               </div>
@@ -937,11 +937,11 @@ export function TasksKanbanClient({
 
             <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-muted-foreground font-medium truncate">In-Flight Tasks</p>
+                <p className="text-xs text-muted-foreground font-medium truncate">In-Flight Tasks</p>
                 <h3 className="text-xl sm:text-2xl font-semibold text-orange-500 mt-0.5">
                   {teamSummary.totalAssignedTasks - teamSummary.totalDoneTasks}
                 </h3>
-                <p className="text-[11px] sm:text-[11px] text-muted-foreground/80 mt-0.5 truncate">
+                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
                   Active in-progress & todo
                 </p>
               </div>
@@ -952,11 +952,11 @@ export function TasksKanbanClient({
 
             <div className="p-3 sm:p-4 rounded-md sm:rounded-md border border-border/70 bg-card/50 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-muted-foreground font-medium truncate">Overdue / Blocked</p>
+                <p className="text-xs text-muted-foreground font-medium truncate">Overdue / Blocked</p>
                 <h3 className={`text-xl sm:text-2xl font-semibold mt-0.5 ${teamSummary.totalOverdueTasks > 0 ? 'text-rose-500' : 'text-slate-400'}`}>
                   {teamSummary.totalOverdueTasks}
                 </h3>
-                <p className="text-[11px] sm:text-[11px] text-muted-foreground/80 mt-0.5 truncate">
+                <p className="text-xs text-muted-foreground/80 mt-0.5 truncate">
                   {teamSummary.totalOverdueTasks > 0 ? 'Action required' : 'Deadlines on track'}
                 </p>
               </div>
@@ -995,7 +995,7 @@ export function TasksKanbanClient({
               <select
                 value={teamDeptFilter}
                 onChange={(e) => setTeamDeptFilter(e.target.value)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold focus:outline-none cursor-pointer truncate"
+                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-xs font-semibold focus:outline-none cursor-pointer truncate"
               >
                 <option value="ALL">All Depts</option>
                 {uniqueDepartments.map((dept) => (
@@ -1007,7 +1007,7 @@ export function TasksKanbanClient({
               <select
                 value={teamWorkloadFilter}
                 onChange={(e) => setTeamWorkloadFilter(e.target.value as any)}
-                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold focus:outline-none cursor-pointer truncate"
+                className="h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-xs font-semibold focus:outline-none cursor-pointer truncate"
               >
                 <option value="ALL">All Workloads</option>
                 <option value="ACTIVE">With Active Tasks</option>
@@ -1020,7 +1020,7 @@ export function TasksKanbanClient({
               <select
                 value={teamSortBy}
                 onChange={(e) => setTeamSortBy(e.target.value as any)}
-                className="col-span-2 sm:col-span-1 h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-[11px] sm:text-xs font-semibold focus:outline-none cursor-pointer truncate"
+                className="col-span-2 sm:col-span-1 h-9 rounded-md border border-border/70 bg-card dark:bg-slate-800 text-foreground dark:text-slate-100 px-2.5 sm:px-3 text-xs font-semibold focus:outline-none cursor-pointer truncate"
               >
                 <option value="assigned">Sort: Most Tasks</option>
                 <option value="completion">Sort: Highest %</option>
@@ -1080,10 +1080,10 @@ export function TasksKanbanClient({
                             {emp.positionTitle || 'Staff Member'}
                           </p>
                           <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                            <span className="font-mono text-[11px] px-1.5 py-0.2 rounded-sm bg-secondary text-muted-foreground font-semibold">
+                            <span className="font-mono text-xs px-1.5 py-0.2 rounded-sm bg-secondary text-muted-foreground font-semibold">
                               {emp.employeeCode}
                             </span>
-                            <span className="text-[11px] px-2 py-0.2 rounded-sm bg-primary/10 text-primary font-medium truncate max-w-[120px]">
+                            <span className="text-xs px-2 py-0.2 rounded-sm bg-primary/10 text-primary font-medium truncate max-w-[120px]">
                               {emp.departmentName || 'General'}
                             </span>
                           </div>
@@ -1091,7 +1091,7 @@ export function TasksKanbanClient({
                       </div>
 
                       {/* Workload Status Badge */}
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-[11px] font-bold border shrink-0 ${emp.loadStatus.badge}`}>
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-xs font-bold border shrink-0 ${emp.loadStatus.badge}`}>
                         <span className={`size-1.5 rounded-full ${emp.loadStatus.dot}`} />
                         {emp.loadStatus.label}
                       </span>
@@ -1116,19 +1116,19 @@ export function TasksKanbanClient({
                     {/* 4-Item Telemetry Matrix */}
                     <div className="grid grid-cols-4 gap-2 mt-4 p-3 rounded-md bg-secondary/30 border border-border/50 text-center">
                       <div>
-                        <span className="text-[11px] uppercase font-bold text-muted-foreground tracking-wider block">Assigned</span>
+                        <span className="text-xs uppercase font-bold text-muted-foreground tracking-wider block">Assigned</span>
                         <span className="text-base font-semibold text-foreground font-mono">{emp.totalAssigned}</span>
                       </div>
                       <div>
-                        <span className="text-[11px] uppercase font-bold text-emerald-500 tracking-wider block">Done</span>
+                        <span className="text-xs uppercase font-bold text-emerald-500 tracking-wider block">Done</span>
                         <span className="text-base font-semibold text-emerald-500 font-mono">{emp.completed}</span>
                       </div>
                       <div>
-                        <span className="text-[11px] uppercase font-bold text-amber-500 tracking-wider block">Pending</span>
+                        <span className="text-xs uppercase font-bold text-amber-500 tracking-wider block">Pending</span>
                         <span className="text-base font-semibold text-amber-500 font-mono">{emp.inProgress + emp.todo}</span>
                       </div>
                       <div>
-                        <span className={`text-[11px] uppercase font-bold tracking-wider block ${emp.overdue > 0 ? 'text-rose-500' : 'text-muted-foreground'}`}>Overdue</span>
+                        <span className={`text-xs uppercase font-bold tracking-wider block ${emp.overdue > 0 ? 'text-rose-500' : 'text-muted-foreground'}`}>Overdue</span>
                         <span className={`text-base font-semibold font-mono ${emp.overdue > 0 ? 'text-rose-500' : 'text-muted-foreground'}`}>{emp.overdue}</span>
                       </div>
                     </div>
@@ -1140,7 +1140,7 @@ export function TasksKanbanClient({
                           <button
                             type="button"
                             onClick={() => setExpandedEmpId(isExpanded ? null : emp.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-secondary hover:bg-secondary/80 text-[11px] sm:text-xs font-semibold text-foreground transition-all cursor-pointer whitespace-nowrap"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-secondary hover:bg-secondary/80 text-xs font-semibold text-foreground transition-all cursor-pointer whitespace-nowrap"
                           >
                             <span>Tasks ({emp.totalAssigned})</span>
                             {isExpanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
@@ -1152,7 +1152,7 @@ export function TasksKanbanClient({
                             setSelectedEmployeeId(emp.id);
                             setViewMode('list');
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-primary/10 text-[11px] sm:text-xs font-semibold text-primary transition-all cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md hover:bg-primary/10 text-xs font-semibold text-primary transition-all cursor-pointer whitespace-nowrap"
                           title="Open detailed list view filtered for this staff"
                         >
                           <span>Inspect in List</span>
@@ -1166,7 +1166,7 @@ export function TasksKanbanClient({
                           setAssigneeForNewTask(emp.id);
                           setCreateModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-indigo-800 hover:bg-indigo-900 text-[11px] sm:text-xs font-bold text-white transition-all cursor-pointer shadow-xs ml-auto sm:ml-0 whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-indigo-800 hover:bg-indigo-900 text-xs font-bold text-white transition-all cursor-pointer shadow-xs ml-auto sm:ml-0 whitespace-nowrap"
                       >
                         <Plus className="size-3.5 text-orange-500" />
                         <span>Assign</span>
@@ -1176,7 +1176,7 @@ export function TasksKanbanClient({
                     {/* Expanded Task Roster within Card */}
                     {isExpanded && emp.tasks.length > 0 && (
                       <div className="mt-4 pt-3 border-t border-border/60 space-y-2 animate-fadeIn">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground uppercase tracking-wider pb-1">
+                        <div className="flex items-center justify-between text-xs font-bold text-muted-foreground uppercase tracking-wider pb-1">
                           <span>Assigned Tasks</span>
                           <span>Status</span>
                         </div>
@@ -1214,13 +1214,13 @@ export function TasksKanbanClient({
                                 </div>
 
                                 <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                                  <span className={`text-[11px] px-1.5 py-0.2 rounded-sm font-bold border ${priority.badge}`}>
+                                  <span className={`text-xs px-1.5 py-0.2 rounded-sm font-bold border ${priority.badge}`}>
                                     {priority.label}
                                   </span>
                                   <select
                                     value={task.status}
                                     onChange={(e) => handleUpdateStatus(task.id, e.target.value)}
-                                    className="h-6 rounded-sm px-1 text-[11px] font-bold border border-border bg-card text-foreground cursor-pointer focus:outline-none"
+                                    className="h-6 rounded-sm px-1 text-xs font-bold border border-border bg-card text-foreground cursor-pointer focus:outline-none"
                                   >
                                     <option value="TODO">To Do</option>
                                     <option value="IN_PROGRESS">In Progress</option>
@@ -1288,7 +1288,7 @@ export function TasksKanbanClient({
                     {selectedTask.assignedTo.department?.name || 'Department'}
                   </p>
                 </div>
-                <span className="rounded-sm bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
+                <span className="rounded-sm bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
                   {selectedTask.assignedTo.employeeCode}
                 </span>
               </div>

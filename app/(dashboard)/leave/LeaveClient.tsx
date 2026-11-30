@@ -364,7 +364,7 @@ export function LeaveClient({
                             <p className="font-bold text-slate-900 dark:text-white text-xs">
                               {fullName || 'Staff Member'}
                             </p>
-                            <span className="font-mono text-[11px] text-slate-400">
+                            <span className="font-mono text-xs text-slate-400">
                               {req.employee?.employeeCode}
                             </span>
                           </div>
@@ -412,7 +412,7 @@ export function LeaveClient({
                               ? 'warning'
                               : 'destructive'
                           }
-                          className="font-bold text-[11px] px-2.5 py-0.5 rounded-sm"
+                          className="font-bold text-xs px-2.5 py-0.5 rounded-sm"
                         >
                           {req.status}
                         </Badge>
@@ -446,7 +446,7 @@ export function LeaveClient({
                               </Button>
                             </div>
                           ) : (
-                            <span className="text-[11px] font-medium text-slate-400 italic">
+                            <span className="text-xs font-medium text-slate-400 italic">
                               Reviewed
                             </span>
                           )}
@@ -491,7 +491,7 @@ export function LeaveClient({
                       <p className="font-bold text-xs text-slate-900 dark:text-white truncate">
                         {fullName || 'Staff Member'}
                       </p>
-                      <span className="text-[11px] text-slate-400 font-mono">
+                      <span className="text-xs text-slate-400 font-mono">
                         {req.employee?.employeeCode}
                       </span>
                     </div>
@@ -505,7 +505,7 @@ export function LeaveClient({
                         ? 'warning'
                         : 'destructive'
                     }
-                    className="shrink-0 text-[11px] font-bold px-2 py-0.5"
+                    className="shrink-0 text-xs font-bold px-2 py-0.5"
                   >
                     {req.status}
                   </Badge>
@@ -522,7 +522,7 @@ export function LeaveClient({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-[11px]">
+                  <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs">
                     <Calendar className="size-3 text-orange-500 shrink-0" />
                     <span>
                       {formatDate(req.startDate)} – {formatDate(req.endDate)}

@@ -254,7 +254,7 @@ export function HelpdeskClient({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               HR Helpdesk & Requests
             </h1>
             <span className="inline-flex items-center gap-1 rounded-sm bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
@@ -400,7 +400,7 @@ export function HelpdeskClient({
                       {ticket.description}
                     </p>
 
-                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground pt-0.5">
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground pt-0.5">
                       <span className="font-medium text-foreground">
                         {ticket.employee.firstName} {ticket.employee.lastName}
                       </span>
@@ -413,7 +413,7 @@ export function HelpdeskClient({
                 <div className="flex items-center gap-2.5 self-end md:self-center shrink-0">
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-[11px] font-semibold border',
+                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-semibold border',
                       sta.badge
                     )}
                   >
@@ -423,7 +423,7 @@ export function HelpdeskClient({
 
                   <span
                     className={cn(
-                      'px-2 py-0.5 rounded-sm text-[11px] font-semibold border',
+                      'px-2 py-0.5 rounded-sm text-xs font-semibold border',
                       pri.badge
                     )}
                   >
@@ -573,7 +573,7 @@ export function HelpdeskClient({
                 </span>
                 <span
                   className={cn(
-                    'px-2 py-0.5 rounded text-[11px] font-bold border',
+                    'px-2 py-0.5 rounded text-xs font-bold border',
                     (PRIORITY_MAP[selectedTicket.priority] || PRIORITY_MAP.MEDIUM).badge
                   )}
                 >
@@ -601,13 +601,13 @@ export function HelpdeskClient({
                     <p className="font-bold text-foreground">
                       {selectedTicket.employee.firstName} {selectedTicket.employee.lastName}
                     </p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {selectedTicket.employee.department?.name} · {selectedTicket.employee.employeeCode}
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] text-muted-foreground block">Submitted On</span>
+                  <span className="text-xs text-muted-foreground block">Submitted On</span>
                   <span className="font-semibold text-foreground">
                     {new Date(selectedTicket.createdAt).toLocaleDateString()}
                   </span>
@@ -683,7 +683,7 @@ export function HelpdeskClient({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] text-muted-foreground block">
+                  <label className="text-xs text-muted-foreground block">
                     Add/Edit Resolution Note (Visible to requester):
                   </label>
                   <div className="flex gap-2">

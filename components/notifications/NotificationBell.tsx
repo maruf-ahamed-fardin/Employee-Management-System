@@ -94,7 +94,7 @@ export function NotificationBell() {
       >
         <Bell className="size-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-sm bg-orange-500 px-1 text-[11px] leading-none font-bold text-white shadow-xs">
+          <span className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-sm bg-orange-500 px-1 text-xs leading-none font-bold text-white shadow-xs">
             {badgeText}
           </span>
         )}
@@ -107,7 +107,7 @@ export function NotificationBell() {
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm text-foreground">Notifications</span>
               {unreadCount > 0 && (
-                <span className="rounded-sm bg-orange-500/15 px-2 py-0.5 text-[11px] font-bold text-orange-500">
+                <span className="rounded-sm bg-orange-500/15 px-2 py-0.5 text-xs font-bold text-orange-500">
                   {unreadCount} new
                 </span>
               )}
@@ -118,7 +118,7 @@ export function NotificationBell() {
                 type="button"
                 onClick={handleMarkAllRead}
                 disabled={markingAll}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {markingAll ? (
                   <Loader2 className="size-3 animate-spin" />

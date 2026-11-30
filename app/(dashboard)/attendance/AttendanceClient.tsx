@@ -486,7 +486,7 @@ export function AttendanceClient({
                             <p className="font-bold text-slate-900 dark:text-white text-xs hover:text-orange-500 transition-colors">
                               {fullName || 'Staff Member'}
                             </p>
-                            <span className="font-mono text-[11px] text-slate-400">
+                            <span className="font-mono text-xs text-slate-400">
                               {item.employee?.employeeCode}
                             </span>
                           </div>
@@ -525,7 +525,7 @@ export function AttendanceClient({
                             <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
                               {formatDuration(workedMin)}
                             </span>
-                            <span className="text-[11px] text-slate-400 font-mono">
+                            <span className="text-xs text-slate-400 font-mono">
                               {shiftPercent}%
                             </span>
                           </div>
@@ -550,7 +550,7 @@ export function AttendanceClient({
                               ? 'default'
                               : 'destructive'
                           }
-                          className="font-bold text-[11px] px-2 py-0.5 rounded-sm"
+                          className="font-bold text-xs px-2 py-0.5 rounded-sm"
                         >
                           {item.status}
                         </Badge>
@@ -631,7 +631,7 @@ export function AttendanceClient({
                       <p className="font-bold text-xs text-slate-900 dark:text-white truncate">
                         {fullName || 'Staff Member'}
                       </p>
-                      <p className="text-[11px] text-slate-400 font-mono truncate">
+                      <p className="text-xs text-slate-400 font-mono truncate">
                         {item.employee?.employeeCode} · {item.employee?.department?.name || 'General'}
                       </p>
                     </div>
@@ -647,7 +647,7 @@ export function AttendanceClient({
                         ? 'default'
                         : 'destructive'
                     }
-                    className="shrink-0 text-[11px] font-bold px-2 py-0.5"
+                    className="shrink-0 text-xs font-bold px-2 py-0.5"
                   >
                     {item.status}
                   </Badge>
@@ -656,7 +656,7 @@ export function AttendanceClient({
                 {/* Timestamps Row */}
                 <div className="grid grid-cols-2 gap-2 p-2.5 rounded-md bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 text-center mb-3">
                   <div>
-                    <span className="text-[11px] font-bold uppercase text-slate-400 block">
+                    <span className="text-xs font-bold uppercase text-slate-400 block">
                       First In
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
@@ -664,7 +664,7 @@ export function AttendanceClient({
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold uppercase text-slate-400 block">
+                    <span className="text-xs font-bold uppercase text-slate-400 block">
                       Last Out
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
@@ -676,7 +676,7 @@ export function AttendanceClient({
                 {/* Shift Worked Progress Bar */}
                 <div className="space-y-1 mb-3">
                   <div className="flex items-baseline justify-between text-xs">
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                       Worked Time:
                     </span>
                     <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
@@ -708,7 +708,7 @@ export function AttendanceClient({
                     trigger={
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-orange-500 hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-orange-500 hover:underline cursor-pointer"
                       >
                         <Pencil className="size-3" />
                         <span>Edit Punch Log</span>

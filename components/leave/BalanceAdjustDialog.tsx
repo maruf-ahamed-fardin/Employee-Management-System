@@ -112,7 +112,7 @@ export function BalanceAdjustDialog({
                 onChange={(e) => setAdjustmentDays(e.target.value)}
                 required
               />
-              <p className="text-[11px] text-muted-foreground mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Enter a positive number to add quota (e.g. compensatory off), or negative to deduct.
               </p>
             </div>

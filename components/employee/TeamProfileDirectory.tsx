@@ -166,7 +166,7 @@ export function TeamProfileDirectory({
           </span>
           {hasFilters && <span>(matching current filters)</span>}
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <Sparkles className="size-3 text-orange-500" />
           <span>Interactive Digital Cards with NFC & vCard export</span>
         </div>

@@ -178,7 +178,7 @@ export function SubmitExpenseModal({
                 onChange={(e) => setReceiptName(e.target.value)}
                 className="text-xs flex-1 font-mono"
               />
-              <span className="text-[11px] text-muted-foreground bg-secondary px-2 py-2 rounded-sm shrink-0">
+              <span className="text-xs text-muted-foreground bg-secondary px-2 py-2 rounded-sm shrink-0">
                 PDF / JPG
               </span>
             </div>

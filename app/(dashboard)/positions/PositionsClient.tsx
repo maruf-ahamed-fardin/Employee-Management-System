@@ -369,7 +369,7 @@ export function PositionsClient({
           type="button"
           onClick={() => toggleSort(sortKey)}
           className={cn(
-            'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors hover:text-foreground',
+            'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-foreground',
             active ? 'text-foreground' : 'text-muted-foreground'
           )}
         >
@@ -467,7 +467,7 @@ export function PositionsClient({
               <Icon className="size-5" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
+              <p className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
               <p className="text-xl font-semibold tracking-tight text-foreground tabular-nums">{value}</p>
             </div>
           </div>
@@ -621,14 +621,14 @@ export function PositionsClient({
                 <thead className="border-b bg-muted/40">
                   <tr>
                     {SortHeader({ label: "Designation", sortKey: "title" })}
-                    <th scope="col" className="px-5 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <th scope="col" className="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Department
                     </th>
                     {SortHeader({ label: "Seniority", sortKey: "level" })}
                     {SortHeader({ label: "Base Salary", sortKey: "salary" })}
                     {SortHeader({ label: "Headcount", sortKey: "headcount" })}
                     {canManage && (
-                      <th scope="col" className="px-5 py-3 text-right text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <th scope="col" className="px-5 py-3 text-right text-xs font-bold uppercase tracking-wider text-muted-foreground">
                         Actions
                       </th>
                     )}
@@ -714,7 +714,7 @@ export function PositionsClient({
                 </div>
 
                 <div className="flex items-baseline justify-between border-t pt-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Base salary</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Base salary</span>
                   <span className="text-sm font-bold tabular-nums text-foreground">
                     {formatCurrency(salaryOf(pos))}
                     <span className="ml-1 text-xs font-normal text-muted-foreground">/ mo</span>
@@ -948,7 +948,7 @@ export function PositionsClient({
                           </p>
                         </div>
                         {emp.status !== 'ACTIVE' && (
-                          <span className="shrink-0 rounded-sm bg-muted px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          <span className="shrink-0 rounded-sm bg-muted px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                             {emp.status}
                           </span>
                         )}

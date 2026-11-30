@@ -130,7 +130,7 @@ export function RoleEditor({
             <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
               {moduleName.replaceAll('_', ' ')}
             </h3>
-            <span className="text-[11px] text-muted-foreground font-mono">
+            <span className="text-xs text-muted-foreground font-mono">
               {perms.length} actions
             </span>
           </div>
@@ -154,7 +154,7 @@ export function RoleEditor({
                         <span className="size-1.5 rounded-full bg-orange-500" title="Modified" />
                       )}
                     </p>
-                    <p className="font-mono text-[11px] text-muted-foreground">{p.key}</p>
+                    <p className="font-mono text-xs text-muted-foreground">{p.key}</p>
                   </div>
 
                   <div className="flex items-center gap-1 bg-secondary/60 p-1 rounded-md border border-border/60 shrink-0">

@@ -150,7 +150,7 @@ export function DashboardClientView({
                 {tab.badge && (
                   <span
                     className={cn(
-                      'hidden md:inline-flex items-center px-1.5 py-0.5 rounded-sm text-[11px] font-semibold',
+                      'hidden md:inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-semibold',
                       isActive
                         ? 'bg-orange-500 text-white'
                         : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
@@ -324,7 +324,7 @@ export function DashboardClientView({
                         {dept.name}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-sm text-[11px] font-mono font-bold border ${theme.badge}`}
+                        className={`px-2 py-0.5 rounded-sm text-xs font-mono font-bold border ${theme.badge}`}
                       >
                         {dept.code}
                       </span>

@@ -93,13 +93,13 @@ export function AssignAssetModal({
         <div className="p-3 rounded-md bg-slate-950/70 border border-slate-800 text-xs space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-white">{asset.name}</span>
-            <span className="font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded text-[11px]">
+            <span className="font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded text-xs">
               {asset.assetTag}
             </span>
           </div>
           {asset.model && <p className="text-slate-400">{asset.model}</p>}
           {asset.serialNumber && (
-            <p className="text-slate-500 font-mono text-[11px]">SN: {asset.serialNumber}</p>
+            <p className="text-slate-500 font-mono text-xs">SN: {asset.serialNumber}</p>
           )}
         </div>
 

@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { ConfirmHost } from '@/components/ui/confirm';
 import './globals.css';
 
-const inter = Inter({
+const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 });
@@ -60,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`dark ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${sans.variable} ${jetbrainsMono.variable}`}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -68,7 +69,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${inter.className} min-h-screen bg-background text-foreground antialiased selection:bg-orange-500/20 selection:text-orange-600 dark:selection:bg-orange-400/30 dark:selection:text-orange-400`}
+        className={`${sans.className} min-h-screen bg-background text-foreground antialiased selection:bg-orange-500/20 selection:text-orange-600 dark:selection:bg-orange-400/30 dark:selection:text-orange-400`}
       >
         {children}
         <ConfirmHost />

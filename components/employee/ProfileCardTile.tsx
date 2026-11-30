@@ -74,7 +74,7 @@ export function ProfileCardTile({
               className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:12px_12px]"
             />
             <div className="relative flex items-start justify-between px-4 pt-3 text-white">
-              <span className="text-[11px] font-bold tracking-[0.2em] uppercase opacity-90">
+              <span className="text-xs font-bold tracking-[0.2em] uppercase opacity-90">
                 SeloraX · Team
               </span>
 
@@ -83,7 +83,7 @@ export function ProfileCardTile({
                 type="button"
                 onClick={() => setIsFlipped(true)}
                 title="Flip to view QR code"
-                className="flex items-center gap-1 rounded-sm bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold ring-1 ring-white/20 hover:bg-white/25 transition-all cursor-pointer"
+                className="flex items-center gap-1 rounded-sm bg-white/15 px-2 py-0.5 font-mono text-xs font-semibold ring-1 ring-white/20 hover:bg-white/25 transition-all cursor-pointer"
               >
                 <QrIcon className="size-3 text-orange-500" />
                 <span>{person.employeeCode}</span>
@@ -118,13 +118,13 @@ export function ProfileCardTile({
             {/* Badges */}
             <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
               <span
-                className={`rounded-sm border px-2.5 py-0.5 text-[11px] font-semibold ${getDepartmentClass(
+                className={`rounded-sm border px-2.5 py-0.5 text-xs font-semibold ${getDepartmentClass(
                   person.department
                 )}`}
               >
                 {person.department}
               </span>
-              <span className="flex items-center gap-1 rounded-sm border border-border/80 bg-secondary/70 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+              <span className="flex items-center gap-1 rounded-sm border border-border/80 bg-secondary/70 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                 <MapPin className="size-3 text-primary/80" />
                 <span className="truncate max-w-[120px]">{person.workLocation}</span>
               </span>
@@ -195,7 +195,7 @@ export function ProfileCardTile({
                 <button
                   type="button"
                   onClick={() => setIsFlipped(true)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 >
                   <RotateCw className="size-3 text-orange-500" />
                   <span>Flip for QR</span>
@@ -247,11 +247,11 @@ export function ProfileCardTile({
             <p className="text-xs font-semibold text-slate-200 mt-0.5">
               {person.fullName}
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               {person.position} · {person.department}
             </p>
 
-            <p className="mt-3 text-[11px] text-slate-400 max-w-[200px] leading-tight">
+            <p className="mt-3 text-xs text-slate-400 max-w-[200px] leading-tight">
               Scan with phone camera to instantly save contact details into your address book.
             </p>
           </div>

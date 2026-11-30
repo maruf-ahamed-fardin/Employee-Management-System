@@ -109,7 +109,7 @@ export function SeloraLogo({
           </div>
         </div>
         {subtitle && (
-          <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-0.5">
+          <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-0.5">
             {subtitle}
           </span>
         )}

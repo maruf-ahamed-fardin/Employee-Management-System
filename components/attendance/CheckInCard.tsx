@@ -92,21 +92,21 @@ export function CheckInCard({
 
         <div className="flex items-center gap-6 text-center">
           <div>
-            <span className="text-[11px] font-bold text-slate-400 uppercase">First In</span>
+            <span className="text-xs font-bold text-slate-400 uppercase">First In</span>
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 font-mono">
               {formatTime(attendance?.firstInAt)}
             </p>
           </div>
           <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
           <div>
-            <span className="text-[11px] font-bold text-slate-400 uppercase">Last Out</span>
+            <span className="text-xs font-bold text-slate-400 uppercase">Last Out</span>
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 font-mono">
               {formatTime(attendance?.lastOutAt)}
             </p>
           </div>
           <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
           <div>
-            <span className="text-[11px] font-bold text-slate-400 uppercase">Worked</span>
+            <span className="text-xs font-bold text-slate-400 uppercase">Worked</span>
             <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 font-mono">
               {formatDuration(attendance?.workedMinutes || 0)}
             </p>

@@ -113,7 +113,7 @@ export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Pr
               <Sparkles className="size-3.5 text-orange-500" />
               Total Quota Balance
             </span>
-            <span className="px-2 py-0.5 rounded-sm text-[11px] font-mono font-bold bg-orange-500/20 text-orange-500 border border-orange-500/30">
+            <span className="px-2 py-0.5 rounded-sm text-xs font-mono font-bold bg-orange-500/20 text-orange-500 border border-orange-500/30">
               FY 2026
             </span>
           </div>
@@ -134,7 +134,7 @@ export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Pr
           </div>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-medium text-slate-300">
+        <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-medium text-slate-300">
           <span>Used: {totalUsed}d</span>
           {totalPending > 0 && (
             <span className="text-amber-400 font-bold">Pending: {totalPending}d</span>
@@ -213,7 +213,7 @@ export function LeaveBalanceCards({ balances, canManage = false, onRefresh }: Pr
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
               <span>Used: {b.used}d</span>
               {Boolean(b.pending) && (
                 <span className="text-amber-600 dark:text-amber-400 font-bold">

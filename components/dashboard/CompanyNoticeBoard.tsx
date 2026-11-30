@@ -352,22 +352,22 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2 flex-wrap">
                     {item.isPinned && (
-                      <span className="inline-flex items-center gap-1 rounded-sm bg-indigo-500/15 border border-indigo-500/20 px-2 py-0.5 text-[11px] font-bold text-indigo-500 dark:text-indigo-400">
+                      <span className="inline-flex items-center gap-1 rounded-sm bg-indigo-500/15 border border-indigo-500/20 px-2 py-0.5 text-xs font-bold text-indigo-500 dark:text-indigo-400">
                         <Pin className="size-3" />
                         PINNED
                       </span>
                     )}
-                    <span className="rounded-sm bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                    <span className="rounded-sm bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
                       #{item.category}
                     </span>
                     {item.priority === 'HIGH' && (
-                      <span className="rounded-sm bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                      <span className="rounded-sm bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 text-xs font-bold text-rose-600 dark:text-rose-400">
                         IMPORTANT
                       </span>
                     )}
                   </div>
 
-                  <span className="text-[11px] font-medium text-slate-400 whitespace-nowrap">
+                  <span className="text-xs font-medium text-slate-400 whitespace-nowrap">
                     {item.authorName}
                   </span>
                 </div>
@@ -424,13 +424,13 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
             {/* Highlight Next Holiday Card */}
             {nextHoliday && (
               <div className="rounded-md bg-indigo-900 text-white p-4 shadow-sm">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-orange-500">
+                <span className="text-xs font-bold uppercase tracking-wider text-orange-500">
                   Upcoming Public Holiday
                 </span>
                 <h3 className="text-base font-bold tracking-tight mt-1">{nextHoliday.name}</h3>
                 <div className="mt-3 flex items-center justify-between text-xs text-slate-200">
                   <span className="font-mono">{nextHoliday.date}</span>
-                  <span className="rounded-sm bg-white/20 px-2.5 py-0.5 font-semibold text-[11px]">
+                  <span className="rounded-sm bg-white/20 px-2.5 py-0.5 font-semibold text-xs">
                     {getDaysUntil(nextHoliday.date)}
                   </span>
                 </div>
@@ -454,7 +454,7 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                   >
                     {/* Date Chip */}
                     <div className="grid size-10 place-items-center rounded-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-center shrink-0">
-                      <span className="text-[11px] uppercase text-slate-400 leading-none">
+                      <span className="text-xs uppercase text-slate-400 leading-none">
                         {dateObj.month}
                       </span>
                       <span className="text-sm text-slate-900 dark:text-white leading-none mt-0.5">{dateObj.day}</span>
@@ -462,7 +462,7 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
 
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-slate-900 dark:text-white">{h.name}</p>
-                      <p className="text-[11px] text-slate-400">{dateObj.weekday} · Paid Corporate Leave</p>
+                      <p className="text-xs text-slate-400">{dateObj.weekday} · Paid Corporate Leave</p>
                     </div>
                   </div>
                 );
@@ -500,12 +500,12 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                         <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
                           <span>{item.name}</span>
                           {item.daysUntil === 0 && (
-                            <span className="px-1.5 py-0.2 rounded-sm text-[11px] font-semibold bg-rose-500 text-white animate-pulse">
+                            <span className="px-1.5 py-0.2 rounded-sm text-xs font-semibold bg-rose-500 text-white animate-pulse">
                               TODAY
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
                           <span>{isBday ? 'Birthday' : 'Work Milestone'}</span>
                           <span>•</span>
                           <span className="font-medium text-indigo-500 dark:text-indigo-400">
@@ -559,14 +559,14 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                         <span className="font-bold text-xs text-slate-900 dark:text-white">
                           {k.receiverFirstName} {k.receiverLastName}
                         </span>
-                        <span className="text-[11px] px-1.5 py-0.2 rounded-sm font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        <span className="text-xs px-1.5 py-0.2 rounded-sm font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                           {k.badge}
                         </span>
                       </div>
 
                       <button
                         onClick={() => handleLikeKudos(k.id)}
-                        className="flex items-center gap-1 text-[11px] text-rose-500 hover:text-rose-400 font-bold transition-transform cursor-pointer"
+                        className="flex items-center gap-1 text-xs text-rose-500 hover:text-rose-400 font-bold transition-transform cursor-pointer"
                       >
                         <Heart className="size-3.5 fill-rose-500" />
                         <span>{k.likesCount}</span>
@@ -577,7 +577,7 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                       "{k.message}"
                     </p>
 
-                    <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1">
+                    <div className="text-xs text-slate-400 flex items-center justify-between pt-1">
                       <span>From: {k.senderName}</span>
                       <span>{new Date(k.createdAt).toLocaleDateString()}</span>
                     </div>

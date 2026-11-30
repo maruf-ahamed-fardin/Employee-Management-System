@@ -169,7 +169,7 @@ export function DashboardHero({
           </div>
 
           {/* Heading */}
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white flex items-center gap-2.5">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white flex items-center gap-2.5">
             <span>{greeting}, {displayName}</span>
             <span className="inline-block animate-wave origin-bottom-right">👋</span>
           </h1>
@@ -196,7 +196,7 @@ export function DashboardHero({
                     }`}
                   />
                 </span>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                   {isCheckedIn
                     ? 'Active Workday'
                     : isCheckedOut
@@ -212,11 +212,11 @@ export function DashboardHero({
                   <span>{elapsed || '00:00:00'}</span>
                 </div>
               ) : isCheckedOut ? (
-                <span className="text-[11px] font-bold text-emerald-400 font-mono">
+                <span className="text-xs font-bold text-emerald-400 font-mono">
                   {formatDuration(attendance?.workedMinutes || 0)} Worked
                 </span>
               ) : (
-                <span className="text-[11px] text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   Shift: 09:00 – 17:00
                 </span>
               )}
@@ -272,7 +272,7 @@ export function DashboardHero({
                     <>
                       <LogIn className="size-4" />
                       <span>Check In Now</span>
-                      <span className="text-[11px] uppercase font-bold px-1.5 py-0.5 rounded bg-white/20 text-white ml-1">
+                      <span className="text-xs uppercase font-bold px-1.5 py-0.5 rounded bg-white/20 text-white ml-1">
                         Day Shift
                       </span>
                     </>
@@ -282,7 +282,7 @@ export function DashboardHero({
             </div>
 
             {/* Bottom info & link */}
-            <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-400 px-0.5">
+            <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400 px-0.5">
               <span>
                 {isCheckedIn
                   ? `Checked in at ${formatTime(attendance?.firstInAt)}`

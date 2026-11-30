@@ -255,8 +255,22 @@ body {
   font-family: var(--font-sans);
   background-color: var(--background);
   color: var(--foreground);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Figures line up in tables, stats and timestamps */
+table, .font-mono, [class*="tabular"] {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom scrollbar */
@@ -475,5 +489,14 @@ select option {
   .animate-confirm-backdrop,
   .animate-confirm-panel {
     animation: none;
+  }
+}
+
+/* Mobile: 16px form text so iOS Safari doesn't zoom on focus */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

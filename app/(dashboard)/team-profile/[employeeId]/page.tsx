@@ -121,7 +121,7 @@ export default async function TeamProfileCardPage({
           </div>
 
           {/* Name & Headline */}
-          <h1 className="mt-4 text-center text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="mt-4 text-center text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             {fullName}
           </h1>
 
@@ -161,7 +161,7 @@ export default async function TeamProfileCardPage({
                 >
                   {emp.email}
                 </a>
-                <span className="text-[11px] text-muted-foreground">Work Email</span>
+                <span className="text-xs text-muted-foreground">Work Email</span>
               </div>
               <SaveContactButton card={cardData} variant="copy" />
             </div>
@@ -179,7 +179,7 @@ export default async function TeamProfileCardPage({
                   >
                     {tp.businessPhone}
                   </a>
-                  <span className="text-[11px] text-muted-foreground">Business Line</span>
+                  <span className="text-xs text-muted-foreground">Business Line</span>
                 </div>
               </div>
             )}
@@ -197,7 +197,7 @@ export default async function TeamProfileCardPage({
                   >
                     {emp.phone}
                   </a>
-                  <span className="text-[11px] text-muted-foreground">Mobile Phone</span>
+                  <span className="text-xs text-muted-foreground">Mobile Phone</span>
                 </div>
               </div>
             )}
@@ -211,7 +211,7 @@ export default async function TeamProfileCardPage({
                 <span className="block truncate text-sm font-semibold text-foreground">
                   {emp.department?.name || 'General'}
                 </span>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {emp.manager
                     ? `Reports to ${emp.manager.firstName} ${emp.manager.lastName}`
                     : 'Department'}
@@ -228,7 +228,7 @@ export default async function TeamProfileCardPage({
                 <span className="block truncate text-sm font-semibold text-foreground">
                   {emp.workLocation || 'Dhaka, Bangladesh'}
                 </span>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Joined {emp.joiningDate}
                 </span>
               </div>

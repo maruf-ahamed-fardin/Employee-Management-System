@@ -97,7 +97,7 @@ export function EmployeeProfile({
               <Avatar initials={initials} src={employee.photoUrl} size="xl" className="border-4 border-white dark:border-slate-900 shadow-lg" />
               <div className="mb-2">
                 <div className="flex items-center gap-2 justify-center sm:justify-start">
-                  <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+                  <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
                     {fullName}
                   </h1>
                   <Badge variant={employee.status === 'ACTIVE' ? 'success' : 'secondary'}>
@@ -155,7 +155,7 @@ export function EmployeeProfile({
                   <Mail className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-slate-400 text-[11px] uppercase font-bold">Work Email</p>
+                  <p className="text-slate-400 text-xs uppercase font-bold">Work Email</p>
                   <a href={`mailto:${employee.email}`} className="font-semibold text-slate-800 dark:text-slate-200 truncate hover:text-primary transition-colors">
                     {employee.email}
                   </a>
@@ -167,7 +167,7 @@ export function EmployeeProfile({
                   <Phone className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-slate-400 text-[11px] uppercase font-bold">Personal Phone</p>
+                  <p className="text-slate-400 text-xs uppercase font-bold">Personal Phone</p>
                   <a href={`tel:${employee.phone}`} className="font-semibold text-slate-800 dark:text-slate-200 truncate hover:text-primary transition-colors">
                     {employee.phone}
                   </a>
@@ -180,7 +180,7 @@ export function EmployeeProfile({
                     <Phone className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-slate-400 text-[11px] uppercase font-bold">Direct / Business</p>
+                    <p className="text-slate-400 text-xs uppercase font-bold">Direct / Business</p>
                     <a href={`tel:${employee.businessPhone}`} className="font-semibold text-slate-800 dark:text-slate-200 truncate hover:text-primary transition-colors">
                       {employee.businessPhone}
                     </a>
@@ -193,7 +193,7 @@ export function EmployeeProfile({
                   <MapPin className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-slate-400 text-[11px] uppercase font-bold">Work Location</p>
+                  <p className="text-slate-400 text-xs uppercase font-bold">Work Location</p>
                   <p className="font-semibold text-slate-800 dark:text-slate-200 truncate">
                     {employee.workLocation || 'Dhaka HQ, Bangladesh'}
                   </p>
@@ -206,7 +206,7 @@ export function EmployeeProfile({
                     <Droplet className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-slate-400 text-[11px] uppercase font-bold">Blood Group</p>
+                    <p className="text-slate-400 text-xs uppercase font-bold">Blood Group</p>
                     <p className="font-semibold text-rose-600 dark:text-rose-400">
                       {employee.bloodGroup}
                     </p>
@@ -358,11 +358,11 @@ export function EmployeeProfile({
                             {task.title}
                           </p>
                           {task.description && (
-                            <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
+                            <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
                               {task.description}
                             </p>
                           )}
-                          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px]">
+                          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
                             <span className="rounded px-1.5 py-0.5 font-bold uppercase bg-primary/10 text-primary">
                               {task.priority}
                             </span>
@@ -419,16 +419,16 @@ export function EmployeeProfile({
                             {item.name}
                           </div>
                           {item.model && (
-                            <div className="text-[11px] text-slate-500 mt-0.5">
+                            <div className="text-xs text-slate-500 mt-0.5">
                               {item.model}
                             </div>
                           )}
                         </div>
-                        <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
+                        <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20 shrink-0">
                           {item.assetTag}
                         </span>
                       </div>
-                      <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+                      <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
                         <span className="font-mono">SN: {item.serialNumber || 'N/A'}</span>
                         <span className="font-semibold text-emerald-600 dark:text-emerald-400">{item.condition}</span>
                       </div>
@@ -476,7 +476,7 @@ export function EmployeeProfile({
                       <Link href={`/employees/${report.id}`} className="text-xs font-bold text-slate-900 dark:text-white truncate hover:underline block">
                         {report.firstName} {report.lastName}
                       </Link>
-                      <p className="text-[11px] text-slate-400 truncate">{report.position?.title || 'Associate'}</p>
+                      <p className="text-xs text-slate-400 truncate">{report.position?.title || 'Associate'}</p>
                     </div>
                   </div>
                 ))}

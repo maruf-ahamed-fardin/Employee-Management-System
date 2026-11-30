@@ -181,7 +181,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
       {/* Header with Navigation to Security */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             My Employee Profile
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -403,7 +403,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                   className="h-10 text-xs"
                   maxLength={140}
                 />
-                <span className="text-[11px] text-muted-foreground">Maximum 140 characters</span>
+                <span className="text-xs text-muted-foreground">Maximum 140 characters</span>
               </div>
 
               <div className="space-y-1.5">
@@ -426,7 +426,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                 />
                 <label htmlFor="showPersonalPhone" className="text-xs text-foreground cursor-pointer">
                   <span className="font-semibold block">Show personal phone number on card</span>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     If unchecked, only your work email and business line will be public on your card.
                   </span>
                 </label>
@@ -440,7 +440,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                     Public Social & Web Links
                   </h3>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     LinkedIn, GitHub, Portfolio, X/Twitter, or personal website.
                   </p>
                 </div>

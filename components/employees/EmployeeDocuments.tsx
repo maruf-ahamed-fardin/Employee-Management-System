@@ -77,12 +77,12 @@ export function EmployeeDocuments({
                     </span>
                     <div className="flex items-center gap-1.5">
                       {doc.isSensitive && (
-                        <Badge variant="destructive" className="text-[11px]">
+                        <Badge variant="destructive" className="text-xs">
                           <ShieldCheck className="size-2.5 mr-0.5" />
                           Confidential
                         </Badge>
                       )}
-                      <Badge variant="secondary" className="text-[11px]">
+                      <Badge variant="secondary" className="text-xs">
                         {doc.documentTypeRef?.name || doc.documentType}
                       </Badge>
                     </div>
@@ -91,11 +91,11 @@ export function EmployeeDocuments({
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white mt-3 line-clamp-1">
                     {doc.title}
                   </h3>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     Uploaded {formatDate(doc.createdAt)}
                   </p>
                   {doc.expiresAt && (
-                    <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1">
+                    <p className="text-xs text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1">
                       <AlertCircle className="size-3" />
                       Expires: {formatDate(doc.expiresAt)}
                     </p>

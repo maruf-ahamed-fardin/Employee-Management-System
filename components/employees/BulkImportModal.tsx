@@ -141,7 +141,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
             <div className="flex items-center justify-between p-3 rounded-md bg-slate-950/60 border border-slate-800 text-xs">
               <div className="space-y-0.5">
                 <p className="font-semibold text-white">Need a spreadsheet template?</p>
-                <p className="text-slate-400 text-[11px]">Download our standardized CSV format with sample data.</p>
+                <p className="text-slate-400 text-xs">Download our standardized CSV format with sample data.</p>
               </div>
               <Button
                 variant="outline"
@@ -180,7 +180,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
                   parseCsv(e.target.value);
                 }}
                 placeholder="Paste CSV rows here..."
-                className="w-full p-2.5 rounded-md bg-slate-950 border border-slate-800 text-white font-mono text-[11px] focus:outline-none focus:border-indigo-500"
+                className="w-full p-2.5 rounded-md bg-slate-950 border border-slate-800 text-white font-mono text-xs focus:outline-none focus:border-indigo-500"
               />
             </div>
 
@@ -194,7 +194,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
                   </span>
                 </div>
                 <div className="max-h-40 overflow-y-auto rounded-md border border-slate-800 bg-slate-950/80">
-                  <table className="w-full text-left text-[11px]">
+                  <table className="w-full text-left text-xs">
                     <thead className="bg-slate-900 border-b border-slate-800 text-slate-400">
                       <tr>
                         <th className="py-2 px-3">Code</th>

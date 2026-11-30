@@ -156,7 +156,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
               Employee Lifecycle & Clearances
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">
+          <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight mt-1">
             Onboarding & Offboarding Pipelines
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
@@ -327,7 +327,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                   <div>
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                       <span>{c.fullName}</span>
-                      <span className="font-mono text-[11px] text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded">
+                      <span className="font-mono text-xs text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded">
                         {c.employeeCode}
                       </span>
                     </h3>
@@ -347,7 +347,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                   >
                     {c.completionPercent}% Ready
                   </span>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     {c.completedTasks} of {c.totalTasks} done
                   </p>
                 </div>
@@ -400,7 +400,7 @@ export function OnboardingClient({ employees = [] }: { employees: any[] }) {
                           >
                             {task.title}
                           </p>
-                          <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+                          <div className="flex items-center gap-2 mt-1 text-xs text-slate-400">
                             <span className="px-1.5 py-0.2 rounded font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">
                               {task.category}
                             </span>

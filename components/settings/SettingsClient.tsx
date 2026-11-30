@@ -115,7 +115,7 @@ const TIMEZONES = [
 
 const cardClass = 'rounded-md border bg-card shadow-[var(--shadow-panel)]';
 const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
-const hintClass = 'mt-1.5 text-[11px] leading-snug text-muted-foreground';
+const hintClass = 'mt-1.5 text-xs leading-snug text-muted-foreground';
 const selectClass =
   'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
 
@@ -379,11 +379,11 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
           <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'var(--brand-gradient)' }} />
         </div>
         <div className="p-5 sm:p-7">
-          <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+          <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">
             <Settings2 className="size-3" />
             Administration
           </span>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Settings</h1>
+          <h1 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Settings</h1>
           <p className="mt-1 text-sm text-muted-foreground">Company profile, attendance policy, holidays and system administration.</p>
         </div>
       </div>
@@ -411,7 +411,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                     {label}
                     {dirty && <span className="size-1.5 rounded-full bg-amber-400" title="Unsaved changes" />}
                   </span>
-                  <span className={cn('hidden text-[11px] lg:block', active ? 'text-primary-foreground/75' : 'text-muted-foreground')}>{hint}</span>
+                  <span className={cn('hidden text-xs lg:block', active ? 'text-primary-foreground/75' : 'text-muted-foreground')}>{hint}</span>
                 </span>
               </button>
             );
@@ -567,7 +567,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
 
                 {/* What the policy means, in plain words */}
                 <div className="mt-6 rounded-md border border-primary/20 bg-primary/5 p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-blue">In practice</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">In practice</p>
                   <ul className="mt-2 space-y-1.5 text-sm text-foreground">
                     <li className="flex gap-2">
                       <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" />
@@ -658,7 +658,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                               past ? 'bg-muted text-muted-foreground' : 'bg-primary/10 text-brand-blue'
                             )}
                           >
-                            <span className="text-[11px] font-bold uppercase tracking-wider">{formatHoliday(h.date, { month: 'short' })}</span>
+                            <span className="text-xs font-bold uppercase tracking-wider">{formatHoliday(h.date, { month: 'short' })}</span>
                             <span className="text-lg font-semibold leading-none">{formatHoliday(h.date, { day: 'numeric' })}</span>
                           </div>
                           <div className="min-w-0 flex-1">
@@ -720,7 +720,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-bold tabular-nums text-foreground">{count}</p>
-                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{unit}</p>
+                        <p className="text-xs uppercase tracking-wider text-muted-foreground">{unit}</p>
                       </div>
                       <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-blue" />
                     </Link>
@@ -772,7 +772,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
               <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {systemFacts.map((fact) => (
                   <div key={fact.label} className="rounded-md border bg-background/40 p-4">
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{fact.label}</dt>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{fact.label}</dt>
                     <dd className="mt-1.5 truncate text-sm font-bold text-foreground">{fact.value}</dd>
                   </div>
                 ))}

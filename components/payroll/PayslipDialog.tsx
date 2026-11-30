@@ -69,7 +69,7 @@ export function PayslipDialog({
             </span>
             <div>
               <h2 className="text-sm font-bold text-foreground">Official Salary Payslip</h2>
-              <p className="text-[11px] text-muted-foreground">{monthStr} {record.year} · {payRefNumber}</p>
+              <p className="text-xs text-muted-foreground">{monthStr} {record.year} · {payRefNumber}</p>
             </div>
           </div>
 
@@ -114,52 +114,52 @@ export function PayslipDialog({
               <p className="text-xs text-slate-500 mt-1">
                 Dhaka HQ, Level 8, Gulshan Avenue, Dhaka-1212, Bangladesh
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-400">
                 corporate@selorax.com · +880-2-9870000 · Tax Reg: 8472-9102-SX
               </p>
             </div>
 
             <div className="sm:text-right">
-              <span className="inline-block rounded-sm bg-indigo-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+              <span className="inline-block rounded-sm bg-indigo-900 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                 Salary Disbursement Slip
               </span>
               <p className="mt-1 font-mono text-xs font-bold text-slate-700">{payRefNumber}</p>
-              <p className="text-[11px] text-slate-500">Pay Period: <span className="font-semibold text-slate-800">{monthStr} {record.year}</span></p>
+              <p className="text-xs text-slate-500">Pay Period: <span className="font-semibold text-slate-800">{monthStr} {record.year}</span></p>
             </div>
           </div>
 
           {/* Employee & Payment Summary Table */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-md bg-slate-50 border border-slate-200 text-xs">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Employee Name</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Employee Name</span>
               <p className="font-bold text-slate-900 mt-0.5">
                 {record.employee?.firstName} {record.employee?.lastName}
               </p>
             </div>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Employee ID</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Employee ID</span>
               <p className="font-mono font-bold text-slate-800 mt-0.5">
                 {record.employee?.employeeCode}
               </p>
             </div>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Department</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Department</span>
               <p className="font-semibold text-slate-800 mt-0.5">
                 {record.employee?.department?.name || 'Engineering'}
               </p>
             </div>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Designation</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Designation</span>
               <p className="font-semibold text-slate-800 mt-0.5">
                 {record.employee?.position?.title || 'Staff Specialist'}
               </p>
             </div>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Payment Status</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Payment Status</span>
               <p className="font-bold text-emerald-600 mt-0.5 flex items-center gap-1">
                 <CheckCircle className="size-3" />
                 {record.status || 'PAID'}
@@ -167,21 +167,21 @@ export function PayslipDialog({
             </div>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Disbursement Method</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Disbursement Method</span>
               <p className="font-medium text-slate-800 mt-0.5">
                 Direct Bank Transfer
               </p>
             </div>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Working Days</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Working Days</span>
               <p className="font-semibold text-slate-800 mt-0.5">
                 22 Days (Full Cycle)
               </p>
             </div>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Disbursement Date</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Disbursement Date</span>
               <p className="font-semibold text-slate-800 mt-0.5">
                 {formatDate(record.createdAt || new Date())}
               </p>
@@ -250,14 +250,14 @@ export function PayslipDialog({
           {/* Net Take Home Highlight */}
           <div className="rounded-md bg-indigo-900 text-white p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                 Net Take-Home Salary
               </span>
               <p className="text-2xl sm:text-3xl font-semibold text-orange-500 tracking-tight mt-0.5">
                 {formatCurrency(record.netSalary || netPay)}
               </p>
             </div>
-            <div className="text-left sm:text-right text-[11px] text-slate-300">
+            <div className="text-left sm:text-right text-xs text-slate-300">
               <p className="font-semibold text-white">Direct Credit to Bank</p>
               <p className="opacity-80">Reference: {payRefNumber}</p>
             </div>
@@ -279,7 +279,7 @@ export function PayslipDialog({
                   <ShieldCheck className="size-3.5 text-emerald-600" />
                   System Verified Payslip
                 </span>
-                <p className="text-[11px] text-slate-400 mt-0.5 max-w-[200px]">
+                <p className="text-xs text-slate-400 mt-0.5 max-w-[200px]">
                   Scan QR code with smartphone to verify digital authenticity on SeloraX server.
                 </p>
               </div>
@@ -289,12 +289,12 @@ export function PayslipDialog({
               <div className="h-10 border-b border-slate-400 w-44 mx-auto sm:ml-auto mb-1 flex items-end justify-center font-serif italic text-slate-700">
                 Fardin Ahamed
               </div>
-              <p className="font-bold text-slate-800 text-[11px]">Authorized HR & Finance Officer</p>
-              <p className="text-[11px] text-slate-400">SeloraX Technologies Ltd.</p>
+              <p className="font-bold text-slate-800 text-xs">Authorized HR & Finance Officer</p>
+              <p className="text-xs text-slate-400">SeloraX Technologies Ltd.</p>
             </div>
           </div>
 
-          <p className="text-[11px] text-center text-slate-400 pt-2 border-t border-slate-100">
+          <p className="text-xs text-center text-slate-400 pt-2 border-t border-slate-100">
             CONFIDENTIAL: This electronic document is private and confidential between the recipient and SeloraX Technologies Ltd.
           </p>
         </div>

@@ -34,7 +34,7 @@ export default async function DocumentTypesPage() {
               <span>Back to Employees</span>
             </Link>
           </nav>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             Document Classifications & Policies
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -55,7 +55,7 @@ export default async function DocumentTypesPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-[11px] font-bold tracking-wider">
+            <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-xs font-bold tracking-wider">
               <tr>
                 <th className="py-3.5 pl-6 pr-4">Type Name</th>
                 <th className="py-3.5 px-4">Code</th>

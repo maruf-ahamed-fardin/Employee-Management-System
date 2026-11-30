@@ -48,7 +48,7 @@ export function NotificationList({
       <div className="p-8 text-center text-xs text-muted-foreground">
         <Bell className="size-8 mx-auto mb-2 text-muted-foreground/50" />
         <p className="font-semibold text-foreground">You&apos;re all caught up</p>
-        <p className="text-[11px] mt-0.5">No notifications to display right now.</p>
+        <p className="text-xs mt-0.5">No notifications to display right now.</p>
       </div>
     );
   }
@@ -82,7 +82,7 @@ export function NotificationList({
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-bold text-foreground truncate">{item.title}</p>
-                <span className="text-[11px] text-muted-foreground shrink-0 font-medium">
+                <span className="text-xs text-muted-foreground shrink-0 font-medium">
                   {timeAgo(item.createdAt)}
                 </span>
               </div>
@@ -92,7 +92,7 @@ export function NotificationList({
               </p>
 
               {item.link && (
-                <div className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-primary">
+                <div className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-primary">
                   <span>View Details</span>
                   <ExternalLink className="size-3" />
                 </div>

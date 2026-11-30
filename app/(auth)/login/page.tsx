@@ -210,7 +210,7 @@ export default function LoginPage() {
             <ShieldAlert className="size-4 shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold">Firebase config missing</p>
-              <p className="text-[11px] opacity-90 mt-0.5">
+              <p className="text-xs opacity-90 mt-0.5">
                 Add your Firebase API keys to <code className="bg-amber-500/20 px-1 py-0.5 rounded">.env</code> to activate Google & Email verification sign-in.
               </p>
             </div>
@@ -271,7 +271,7 @@ export default function LoginPage() {
                   <CheckCircle2 className="size-4 shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
                   <div>
                     <p className="font-semibold">Verify your email address</p>
-                    <p className="text-[11px] opacity-90 mt-0.5">
+                    <p className="text-xs opacity-90 mt-0.5">
                       We sent a verification link to <span className="font-semibold text-foreground">{email}</span>. Click the link in your email, then return here to sign in.
                     </p>
                   </div>
@@ -281,13 +281,13 @@ export default function LoginPage() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="h-7 text-[11px]"
+                    className="h-7 text-xs"
                     onClick={handleResendVerification}
                   >
                     Resend link
                   </Button>
                   {verificationSent && (
-                    <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
+                    <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">
                       Link sent!
                     </span>
                   )}
@@ -334,7 +334,7 @@ export default function LoginPage() {
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t border-border" />
               </div>
-              <span className="relative bg-card px-2 text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+              <span className="relative bg-card px-2 text-xs uppercase tracking-wider text-muted-foreground font-semibold">
                 Or with work email
               </span>
             </div>
@@ -366,7 +366,7 @@ export default function LoginPage() {
                   {mode === 'signin' && (
                     <Link
                       href="/forgot-password"
-                      className="text-[11px] font-semibold text-primary hover:text-orange-500 dark:hover:text-orange-400 transition-colors hover:underline"
+                      className="text-xs font-semibold text-primary hover:text-orange-500 dark:hover:text-orange-400 transition-colors hover:underline"
                     >
                       Forgot password?
                     </Link>
@@ -403,7 +403,7 @@ export default function LoginPage() {
                       minLength={6}
                     />
                   </div>
-                  <div className="mt-2.5 p-2 rounded-sm bg-slate-50 dark:bg-slate-800/40 border border-border text-[11px] text-muted-foreground flex items-start gap-1.5">
+                  <div className="mt-2.5 p-2 rounded-sm bg-slate-50 dark:bg-slate-800/40 border border-border text-xs text-muted-foreground flex items-start gap-1.5">
                     <AlertCircle className="size-3.5 text-orange-500 shrink-0 mt-0.5" />
                     <span>
                       Self-service registration assigns the standard <strong>Employee</strong> role. Elevated permissions require an administrator.
@@ -427,7 +427,7 @@ export default function LoginPage() {
 
             {/* Quick Demo Logins for Testing */}
             <div className="pt-4 border-t border-border">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                 <Sparkles className="size-3 text-orange-500" />
                 <span>Quick Demo Accounts</span>
               </div>
@@ -438,7 +438,7 @@ export default function LoginPage() {
                   className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">Super Admin</p>
-                  <p className="text-[11px] text-muted-foreground">Full system control</p>
+                  <p className="text-xs text-muted-foreground">Full system control</p>
                 </button>
                 <button
                   type="button"
@@ -446,7 +446,7 @@ export default function LoginPage() {
                   className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">HR Admin</p>
-                  <p className="text-[11px] text-muted-foreground">Staff & payroll</p>
+                  <p className="text-xs text-muted-foreground">Staff & payroll</p>
                 </button>
                 <button
                   type="button"
@@ -454,7 +454,7 @@ export default function LoginPage() {
                   className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">Manager</p>
-                  <p className="text-[11px] text-muted-foreground">Team approvals</p>
+                  <p className="text-xs text-muted-foreground">Team approvals</p>
                 </button>
                 <button
                   type="button"
@@ -462,7 +462,7 @@ export default function LoginPage() {
                   className="p-2.5 rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors cursor-pointer"
                 >
                   <p className="font-bold text-slate-900 dark:text-white">Employee</p>
-                  <p className="text-[11px] text-muted-foreground">Self service & card</p>
+                  <p className="text-xs text-muted-foreground">Self service & card</p>
                 </button>
               </div>
             </div>

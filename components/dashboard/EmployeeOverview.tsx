@@ -191,7 +191,7 @@ export function EmployeeOverview({
                 <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
                   Recent Joiners
                 </h3>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[11px] font-semibold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-xs">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-xs font-semibold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-xs">
                   <span className="size-1.5 rounded-full bg-emerald-500" />
                   {employees.length} New
                 </span>
@@ -219,7 +219,7 @@ export function EmployeeOverview({
               type="button"
               onClick={() => setActiveDeptFilter('ALL')}
               className={cn(
-                'px-2.5 py-1 rounded-md text-[11px] font-bold tracking-tight whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0',
+                'px-2.5 py-1 rounded-md text-xs font-bold tracking-tight whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0',
                 activeDeptFilter === 'ALL'
                   ? 'bg-indigo-600 text-white shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800'
@@ -235,7 +235,7 @@ export function EmployeeOverview({
                   type="button"
                   onClick={() => setActiveDeptFilter(dept.name)}
                   className={cn(
-                    'px-2.5 py-1 rounded-md text-[11px] font-bold tracking-tight whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 truncate max-w-[130px]',
+                    'px-2.5 py-1 rounded-md text-xs font-bold tracking-tight whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 truncate max-w-[130px]',
                     isActive
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800'
@@ -298,13 +298,13 @@ export function EmployeeOverview({
                           {emp.firstName} {emp.lastName}
                         </p>
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                         {emp.position?.title || 'Team Member'}
                       </p>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span
                           className={cn(
-                            'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-sm border truncate max-w-[150px]',
+                            'text-xs font-semibold px-1.5 py-0.5 rounded-sm border truncate max-w-[150px]',
                             deptStyle.badgeBg
                           )}
                         >
@@ -316,7 +316,7 @@ export function EmployeeOverview({
 
                   {/* Right: Employee Code & Quick Actions */}
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="font-mono text-[11px] sm:text-[11px] font-bold px-2 py-1 rounded-md bg-slate-200/60 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-slate-700/60">
+                    <span className="font-mono text-xs font-bold px-2 py-1 rounded-md bg-slate-200/60 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-300/40 dark:border-slate-700/60">
                       {emp.employeeCode}
                     </span>
 
@@ -357,7 +357,7 @@ export function EmployeeOverview({
               <CheckCircle2 className="size-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
+              <p className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
                 Onboarding
               </p>
               <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
@@ -371,7 +371,7 @@ export function EmployeeOverview({
               <TrendingUp className="size-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
+              <p className="text-xs uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
                 Talent Growth
               </p>
               <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
@@ -384,7 +384,7 @@ export function EmployeeOverview({
         {/* Multi-Department Distribution Segmented Bar */}
         {deptBreakdown.length > 0 && (
           <div className="space-y-1.5 pt-0.5">
-            <div className="flex items-center justify-between text-[10.5px] font-bold text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
               <span className="flex items-center gap-1">
                 <Briefcase className="size-3 text-slate-400" />
                 Department Spread
@@ -405,12 +405,12 @@ export function EmployeeOverview({
             </div>
 
             {/* Department mini legend */}
-            <div className="flex items-center gap-3 flex-wrap text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
+            <div className="flex items-center gap-3 flex-wrap text-xs text-slate-500 dark:text-slate-400 pt-0.5">
               {deptBreakdown.map((dept) => (
                 <div key={dept.name} className="flex items-center gap-1.5 shrink-0">
                   <span className={cn('size-2 rounded-full shrink-0', dept.style.barColor)} />
                   <span className="font-semibold">{dept.name.split(' ')[0]}</span>
-                  <span className="font-mono text-slate-400 text-[11px]">({dept.count})</span>
+                  <span className="font-mono text-slate-400 text-xs">({dept.count})</span>
                 </div>
               ))}
             </div>

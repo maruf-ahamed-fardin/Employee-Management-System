@@ -182,7 +182,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
 
         {/* Workload Status Pill */}
         <span
-          className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-0.5 text-[11px] font-semibold ${workload.className}`}
+          className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-0.5 text-xs font-semibold ${workload.className}`}
         >
           <span className={`size-1.5 rounded-full ${workload.dot}`} />
           {workload.label}
@@ -210,7 +210,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
           <p className="truncate text-xs font-medium text-muted-foreground">
             {employee.position?.title || 'Staff Position'}
           </p>
-          <div className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
             <Building2 className="size-3 shrink-0" />
             <span className="truncate">{employee.department?.name || 'Department'}</span>
           </div>
@@ -219,7 +219,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
 
       {/* Visual Workload Capacity Gauge */}
       <div className="mt-3.5 pt-2.5 border-t border-border/50">
-        <div className="flex items-center justify-between text-[11px] mb-1.5">
+        <div className="flex items-center justify-between text-xs mb-1.5">
           <span className="text-muted-foreground font-medium">Workload Meter</span>
           <span className="font-mono font-bold text-foreground">{capacityPercent}% capacity</span>
         </div>
@@ -239,7 +239,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
             <span>Assigned Tasks ({localTasks.length})</span>
           </div>
           {completedCount > 0 && (
-            <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
               {completedCount} completed
             </span>
           )}
@@ -249,7 +249,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
         {localTasks.length === 0 ? (
           <div className="my-auto py-5 text-center">
             <p className="text-xs text-muted-foreground">No tasks currently assigned</p>
-            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
+            <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
               Ready for new assignments
             </p>
           </div>
@@ -292,7 +292,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
                       {task.title}
                     </p>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
                       <span
                         className={`rounded px-1.5 py-0.2 font-semibold uppercase border ${getPriorityBadge(
                           task.priority
@@ -320,7 +320,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
             })}
 
             {localTasks.length > 3 && (
-              <p className="text-[11px] text-center font-medium text-muted-foreground pt-1">
+              <p className="text-xs text-center font-medium text-muted-foreground pt-1">
                 + {localTasks.length - 3} more assigned tasks
               </p>
             )}

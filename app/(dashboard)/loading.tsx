@@ -24,7 +24,7 @@ export default function DashboardLoading() {
             <span className="relative flex h-2 w-2">
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span className="font-mono text-[11px] font-semibold tracking-wider uppercase text-emerald-400">
+            <span className="font-mono text-xs font-semibold tracking-wider uppercase text-emerald-400">
               Live Sync
             </span>
           </div>

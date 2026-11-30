@@ -69,7 +69,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
           return (
             <div key={sectionName} className="space-y-1">
               {!sidebarCollapsed ? (
-                <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400/90 dark:text-slate-500">
+                <div className="px-3 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400/90 dark:text-slate-500">
                   {sectionName}
                 </div>
               ) : (
@@ -105,7 +105,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
                     {!sidebarCollapsed && item.badge && (
                       <span
                         className={cn(
-                          'ml-auto rounded-sm px-2 py-0.5 text-[11px] font-bold',
+                          'ml-auto rounded-sm px-2 py-0.5 text-xs font-bold',
                           isActive
                             ? 'bg-white/20 text-white'
                             : 'bg-orange-500/15 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400'
@@ -129,7 +129,7 @@ export function Sidebar({ organizationName = 'SeloraX Enterprise' }: { organizat
             <Sparkles className="size-3.5 text-orange-500" />
             <span className="truncate">{organizationName}</span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             Workforce telemetry & active operations.
           </p>
         </div>

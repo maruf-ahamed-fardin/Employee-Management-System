@@ -56,7 +56,7 @@ export default async function UsersPage() {
               <UsersRound className="size-6 text-indigo-800 dark:text-orange-500" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-indigo-800 dark:text-white">
+              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-indigo-800 dark:text-white">
                 User Management & Access Control
               </h1>
               <p className="text-sm text-muted-foreground">

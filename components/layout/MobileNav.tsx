@@ -51,7 +51,7 @@ export function MobileNav() {
 
             return (
               <div key={sectionName} className="space-y-1">
-                <div className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                <div className="px-3 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   {sectionName}
                 </div>
 

@@ -57,7 +57,7 @@ export default async function NotificationsPage({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             Notifications Center
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -93,7 +93,7 @@ export default async function NotificationsPage({
           <span>Unread Only</span>
           {unreadCount > 0 && (
             <span
-              className={`rounded-sm px-1.5 py-0.2 text-[11px] font-bold ${
+              className={`rounded-sm px-1.5 py-0.2 text-xs font-bold ${
                 isUnreadOnly ? 'bg-white/20 text-white' : 'bg-orange-500 text-white'
               }`}
             >

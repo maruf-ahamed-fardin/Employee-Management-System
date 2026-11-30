@@ -199,7 +199,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               {level === 0 && (
                 <span
                   title="Leadership Executive"
-                  className="absolute -top-1 -right-1 size-4 rounded-full bg-orange-500 ring-2 ring-card flex items-center justify-center text-[11px] text-white font-bold"
+                  className="absolute -top-1 -right-1 size-4 rounded-full bg-orange-500 ring-2 ring-card flex items-center justify-center text-xs text-white font-bold"
                 >
                   ★
                 </span>
@@ -214,7 +214,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
                 >
                   {node.firstName} {node.lastName}
                 </Link>
-                <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground shrink-0">
+                <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground shrink-0">
                   {node.employeeCode}
                 </span>
               </div>
@@ -226,7 +226,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               <div className="mt-2.5 flex items-center justify-between gap-1.5">
                 <span
                   className={cn(
-                    'text-[11px] font-semibold px-2 py-0.5 rounded-sm border truncate',
+                    'text-xs font-semibold px-2 py-0.5 rounded-sm border truncate',
                     deptStyle.bg,
                     deptStyle.text,
                     deptStyle.border
@@ -252,7 +252,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
               type="button"
               onClick={() => toggleCollapse(node.id)}
               className={cn(
-                'absolute -bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[11px] font-bold shadow-md ring-1 transition-all cursor-pointer z-20',
+                'absolute -bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-xs font-bold shadow-md ring-1 transition-all cursor-pointer z-20',
                 isCollapsed
                   ? 'bg-orange-500 text-white ring-orange-500/50 hover:bg-orange-600'
                   : 'bg-card text-foreground ring-border hover:bg-accent'
@@ -307,7 +307,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               Organization Chart
             </h1>
             <span className="inline-flex items-center gap-1 rounded-sm bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
@@ -360,7 +360,7 @@ export function OrgChartClient({ employees }: { employees: OrgEmployee[] }) {
             >
               <ZoomOut className="size-3.5" />
             </Button>
-            <span className="font-mono text-[11px] font-bold px-1.5 text-muted-foreground">
+            <span className="font-mono text-xs font-bold px-1.5 text-muted-foreground">
               {Math.round(zoom * 100)}%
             </span>
             <Button

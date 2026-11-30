@@ -163,7 +163,7 @@ export function ExpensesClient({
             </span>
           </div>
           <p className="mt-2 text-2xl font-semibold text-foreground">{formatCurrency(summary.total)}</p>
-          <p className="mt-1 text-[11px] text-muted-foreground">{items.length} total claims submitted</p>
+          <p className="mt-1 text-xs text-muted-foreground">{items.length} total claims submitted</p>
         </div>
 
         {/* Pending Review */}
@@ -177,7 +177,7 @@ export function ExpensesClient({
           <p className="mt-2 text-2xl font-semibold text-amber-600 dark:text-amber-400">
             {formatCurrency(summary.pending)}
           </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">Awaiting manager / HR audit</p>
+          <p className="mt-1 text-xs text-muted-foreground">Awaiting manager / HR audit</p>
         </div>
 
         {/* Approved for Payout */}
@@ -191,7 +191,7 @@ export function ExpensesClient({
           <p className="mt-2 text-2xl font-semibold text-blue-600 dark:text-blue-400">
             {formatCurrency(summary.approved)}
           </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">Ready for monthly payroll disbursement</p>
+          <p className="mt-1 text-xs text-muted-foreground">Ready for monthly payroll disbursement</p>
         </div>
 
         {/* Reimbursed / Paid */}
@@ -205,7 +205,7 @@ export function ExpensesClient({
           <p className="mt-2 text-2xl font-semibold text-emerald-600 dark:text-emerald-400">
             {formatCurrency(summary.paid)}
           </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">Disbursed into employee accounts</p>
+          <p className="mt-1 text-xs text-muted-foreground">Disbursed into employee accounts</p>
         </div>
       </div>
 
@@ -286,7 +286,7 @@ export function ExpensesClient({
                     <TableCell>
                       <div className="flex items-center gap-2.5">
                         <Avatar className="size-8 ring-1 ring-border">
-                          <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
+                          <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
                             {initials}
                           </AvatarFallback>
                         </Avatar>
@@ -294,7 +294,7 @@ export function ExpensesClient({
                           <p className="font-bold text-foreground text-xs leading-tight">
                             {item.firstName} {item.lastName}
                           </p>
-                          <span className="font-mono text-[11px] text-muted-foreground">
+                          <span className="font-mono text-xs text-muted-foreground">
                             {item.employeeCode} · {item.departmentName || 'General'}
                           </span>
                         </div>
@@ -307,7 +307,7 @@ export function ExpensesClient({
                         <p className="font-semibold text-xs text-foreground truncate" title={item.title}>
                           {item.title}
                         </p>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                           <span>
                             {getCategoryEmoji(item.category)} {item.category}
                           </span>
@@ -323,7 +323,7 @@ export function ExpensesClient({
 
                     {/* Receipt */}
                     <TableCell>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-secondary px-2 py-1 rounded-sm">
+                      <span className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground bg-secondary px-2 py-1 rounded-sm">
                         <FileText className="size-3 text-primary" />
                         <span className="max-w-[120px] truncate">
                           {item.receiptName || 'receipt.pdf'}
@@ -334,7 +334,7 @@ export function ExpensesClient({
                     {/* Status */}
                     <TableCell>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-[11px] font-bold uppercase ${getStatusBadge(
+                        className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-bold uppercase ${getStatusBadge(
                           item.status
                         )}`}
                       >
@@ -390,14 +390,14 @@ export function ExpensesClient({
                           )}
 
                           {item.status === 'PAID' && (
-                            <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+                            <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                               <ShieldCheck className="size-3" />
                               Disbursed
                             </span>
                           )}
 
                           {item.status === 'REJECTED' && (
-                            <span className="text-[11px] font-semibold text-rose-500">Rejected</span>
+                            <span className="text-xs font-semibold text-rose-500">Rejected</span>
                           )}
                         </div>
                       </TableCell>

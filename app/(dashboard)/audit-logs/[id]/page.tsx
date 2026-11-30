@@ -208,14 +208,14 @@ export default async function AuditLogDetailPage({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-md border border-border/80 bg-card p-4 space-y-2">
           <p className="text-xs font-bold text-rose-600 dark:text-rose-400">Raw Before Snapshot</p>
-          <pre className="p-3 rounded-md bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
+          <pre className="p-3 rounded-md bg-muted/60 text-xs font-mono overflow-x-auto text-muted-foreground max-h-60">
             {JSON.stringify(beforeObj, null, 2) || '// null (creation event)'}
           </pre>
         </div>
 
         <div className="rounded-md border border-border/80 bg-card p-4 space-y-2">
           <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Raw After Snapshot</p>
-          <pre className="p-3 rounded-md bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
+          <pre className="p-3 rounded-md bg-muted/60 text-xs font-mono overflow-x-auto text-muted-foreground max-h-60">
             {JSON.stringify(afterObj, null, 2) || '// null (deletion event)'}
           </pre>
         </div>

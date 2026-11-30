@@ -157,7 +157,7 @@ function ColumnChart({ chart }: { chart: ReportTimeSeries }) {
       ) : (
         <div className="mt-5 flex gap-2 sm:gap-3">
           {/* Y axis */}
-          <div className="flex h-44 flex-col justify-between text-right text-[11px] tabular-nums text-muted-foreground sm:h-56" aria-hidden>
+          <div className="flex h-44 flex-col justify-between text-right text-xs tabular-nums text-muted-foreground sm:h-56" aria-hidden>
             {ticks.map((t) => (
               <span key={t} className="-my-2 leading-4">
                 {Number.isInteger(t) ? t : t.toFixed(1)}
@@ -260,7 +260,7 @@ function ColumnChart({ chart }: { chart: ReportTimeSeries }) {
                   {(index % labelEvery === 0 || active === index) && (
                     <span
                       className={cn(
-                        'absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px]',
+                        'absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xs',
                         active !== index && index % (labelEvery * 2) !== 0 && 'hidden sm:inline',
                         active === index ? 'z-10 bg-card px-1 font-semibold text-foreground' : 'text-muted-foreground',
                         active !== null && active !== index && Math.abs(active - index) < labelEvery && 'invisible'
@@ -421,14 +421,14 @@ function DataTable({ table }: { table: ReportData['table'] }) {
             <li key={`${current}-${i}`} className="p-4">
               <div className="flex items-start justify-between gap-3">
                 <p className="min-w-0 truncate text-sm font-semibold text-foreground">{row[table.columns[1].key]}</p>
-                <span className="shrink-0 rounded-sm bg-muted px-2 py-0.5 text-[11px] font-semibold tabular-nums text-muted-foreground">
+                <span className="shrink-0 rounded-sm bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
                   {row[table.columns[0].key]}
                 </span>
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
                 {table.columns.slice(2).map((c) => (
                   <div key={c.key} className="min-w-0">
-                    <dt className="truncate text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</dt>
+                    <dt className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</dt>
                     <dd className={cn('mt-0.5 truncate text-sm text-foreground', c.numeric && 'tabular-nums')}>{row[c.key]}</dd>
                   </div>
                 ))}
@@ -455,7 +455,7 @@ function DataTable({ table }: { table: ReportData['table'] }) {
                         type="button"
                         onClick={() => toggleSort(c.key, c.numeric)}
                         className={cn(
-                          'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors hover:text-foreground',
+                          'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-foreground',
                           active ? 'text-foreground' : 'text-muted-foreground'
                         )}
                       >
@@ -559,11 +559,11 @@ export function ReportsClient({
 
         <div className="flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">
               <Sparkles className="size-3" />
               Workforce analytics
             </span>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{report.title} report</h1>
+            <h1 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{report.title} report</h1>
             <p className="mt-1 text-sm text-muted-foreground">{report.description}</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
@@ -716,7 +716,7 @@ export function ReportsClient({
                 <div className="flex items-start justify-between gap-2">
                   <p
                     className={cn(
-                      'text-[11px] font-semibold uppercase leading-4 tracking-wider',
+                      'text-xs font-semibold uppercase leading-4 tracking-wider',
                       hero ? 'text-primary-foreground/80' : 'text-muted-foreground'
                     )}
                   >
@@ -733,7 +733,7 @@ export function ReportsClient({
                 </div>
                 <p className={cn('mt-3 font-semibold tracking-tight', hero ? 'text-4xl lg:text-3xl' : 'text-2xl sm:text-3xl')}>{kpi.value}</p>
                 {kpi.hint && (
-                  <p className={cn('mt-1.5 text-[11px] leading-snug', hero ? 'text-primary-foreground/80' : 'text-muted-foreground')}>
+                  <p className={cn('mt-1.5 text-xs leading-snug', hero ? 'text-primary-foreground/80' : 'text-muted-foreground')}>
                     {kpi.hint}
                   </p>
                 )}
@@ -755,7 +755,7 @@ export function ReportsClient({
         <DataTable key={`${report.type}-${filters.from}-${filters.to}-${filters.departmentId}`} table={report.table} />
 
         {report.notes.length > 0 && (
-          <ul className="space-y-1 px-1 text-[11px] leading-relaxed text-muted-foreground">
+          <ul className="space-y-1 px-1 text-xs leading-relaxed text-muted-foreground">
             {report.notes.map((note) => (
               <li key={note} className="flex gap-2">
                 <Info className="mt-0.5 size-3 shrink-0" />

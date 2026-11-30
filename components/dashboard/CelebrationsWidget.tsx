@@ -244,12 +244,12 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
                       <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
                         <span>{item.name}</span>
                         {item.daysUntil === 0 && (
-                          <span className="px-1.5 py-0.2 rounded-sm text-[11px] font-semibold bg-rose-500 text-white animate-pulse">
+                          <span className="px-1.5 py-0.2 rounded-sm text-xs font-semibold bg-rose-500 text-white animate-pulse">
                             TODAY
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                      <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
                         <span>{isBday ? 'Birthday' : 'Work Milestone'}</span>
                         <span>•</span>
                         <span className="font-medium text-indigo-500 dark:text-indigo-400">
@@ -290,17 +290,17 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
                     <span className="font-bold text-xs text-slate-900 dark:text-white">
                       {k.receiverFirstName} {k.receiverLastName}
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       {k.receiverCode}
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-sm font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <span className="text-xs px-2 py-0.5 rounded-sm font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                       {k.badge}
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleLikeKudos(k.id)}
-                    className="flex items-center gap-1 text-[11px] text-rose-500 hover:text-rose-400 font-bold transition-transform cursor-pointer"
+                    className="flex items-center gap-1 text-xs text-rose-500 hover:text-rose-400 font-bold transition-transform cursor-pointer"
                   >
                     <Heart className="size-3.5 fill-rose-500" />
                     <span>{k.likesCount}</span>
@@ -311,7 +311,7 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
                   "{k.message}"
                 </p>
 
-                <div className="text-[11px] text-slate-400 flex items-center justify-between">
+                <div className="text-xs text-slate-400 flex items-center justify-between">
                   <span>From: {k.senderName}</span>
                   <span>{new Date(k.createdAt).toLocaleDateString()}</span>
                 </div>

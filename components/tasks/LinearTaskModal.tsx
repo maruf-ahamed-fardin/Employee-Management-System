@@ -190,7 +190,7 @@ export function LinearTaskModal({
         {/* Linear Header Bar */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/8 text-xs">
           <div className="flex items-center gap-2 text-muted-foreground">
-            <span className="flex size-5 items-center justify-center rounded-sm bg-indigo-800/80 text-orange-500 text-[11px] font-semibold ring-1 ring-white/15">
+            <span className="flex size-5 items-center justify-center rounded-sm bg-indigo-800/80 text-orange-500 text-xs font-semibold ring-1 ring-white/15">
               SX
             </span>
             <span className="text-slate-400 font-medium">SeloraX</span>
@@ -202,7 +202,7 @@ export function LinearTaskModal({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-block text-[11px] font-mono text-slate-500 bg-white/5 px-2 py-0.5 rounded border border-white/5">
+            <span className="hidden sm:inline-block text-xs font-mono text-slate-500 bg-white/5 px-2 py-0.5 rounded border border-white/5">
               ⌘ + ↵ to create
             </span>
             <button
@@ -259,7 +259,7 @@ export function LinearTaskModal({
 
               {activeDropdown === 'status' && (
                 <div className="absolute left-0 top-full mt-1.5 w-44 rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-400">
                     Status
                   </div>
                   {STATUS_OPTIONS.map((opt) => (
@@ -323,7 +323,7 @@ export function LinearTaskModal({
 
               {activeDropdown === 'priority' && (
                 <div className="absolute left-0 top-full mt-1.5 w-44 rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-1 space-y-0.5 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-400">
                     Priority
                   </div>
                   {PRIORITY_OPTIONS.map((opt) => (
@@ -366,7 +366,7 @@ export function LinearTaskModal({
                       {selectedEmployee.photoUrl && (
                         <AvatarImage src={selectedEmployee.photoUrl} alt={selectedEmployee.firstName} />
                       )}
-                      <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
+                      <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
                         {getInitials(selectedEmployee.firstName, selectedEmployee.lastName)}
                       </AvatarFallback>
                     </Avatar>
@@ -412,7 +412,7 @@ export function LinearTaskModal({
                         <div className="flex items-center gap-2 min-w-0">
                           <Avatar className="size-5 shrink-0 ring-1 ring-white/15">
                             {emp.photoUrl && <AvatarImage src={emp.photoUrl} alt={emp.firstName} />}
-                            <AvatarFallback className="bg-indigo-800 text-orange-500 text-[11px] font-bold">
+                            <AvatarFallback className="bg-indigo-800 text-orange-500 text-xs font-bold">
                               {getInitials(emp.firstName, emp.lastName)}
                             </AvatarFallback>
                           </Avatar>
@@ -420,7 +420,7 @@ export function LinearTaskModal({
                             <p className="font-semibold truncate">
                               {emp.firstName} {emp.lastName}
                             </p>
-                            <p className="text-[11px] text-slate-400 truncate">
+                            <p className="text-xs text-slate-400 truncate">
                               {emp.departmentName || 'Staff'} · {emp.employeeCode}
                             </p>
                           </div>
@@ -453,7 +453,7 @@ export function LinearTaskModal({
 
               {activeDropdown === 'date' && (
                 <div className="absolute left-0 top-full mt-1.5 w-52 max-w-[calc(100vw-3.5rem)] rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-2.5 space-y-2 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     Set Due Date
                   </div>
                   <input
@@ -472,7 +472,7 @@ export function LinearTaskModal({
                         setDueDate('');
                         setActiveDropdown(null);
                       }}
-                      className="w-full text-center text-[11px] text-rose-400 hover:underline pt-1"
+                      className="w-full text-center text-xs text-rose-400 hover:underline pt-1"
                     >
                       Clear deadline
                     </button>
@@ -499,7 +499,7 @@ export function LinearTaskModal({
 
               {activeDropdown === 'category' && (
                 <div className="absolute left-0 top-full mt-1.5 w-48 max-w-[calc(100vw-3.5rem)] rounded-md border border-white/15 bg-slate-800 shadow-lg z-50 p-2 space-y-1.5 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     Category Tag
                   </div>
                   <input
@@ -518,7 +518,7 @@ export function LinearTaskModal({
                           setCategory(cat);
                           setActiveDropdown(null);
                         }}
-                        className={`text-[11px] font-mono px-2 py-0.5 rounded-sm transition-colors ${
+                        className={`text-xs font-mono px-2 py-0.5 rounded-sm transition-colors ${
                           category === cat ? 'bg-primary text-white' : 'bg-white/5 hover:bg-white/10 text-slate-300'
                         }`}
                       >
@@ -562,7 +562,7 @@ export function LinearTaskModal({
               className="flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold bg-indigo-800 hover:bg-indigo-900 text-white shadow-lg ring-1 ring-white/15 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               <span>{isSubmitting ? 'Creating...' : 'Create Task'}</span>
-              <kbd className="hidden sm:inline-block rounded bg-white/20 px-1.5 py-0.2 text-[11px] font-mono text-white/90">
+              <kbd className="hidden sm:inline-block rounded bg-white/20 px-1.5 py-0.2 text-xs font-mono text-white/90">
                 ↵
               </kbd>
             </button>

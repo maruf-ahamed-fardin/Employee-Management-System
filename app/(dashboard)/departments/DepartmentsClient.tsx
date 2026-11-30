@@ -90,7 +90,7 @@ export function DepartmentsClient({ initialDepartments = [] }: { initialDepartme
                     <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">
                       {dept.head.firstName} {dept.head.lastName}
                     </p>
-                    <p className="text-[11px] text-slate-400 truncate">
+                    <p className="text-xs text-slate-400 truncate">
                       Head · {dept.head.position?.title || 'Manager'}
                     </p>
                   </div>

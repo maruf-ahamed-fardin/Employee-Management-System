@@ -83,7 +83,7 @@ export function HeaderPunchWidget() {
         <button
           onClick={() => punch('CHECK_OUT')}
           disabled={isPunching}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 font-sans font-bold text-[11px] transition-all cursor-pointer border border-rose-500/30"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 font-sans font-bold text-xs transition-all cursor-pointer border border-rose-500/30"
           title="Click to Check Out"
         >
           <LogOut className={`size-3 ${isPunching ? 'animate-spin' : ''}`} />

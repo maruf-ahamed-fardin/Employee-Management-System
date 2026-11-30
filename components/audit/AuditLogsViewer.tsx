@@ -164,7 +164,7 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
                           {log.action}
                         </span>
                         <span
-                          className={`rounded-sm border px-2 py-0.2 text-[11px] font-semibold ${badgeClass}`}
+                          className={`rounded-sm border px-2 py-0.2 text-xs font-semibold ${badgeClass}`}
                         >
                           {log.entityType}
                         </span>
@@ -176,7 +176,7 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
                           <time>{formatDate(log.createdAt)}</time>
                         </span>
                         {log.ip && (
-                          <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                          <span className="inline-flex items-center gap-1 font-mono text-xs">
                             <Globe className="size-3 text-muted-foreground" />
                             {log.ip}
                           </span>
@@ -186,7 +186,7 @@ export function AuditLogsViewer({ initialLogs }: { initialLogs: AuditItem[] }) {
                             <Layers className="size-3" />
                             {log.changedFields.length}{' '}
                             {log.changedFields.length === 1 ? 'field modified' : 'fields modified'}:{' '}
-                            <span className="font-mono text-[11px] underline">
+                            <span className="font-mono text-xs underline">
                               {log.changedFields.slice(0, 3).join(', ')}
                               {log.changedFields.length > 3 ? '...' : ''}
                             </span>

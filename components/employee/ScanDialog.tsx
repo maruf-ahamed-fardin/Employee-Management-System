@@ -86,7 +86,7 @@ export function ScanDialog({
                 <ScanLine className="size-6 text-orange-500" />
               </div>
               <p className="text-xs font-medium text-foreground">Have a physical NFC card or badge?</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Tap your phone to read the NFC tag, or point your phone camera at the QR code.
               </p>
             </div>

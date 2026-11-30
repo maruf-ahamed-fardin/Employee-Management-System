@@ -38,7 +38,7 @@ export default async function EditEmployeePage({
           <ArrowLeft className="size-4" />
         </Link>
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Edit Employee: {employee.firstName} {employee.lastName}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">

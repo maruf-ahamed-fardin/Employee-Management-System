@@ -217,7 +217,7 @@ export function PayrollClient({
                           <p className="font-bold text-slate-900 dark:text-white text-xs">
                             {fullName || 'Staff Member'}
                           </p>
-                          <p className="font-mono text-[11px] text-slate-400">
+                          <p className="font-mono text-xs text-slate-400">
                             {r.employee?.employeeCode}
                           </p>
                         </div>

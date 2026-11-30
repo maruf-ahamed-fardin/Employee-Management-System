@@ -50,7 +50,7 @@ export default async function ExpensesPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
           Expense Claims & Reimbursements
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">

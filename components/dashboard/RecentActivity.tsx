@@ -56,9 +56,9 @@ export function RecentActivity() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-slate-900 dark:text-white">{act.title}</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{act.detail}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{act.detail}</p>
               </div>
-              <span className="text-[11px] text-slate-400 font-medium whitespace-nowrap shrink-0">
+              <span className="text-xs text-slate-400 font-medium whitespace-nowrap shrink-0">
                 {act.time}
               </span>
             </div>

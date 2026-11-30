@@ -45,11 +45,11 @@ export default async function DocumentsPage() {
 
         <div className="flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">
               <FolderLock className="size-3" />
               Secure vault
             </span>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {canManage ? 'Document Repository' : 'My Documents'}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">

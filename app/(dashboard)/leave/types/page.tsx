@@ -34,7 +34,7 @@ export default async function LeaveTypesPage() {
               <span>Back to Leave Dashboard</span>
             </Link>
           </nav>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             Leave Policies & Entitlements
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -59,7 +59,7 @@ export default async function LeaveTypesPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-[11px] font-bold tracking-wider">
+            <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-xs font-bold tracking-wider">
               <tr>
                 <th className="py-3.5 pl-6 pr-4">Leave Category</th>
                 <th className="py-3.5 px-4">Code</th>
@@ -75,7 +75,7 @@ export default async function LeaveTypesPage() {
                 <tr key={type.id} className="hover:bg-muted/30 transition-colors">
                   <td className="py-4 pl-6 pr-4">
                     <p className="font-bold text-sm text-foreground">{type.name}</p>
-                    <p className="text-[11px] text-muted-foreground">Default allocation for all full-time staff</p>
+                    <p className="text-xs text-muted-foreground">Default allocation for all full-time staff</p>
                   </td>
                   <td className="py-4 px-4 font-mono font-bold text-primary">{type.code}</td>
                   <td className="py-4 px-4 font-bold text-foreground tabular">
@@ -83,7 +83,7 @@ export default async function LeaveTypesPage() {
                   </td>
                   <td className="py-4 px-4">
                     <span
-                      className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-0.5 text-[11px] font-semibold ${
+                      className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-0.5 text-xs font-semibold ${
                         type.isPaid
                           ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                           : 'bg-muted text-muted-foreground'

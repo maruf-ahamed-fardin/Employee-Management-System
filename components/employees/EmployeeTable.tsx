@@ -96,7 +96,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                         <p className="text-xs font-medium text-foreground truncate" title={topTask.title}>
                           {topTask.title}
                         </p>
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {activeTasks.length} active {activeTasks.length === 1 ? 'task' : 'tasks'}
                         </span>
                       </div>
@@ -106,7 +106,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                   </TableCell>
                   <TableCell>
                     <div className="w-28 space-y-1">
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span
                           className={`font-semibold ${
                             activeTasks.length === 0

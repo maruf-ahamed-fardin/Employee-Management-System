@@ -101,7 +101,7 @@ export function LeaveRequestsClient({
         >
           <span>Waiting for You</span>
           {waitingCount > 0 && (
-            <span className="rounded-sm bg-orange-500 text-white px-2 py-0.2 text-[11px] font-bold">
+            <span className="rounded-sm bg-orange-500 text-white px-2 py-0.2 text-xs font-bold">
               {waitingCount}
             </span>
           )}

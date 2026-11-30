@@ -547,7 +547,7 @@ export function LivePunchTerminal({
             />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 mt-2 px-1 font-mono">
+          <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 mt-2 px-1 font-mono">
             <span>{currentShiftConfig.timeRange.split('–')[0]?.trim()} Start</span>
             <span>8h Target</span>
             <span>{currentShiftConfig.timeRange.split('–')[1]?.trim()} End</span>
@@ -558,7 +558,7 @@ export function LivePunchTerminal({
         <div className="flex flex-col sm:flex-row xl:flex-col items-center justify-between gap-4">
           <div className="flex items-center justify-around w-full gap-4 py-2 px-4 rounded-md bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
             <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                 First In
               </span>
               <span className="text-xs font-semibold font-mono text-slate-800 dark:text-slate-200">
@@ -567,7 +567,7 @@ export function LivePunchTerminal({
             </div>
             <div className="h-6 w-px bg-slate-300 dark:bg-slate-800" />
             <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                 Last Out
               </span>
               <span className="text-xs font-semibold font-mono text-slate-800 dark:text-slate-200">
@@ -576,7 +576,7 @@ export function LivePunchTerminal({
             </div>
             <div className="h-6 w-px bg-slate-300 dark:bg-slate-800" />
             <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                 Total Logged
               </span>
               <span className="text-xs font-semibold font-mono text-emerald-600 dark:text-emerald-400">
@@ -667,7 +667,7 @@ export function LivePunchTerminal({
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                       {currentShiftConfig.breakTitle}
                     </h4>
-                    <span className="px-2 py-0.5 rounded-sm text-[11px] font-mono font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2 py-0.5 rounded-sm text-xs font-mono font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                       Auto · Fixed 60m
                     </span>
                   </div>
@@ -679,7 +679,7 @@ export function LivePunchTerminal({
 
               <span
                 className={cn(
-                  'px-2.5 py-1 rounded-sm text-[11px] font-bold border shrink-0',
+                  'px-2.5 py-1 rounded-sm text-xs font-bold border shrink-0',
                   fixedBreakStatus.badgeClass
                 )}
               >
@@ -689,7 +689,7 @@ export function LivePunchTerminal({
 
             <div className="mt-3 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800/80">
               <span className="font-medium">{fixedBreakStatus.detail}</span>
-              <span className="text-[11px] font-mono font-semibold text-slate-500">
+              <span className="text-xs font-mono font-semibold text-slate-500">
                 1h 00m Standard Slot
               </span>
             </div>
@@ -714,7 +714,7 @@ export function LivePunchTerminal({
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                       Flexible Coffee Breaks
                     </h4>
-                    <span className="px-2 py-0.5 rounded-sm text-[11px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                    <span className="px-2 py-0.5 rounded-sm text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
                       15 min · 2/day
                     </span>
                   </div>
@@ -733,7 +733,7 @@ export function LivePunchTerminal({
                     <span
                       key={slot}
                       className={cn(
-                        'size-7 rounded-sm flex items-center justify-center text-[11px] font-bold border transition-all',
+                        'size-7 rounded-sm flex items-center justify-center text-xs font-bold border transition-all',
                         isCurrent
                           ? 'bg-amber-500 text-white border-amber-600 animate-pulse'
                           : isUsed

@@ -14,7 +14,7 @@ export default function Loading() {
           <span className="text-xs font-bold tracking-tight text-foreground">
             Selora<span className="text-orange-500">X</span> EMS
           </span>
-          <span className="text-[11px] font-medium text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             Loading workspace...
           </span>
         </div>
