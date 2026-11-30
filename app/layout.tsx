@@ -18,8 +18,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#4f46e5' },
-    { media: '(prefers-color-scheme: dark)', color: '#080c17' },
+    { media: '(prefers-color-scheme: light)', color: '#252175' },
+    { media: '(prefers-color-scheme: dark)', color: '#121418' },
   ],
   width: 'device-width',
   initialScale: 1,

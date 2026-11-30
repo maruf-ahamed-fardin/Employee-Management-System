@@ -2,7 +2,119 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  SeloraX design system
+  ---------------------------------------------------------------------------
+  - Radius: 4px for nested items/pills, 6px for controls and containers.
+    The scale is capped so no utility can exceed 6px (circles excepted).
+  - Palette: the Tailwind ramps used across the app are replaced with a
+    custom, lower-chroma palette anchored on the brand navy (#252175,
+    indigo-800) and brand orange (#F37021, orange-500). Neutrals are a
+    graphite ramp instead of blue-tinted slate. Status colors are muted.
+*/
 @theme {
+  /* Radius scale — capped at 6px */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --radius-4xl: 6px;
+
+  /* Neutral — graphite (replaces slate) */
+  --color-slate-50: #f7f8fa;
+  --color-slate-100: #eff1f4;
+  --color-slate-200: #e2e5ea;
+  --color-slate-300: #cbd0d8;
+  --color-slate-400: #9ba2ae;
+  --color-slate-500: #6d7482;
+  --color-slate-600: #535a67;
+  --color-slate-700: #3e4450;
+  --color-slate-800: #2a2e37;
+  --color-slate-900: #1b1e24;
+  --color-slate-950: #121418;
+
+  /* Brand indigo — built around navy #252175 */
+  --color-indigo-50: #f3f3fb;
+  --color-indigo-100: #e5e5f6;
+  --color-indigo-200: #cbcaee;
+  --color-indigo-300: #a9a7e1;
+  --color-indigo-400: #8582d0;
+  --color-indigo-500: #625fbd;
+  --color-indigo-600: #4a46a6;
+  --color-indigo-700: #37338e;
+  --color-indigo-800: #252175;
+  --color-indigo-900: #1b1859;
+  --color-indigo-950: #110f39;
+
+  /* Brand orange — built around #F37021 */
+  --color-orange-50: #fef5ef;
+  --color-orange-100: #fde8d8;
+  --color-orange-200: #facdaf;
+  --color-orange-300: #f7ab7d;
+  --color-orange-400: #f58b4d;
+  --color-orange-500: #f37021;
+  --color-orange-600: #d65a17;
+  --color-orange-700: #b04514;
+  --color-orange-800: #8c3716;
+  --color-orange-900: #722f15;
+  --color-orange-950: #3e1509;
+
+  /* Info — steel blue (absorbs cyan/sky/teal) */
+  --color-blue-50: #f1f6fb;
+  --color-blue-100: #ddeaf5;
+  --color-blue-200: #bcd5ea;
+  --color-blue-300: #90b9da;
+  --color-blue-400: #6399c5;
+  --color-blue-500: #417cad;
+  --color-blue-600: #326391;
+  --color-blue-700: #295076;
+  --color-blue-800: #22405e;
+  --color-blue-900: #1c3349;
+  --color-blue-950: #12202f;
+
+  /* Success — muted green */
+  --color-emerald-50: #f0f9f4;
+  --color-emerald-100: #d9f1e3;
+  --color-emerald-200: #b4e2c8;
+  --color-emerald-300: #84cda7;
+  --color-emerald-400: #52b384;
+  --color-emerald-500: #2f9868;
+  --color-emerald-600: #237c54;
+  --color-emerald-700: #1e6345;
+  --color-emerald-800: #1a4f39;
+  --color-emerald-900: #164130;
+  --color-emerald-950: #0b251b;
+
+  /* Warning — ochre */
+  --color-amber-50: #fdf8ed;
+  --color-amber-100: #f9edce;
+  --color-amber-200: #f2d999;
+  --color-amber-300: #eabf63;
+  --color-amber-400: #e0a63c;
+  --color-amber-500: #c98d22;
+  --color-amber-600: #a97117;
+  --color-amber-700: #875616;
+  --color-amber-800: #6f4617;
+  --color-amber-900: #5d3b17;
+  --color-amber-950: #351e09;
+
+  /* Danger — brick red (absorbs red/pink) */
+  --color-rose-50: #fdf3f3;
+  --color-rose-100: #fae3e3;
+  --color-rose-200: #f4caca;
+  --color-rose-300: #eba5a5;
+  --color-rose-400: #de7676;
+  --color-rose-500: #cc4f4f;
+  --color-rose-600: #b33a3a;
+  --color-rose-700: #952f2f;
+  --color-rose-800: #7b2a2a;
+  --color-rose-900: #662727;
+  --color-rose-950: #381111;
+
+  /* Semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -40,89 +152,88 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.75rem; /* 12px controls; panels use --radius-2xl (16px) */
+  --radius: 6px;
 
-  /* SeloraX Luxury Palette: Soft Iris Indigo & Warm Luminous Sunset Coral */
-  --brand-blue: #4f46e5;
-  --brand-blue-hover: #4338ca;
-  --brand-orange: #f97316;
-  --brand-orange-hover: #ea580c;
+  --brand-blue: #252175;
+  --brand-blue-hover: #1b1859;
+  --brand-orange: #f37021;
+  --brand-orange-hover: #d65a17;
 
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f7f8fa;
+  --foreground: #1b1e24;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #1b1e24;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #4f46e5;
+  --popover-foreground: #1b1e24;
+  --primary: #252175;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #1e1b4b;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #fff7ed;
-  --accent-foreground: #ea580c;
-  --destructive: #ef4444;
+  --secondary: #eff1f4;
+  --secondary-foreground: #2a2e37;
+  --muted: #eff1f4;
+  --muted-foreground: #5f6673;
+  --accent: #f3f3fb;
+  --accent-foreground: #252175;
+  --destructive: #b33a3a;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #4f46e5;
+  --border: #e2e5ea;
+  --input: #d6dae1;
+  --ring: #4a46a6;
 
-  --success: #10b981;
-  --warning: #f59e0b;
-  --info: #0ea5e9;
+  --success: #237c54;
+  --warning: #a97117;
+  --info: #326391;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #475569;
-  --sidebar-accent: #f5f6ff;
-  --sidebar-accent-foreground: #4f46e5;
-  --sidebar-border: #e2e8f0;
+  --sidebar-foreground: #535a67;
+  --sidebar-accent: #f3f3fb;
+  --sidebar-accent-foreground: #252175;
+  --sidebar-border: #e2e5ea;
 
-  --brand-gradient: linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #f97316 100%);
-  --shadow-panel: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
-  --shadow-card: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --brand-gradient: #252175;
+  --shadow-panel: 0 1px 2px 0 rgb(16 18 24 / 0.05);
+  --shadow-card: 0 1px 3px 0 rgb(16 18 24 / 0.08), 0 1px 2px -1px rgb(16 18 24 / 0.06);
 }
 
 .dark {
   color-scheme: dark;
-  --brand-blue: #818cf8;
-  --brand-blue-hover: #6366f1;
-  --brand-orange: #fb923c;
-  --brand-orange-hover: #f97316;
+  --brand-blue: #a9a7e1;
+  --brand-blue-hover: #cbcaee;
+  --brand-orange: #f58b4d;
+  --brand-orange-hover: #f37021;
 
-  --background: #080c17;
-  --foreground: #f8fafc;
-  --card: #0d1322;
-  --card-foreground: #f8fafc;
-  --popover: #101728;
-  --popover-foreground: #f8fafc;
-  --primary: #6366f1;
+  --background: #121418;
+  --foreground: #e8eaee;
+  --card: #181a1f;
+  --card-foreground: #e8eaee;
+  --popover: #1d2026;
+  --popover-foreground: #e8eaee;
+  --primary: #625fbd;
   --primary-foreground: #ffffff;
-  --secondary: #131a2b;
-  --secondary-foreground: #f8fafc;
-  --muted: #131b2e;
-  --muted-foreground: #94a3b8;
-  --accent: #1e1915;
-  --accent-foreground: #fdba74;
-  --destructive: #f87171;
+  --secondary: #22252c;
+  --secondary-foreground: #e8eaee;
+  --muted: #22252c;
+  --muted-foreground: #9ba2ae;
+  --accent: #23233a;
+  --accent-foreground: #cbcaee;
+  --destructive: #cc4f4f;
   --destructive-foreground: #ffffff;
-  --border: #172136;
-  --input: #172136;
-  --ring: #818cf8;
+  --border: #2a2e37;
+  --input: #30343e;
+  --ring: #8582d0;
 
-  --success: #34d399;
-  --warning: #fbbf24;
-  --info: #38bdf8;
+  --success: #52b384;
+  --warning: #e0a63c;
+  --info: #6399c5;
 
-  --sidebar: #090d19;
-  --sidebar-foreground: #94a3b8;
-  --sidebar-accent: #131a2e;
+  --sidebar: #15171b;
+  --sidebar-foreground: #9ba2ae;
+  --sidebar-accent: #22252c;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #172136;
+  --sidebar-border: #2a2e37;
 
-  --brand-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #fb923c 100%);
-  --shadow-panel: 0 4px 6px -1px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.35);
-  --shadow-card: 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 8px 10px -6px rgb(99 102 241 / 0.04);
+  --brand-gradient: #1b1859;
+  --shadow-panel: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-card: 0 2px 6px -1px rgb(0 0 0 / 0.4), 0 1px 2px 0 rgb(0 0 0 / 0.3);
 }
 
 /*
@@ -158,13 +269,13 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(100, 116, 139, 0.25);
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(100, 116, 139, 0.45);
 }
 
-/* Premium Shimmer & Holographic Preloader Animations */
+/* Loading skeleton animations */
 @keyframes shimmer-sweep {
   0% {
     transform: translateX(-100%);
@@ -335,13 +446,13 @@ select {
 
 select option {
   background-color: #ffffff;
-  color: #0f172a;
+  color: #1b1e24;
 }
 
 .dark select option,
 :is(.dark select) option {
-  background-color: #0d121f !important;
-  color: #f8fafc !important;
+  background-color: #1d2026 !important;
+  color: #e8eaee !important;
 }
 
 
@@ -351,8 +462,8 @@ select option {
   to { opacity: 1; }
 }
 @keyframes confirm-panel {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .animate-confirm-backdrop {
   animation: confirm-backdrop 160ms ease-out both;
