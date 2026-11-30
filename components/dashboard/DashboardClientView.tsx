@@ -2,19 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import {
-  Zap,
-  BellRing,
-  Users2,
-  Building2,
-  Sparkles,
-  ArrowRight,
-  TrendingUp,
-  ShieldCheck,
-  CalendarCheck,
-  Contact,
-  Users,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { DashboardHero } from './DashboardHero';
 import { StatsCards } from './StatsCards';
 import { AttendanceChart } from './AttendanceChart';
@@ -53,33 +42,6 @@ interface DashboardClientViewProps {
   todayAttendance?: any[];
 }
 
-const DEPT_BADGES: Record<string, { badge: string; dot: string }> = {
-  ENG: {
-    badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30',
-    dot: 'bg-blue-500',
-  },
-  FIN: {
-    badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-    dot: 'bg-emerald-500',
-  },
-  HRD: {
-    badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30',
-    dot: 'bg-rose-500',
-  },
-  PRD: {
-    badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
-    dot: 'bg-indigo-500',
-  },
-  MKT: {
-    badge: 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30',
-    dot: 'bg-orange-500',
-  },
-  SLS: {
-    badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
-    dot: 'bg-amber-500',
-  },
-};
-
 export function DashboardClientView({
   metrics,
   leaveTypes,
@@ -93,21 +55,18 @@ export function DashboardClientView({
     {
       id: 'overview' as const,
       label: 'Overview',
-      icon: Zap,
       badge: null,
       desc: 'KPIs, attendance trends & recent events',
     },
     {
       id: 'pulse' as const,
       label: 'Company Pulse',
-      icon: BellRing,
-      badge: 'Updates',
+      badge: null,
       desc: 'Notice board, holidays & peer kudos',
     },
     {
       id: 'workforce' as const,
       label: 'Workforce',
-      icon: Users2,
       badge: `${metrics.totalEmployees}`,
       desc: 'Department headcounts & team directory',
     },
@@ -118,42 +77,34 @@ export function DashboardClientView({
       {/* ─── Hero Welcome & Quick Action Dock ─────────────────────────────────── */}
       <DashboardHero leaveTypes={leaveTypes} employees={employees} />
 
-      {/* ─── Segmented Navigation Switcher (Desktop & Mobile Optimized) ──────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        {/* Tab Buttons Pill Group */}
-        <div className="grid grid-cols-3 sm:flex items-center gap-1.5 w-full sm:w-auto">
+      {/* ─── Page Tabs (underline) ────────────────────────────────────────────── */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b">
+        <div role="tablist" className="flex items-center gap-1 overflow-x-auto scrollbar-none -mb-px">
           {tabs.map((tab) => {
-            const Icon = tab.icon;
             const isActive = activeTab === tab.id;
 
             return (
               <button
                 key={tab.id}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  'flex items-center justify-center sm:justify-start gap-2 py-2 sm:py-2.5 px-3 sm:px-4 rounded-md text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer select-none',
+                  'inline-flex items-center gap-2 h-10 px-3 border-b-2 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer select-none',
                   isActive
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow-md'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                    ? 'border-primary text-foreground dark:border-indigo-400'
+                    : 'border-transparent text-muted-foreground hover:text-foreground hover:border-slate-300 dark:hover:border-slate-600'
                 )}
               >
-                <Icon
-                  className={cn(
-                    'size-4 shrink-0 transition-colors',
-                    isActive
-                      ? 'text-orange-500 dark:text-orange-500'
-                      : 'text-slate-400 dark:text-slate-500'
-                  )}
-                />
-                <span className="truncate">{tab.label}</span>
+                <span>{tab.label}</span>
                 {tab.badge && (
                   <span
                     className={cn(
-                      'hidden md:inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-semibold',
+                      'inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs font-medium tabular-nums',
                       isActive
-                        ? 'bg-orange-500 text-white'
-                        : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        ? 'bg-accent text-accent-foreground'
+                        : 'bg-muted text-muted-foreground'
                     )}
                   >
                     {tab.badge}
@@ -164,18 +115,15 @@ export function DashboardClientView({
           })}
         </div>
 
-        {/* Tab Context Subtitle / Live Indicator */}
-        <div className="hidden sm:flex items-center gap-2 pr-3 text-xs text-slate-500 dark:text-slate-400 font-medium">
-          <span className="size-2 rounded-full bg-emerald-500" />
-          <span>
-            {activeTab === 'overview' && 'Real-time operations & presence'}
-            {activeTab === 'pulse' && 'Corporate notice board & cultural pulse'}
-            {activeTab === 'workforce' && 'Staff distribution across departments'}
-          </span>
-        </div>
+        {/* Tab Context Subtitle */}
+        <p className="hidden sm:block pb-2.5 text-xs text-muted-foreground">
+          {activeTab === 'overview' && 'Real-time operations & presence'}
+          {activeTab === 'pulse' && 'Corporate notice board & cultural pulse'}
+          {activeTab === 'workforce' && 'Staff distribution across departments'}
+        </p>
       </div>
 
-      {/* ─── TAB 1: DAILY OVERVIEW (Clean, Breathable, Informative) ──────────── */}
+      {/* ─── TAB 1: DAILY OVERVIEW ───────────────────────────────────────────── */}
       {activeTab === 'overview' && (
         <div className="space-y-6 animate-fadeIn">
           {/* Top 4 Key Metric Cards */}
@@ -187,7 +135,7 @@ export function DashboardClientView({
             attendanceRate={metrics.attendance.attendanceRate}
           />
 
-          {/* 12-Column Balanced Bento Grid: Trends (8 cols) + Recent Joiners (4 cols) */}
+          {/* 12-Column Grid: Trends (8 cols) + Recent Joiners (4 cols) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <AttendanceChart
               attendanceMetrics={metrics.attendance}
@@ -206,10 +154,9 @@ export function DashboardClientView({
         </div>
       )}
 
-      {/* ─── TAB 2: COMPANY PULSE (Announcements, Celebrations, Kudos) ──────── */}
+      {/* ─── TAB 2: COMPANY PULSE ────────────────────────────────────────────── */}
       {activeTab === 'pulse' && (
         <div className="space-y-6 animate-fadeIn">
-          {/* Notice Board Feed + 3-Tab Corporate Pulse Hub (Holidays, Celebrations, Kudos) */}
           <CompanyNoticeBoard employees={employees} />
         </div>
       )}
@@ -219,135 +166,98 @@ export function DashboardClientView({
         <div className="space-y-6 animate-fadeIn">
           {/* Summary Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Total Workforce
-                </span>
-                <div className="size-9 rounded-md flex items-center justify-center bg-blue-500/10 text-blue-500 border border-blue-500/20">
-                  <Users className="size-4.5" />
-                </div>
-              </div>
-              <p className="mt-3 text-3xl font-semibold font-mono text-slate-900 dark:text-white">
+            <div className="rounded-md border bg-card p-4 sm:p-5 shadow-xs">
+              <p className="text-sm font-medium text-muted-foreground">Total workforce</p>
+              <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums text-foreground">
                 {metrics.totalEmployees}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {metrics.activeEmployees} active on payroll
               </p>
             </div>
 
-            <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Departments
-                </span>
-                <div className="size-9 rounded-md flex items-center justify-center bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
-                  <Building2 className="size-4.5" />
-                </div>
-              </div>
-              <p className="mt-3 text-3xl font-semibold font-mono text-slate-900 dark:text-white">
+            <div className="rounded-md border bg-card p-4 sm:p-5 shadow-xs">
+              <p className="text-sm font-medium text-muted-foreground">Departments</p>
+              <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums text-foreground">
                 {departments.length || metrics.departmentsCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Functional units at Dhaka HQ
-              </p>
+              <p className="mt-1 text-xs text-muted-foreground">Functional units at Dhaka HQ</p>
             </div>
 
-            <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                  Today's Attendance Rate
-                </span>
-                <div className="size-9 rounded-md flex items-center justify-center bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                  <CalendarCheck className="size-4.5" />
-                </div>
-              </div>
-              <p className="mt-3 text-3xl font-semibold font-mono text-emerald-600 dark:text-emerald-400">
+            <div className="rounded-md border bg-card p-4 sm:p-5 shadow-xs">
+              <p className="text-sm font-medium text-muted-foreground">Today&apos;s attendance rate</p>
+              <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums text-emerald-700 dark:text-emerald-400">
                 {metrics.attendance.attendanceRate}%
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {metrics.attendance.present} present today
               </p>
             </div>
           </div>
 
-          {/* Department Headcount Breakdown Cards */}
-          <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          {/* Department Headcount Breakdown */}
+          <div className="rounded-md border bg-card p-4 sm:p-6 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Building2 className="size-5 text-orange-500" />
-                  Department Headcount & Allocation
+                <h3 className="text-base font-semibold text-foreground">
+                  Department headcount & allocation
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Real-time workforce distribution across all functional business units
+                <p className="text-sm text-muted-foreground mt-0.5">
+                  Workforce distribution across all functional business units
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
-                <Link
-                  href="/employees"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold transition-all shadow-sm cursor-pointer"
-                >
-                  <Users className="size-3.5" />
-                  <span>Manage Employees</span>
-                  <ArrowRight className="size-3" />
-                </Link>
-                <Link
-                  href="/team-profile"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all shadow-sm cursor-pointer"
-                >
-                  <Contact className="size-3.5 text-orange-500" />
-                  <span>Digital Cards</span>
-                </Link>
+                <Button asChild size="sm">
+                  <Link href="/employees">
+                    <span>Manage Employees</span>
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                </Button>
+                <Button asChild size="sm" variant="outline">
+                  <Link href="/team-profile">
+                    <span>Digital Cards</span>
+                  </Link>
+                </Button>
               </div>
             </div>
 
             {/* Department Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {departments.map((dept) => {
                 const total = metrics.totalEmployees || 1;
                 const percentage = Math.round((dept.count / total) * 100);
-                const theme = DEPT_BADGES[dept.code] || {
-                  badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
-                  dot: 'bg-indigo-500',
-                };
 
                 return (
                   <div
                     key={dept.id}
-                    className="relative overflow-hidden p-4 rounded-md border border-slate-200/90 dark:border-slate-800/90 bg-slate-50 dark:bg-slate-900 hover:border-orange-500/50 dark:hover:border-orange-500/60 hover:shadow-md transition-all duration-200 group"
+                    className="p-4 rounded-sm border bg-card hover:bg-muted/50 transition-colors"
                   >
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-orange-500 transition-colors flex items-center gap-2">
-                        <span className={`size-2 rounded-full ${theme.dot}`} />
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="font-semibold text-sm text-foreground truncate">
                         {dept.name}
                       </span>
-                      <span
-                        className={`px-2 py-0.5 rounded-sm text-xs font-mono font-bold border ${theme.badge}`}
-                      >
+                      <span className="px-1.5 py-0.5 rounded-sm text-xs font-mono font-medium bg-muted text-muted-foreground">
                         {dept.code}
                       </span>
                     </div>
 
                     <div className="flex items-baseline justify-between mt-2">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-3xl font-semibold font-mono text-slate-900 dark:text-white">
+                        <span className="text-2xl font-bold tabular-nums text-foreground">
                           {dept.count}
                         </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                          staff
-                        </span>
+                        <span className="text-xs text-muted-foreground font-medium">staff</span>
                       </div>
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                      <span className="text-xs font-medium text-muted-foreground tabular-nums">
                         {percentage}% of total
                       </span>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="mt-3 h-2 w-full rounded-sm bg-slate-200 dark:bg-slate-800/80 overflow-hidden">
+                    <div className="mt-3 h-1.5 w-full rounded-full bg-muted overflow-hidden">
                       <div
-                        className="h-full rounded-sm bg-indigo-500 transition-all duration-500"
+                        className="h-full rounded-full bg-primary transition-[width] duration-500"
                         style={{ width: `${Math.max(percentage, 8)}%` }}
                       />
                     </div>

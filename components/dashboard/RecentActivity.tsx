@@ -8,7 +8,7 @@ const activities = [
     detail: 'Anika Rahman joined as Senior UX Designer',
     time: '25 mins ago',
     icon: UserPlus,
-    color: 'text-indigo-500 bg-indigo-500/10',
+    color: 'bg-muted text-muted-foreground',
   },
   {
     id: 2,
@@ -16,7 +16,7 @@ const activities = [
     detail: '3-day sick leave approved for Tanvir Ahmed',
     time: '2 hours ago',
     icon: CheckCircle2,
-    color: 'text-emerald-500 bg-emerald-500/10',
+    color: 'bg-muted text-muted-foreground',
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ const activities = [
     detail: 'Daily attendance logs processed for 48 employees',
     time: '4 hours ago',
     icon: Clock,
-    color: 'text-amber-500 bg-amber-500/10',
+    color: 'bg-muted text-muted-foreground',
   },
   {
     id: 4,
@@ -32,7 +32,7 @@ const activities = [
     detail: 'Monthly draft payroll calculated for review',
     time: 'Yesterday',
     icon: FileText,
-    color: 'text-indigo-500 bg-indigo-500/10',
+    color: 'bg-muted text-muted-foreground',
   },
 ];
 
@@ -43,22 +43,22 @@ export function RecentActivity() {
         <CardTitle>Recent System Activity</CardTitle>
         <CardDescription>Real-time audit log of actions and HR events</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3 pt-1">
+      <CardContent className="space-y-1 pt-1">
         {activities.map((act) => {
           const Icon = act.icon;
           return (
             <div
               key={act.id}
-              className="flex items-start gap-3.5 p-2 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+              className="flex items-start gap-3 p-2 rounded-sm hover:bg-muted transition-colors"
             >
-              <div className={`p-2 rounded-md shrink-0 ${act.color}`}>
+              <div className={`p-2 rounded-sm shrink-0 ${act.color}`}>
                 <Icon className="size-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-slate-900 dark:text-white">{act.title}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{act.detail}</p>
+                <p className="text-sm font-medium text-foreground">{act.title}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{act.detail}</p>
               </div>
-              <span className="text-xs text-slate-400 font-medium whitespace-nowrap shrink-0">
+              <span className="text-xs text-muted-foreground whitespace-nowrap shrink-0">
                 {act.time}
               </span>
             </div>

@@ -1,22 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Bell,
-  Calendar,
-  Pin,
-  Sparkles,
-  Plus,
-  Clock,
-  ChevronRight,
-  ShieldAlert,
-  Send,
-  Cake,
-  PartyPopper,
-  Heart,
-  User,
-  ShieldCheck,
-} from 'lucide-react';
+import { Bell, Pin, Plus, Send, Cake, PartyPopper, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -155,7 +140,7 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
               name: fullName,
               type: 'BIRTHDAY',
               dateStr: bdayThisYear.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-              detail: diffDays === 0 ? 'Today! 🎉' : `in ${diffDays} days`,
+              detail: diffDays === 0 ? 'Today' : `in ${diffDays} days`,
               daysUntil: diffDays,
             });
           }
@@ -265,7 +250,7 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
       });
 
       if (!res.ok) throw new Error('Failed to send kudos');
-      toast.success('Kudos published to the company wall! 🎉');
+      toast.success('Kudos published to the company wall!');
       setKudosMessage('');
       setKudosModalOpen(false);
       fetchData();
@@ -302,28 +287,27 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
     };
   };
 
+  const pulseTabClass = (active: boolean) =>
+    `flex-1 h-7 px-2 rounded-sm text-xs font-medium transition-colors text-center whitespace-nowrap cursor-pointer ${
+      active
+        ? 'bg-card text-foreground shadow-xs ring-1 ring-inset ring-border'
+        : 'text-muted-foreground hover:text-foreground'
+    }`;
+
+  const fieldClass =
+    'w-full rounded-md border border-input bg-card text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* 1. Notice Board & Announcements (8 cols on desktop, 100% on mobile) */}
-      <div className="col-span-12 lg:col-span-8 flex flex-col rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5 mb-4">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-md bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20">
-              <Bell className="size-4.5" />
-            </span>
-            <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">Company Notice Board</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Official corporate communications & town halls</p>
-            </div>
+      {/* 1. Notice Board & Announcements */}
+      <div className="col-span-12 lg:col-span-8 flex flex-col rounded-md border bg-card text-card-foreground shadow-xs overflow-hidden">
+        <div className="flex items-center justify-between gap-3 border-b p-4 sm:px-5">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-foreground">Company Notice Board</h2>
+            <p className="text-sm text-muted-foreground">Official corporate communications & town halls</p>
           </div>
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => setModalOpen(true)}
-            className="h-8 gap-1.5 text-xs font-semibold border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
-          >
+          <Button type="button" variant="outline" size="sm" onClick={() => setModalOpen(true)}>
             <Plus className="size-3.5" />
             <span>Post Notice</span>
           </Button>
@@ -331,49 +315,46 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
 
         {/* Notices Feed */}
         {loading ? (
-          <div className="py-12 text-center text-xs text-slate-400 animate-pulse">
+          <div className="py-12 text-center text-sm text-muted-foreground">
             Loading announcements...
           </div>
         ) : announcements.length === 0 ? (
-          <div className="py-12 text-center text-xs text-slate-400">
-            No notices posted yet.
+          <div className="py-12 text-center">
+            <Bell className="size-6 mx-auto mb-2 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground">No notices posted yet.</p>
           </div>
         ) : (
-          <div className="space-y-3 flex-1">
+          <div className="divide-y flex-1">
             {announcements.map((item) => (
-              <div
-                key={item.id}
-                className={`relative rounded-md border p-4 transition-all ${
-                  item.isPinned
-                    ? 'border-indigo-500/30 bg-indigo-500/5 dark:bg-indigo-950/20 shadow-2xs'
-                    : 'border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
-                }`}
-              >
+              <div key={item.id} className="relative px-4 sm:px-5 py-4">
+                {item.isPinned && (
+                  <span className="absolute left-0 top-0 bottom-0 w-0.5 bg-primary dark:bg-indigo-400" aria-hidden />
+                )}
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2 flex-wrap">
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     {item.isPinned && (
-                      <span className="inline-flex items-center gap-1 rounded-sm bg-indigo-500/15 border border-indigo-500/20 px-2 py-0.5 text-xs font-bold text-indigo-500 dark:text-indigo-400">
+                      <span className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs font-medium bg-accent text-accent-foreground">
                         <Pin className="size-3" />
-                        PINNED
+                        Pinned
                       </span>
                     )}
-                    <span className="rounded-sm bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <span className="rounded-sm bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
                       #{item.category}
                     </span>
                     {item.priority === 'HIGH' && (
-                      <span className="rounded-sm bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 text-xs font-bold text-rose-600 dark:text-rose-400">
-                        IMPORTANT
+                      <span className="rounded-sm px-1.5 py-0.5 text-xs font-medium bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25">
+                        Important
                       </span>
                     )}
                   </div>
 
-                  <span className="text-xs font-medium text-slate-400 whitespace-nowrap">
+                  <span className="text-xs text-muted-foreground whitespace-nowrap">
                     {item.authorName}
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-2 leading-snug">{item.title}</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                <h3 className="text-sm font-semibold text-foreground mt-2 leading-snug">{item.title}</h3>
+                <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
                   {item.content}
                 </p>
               </div>
@@ -382,55 +363,34 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
         )}
       </div>
 
-      {/* 2. Company Pulse Hub: Holidays, Birthdays, Kudos (4 cols on desktop, 100% on mobile) */}
-      <div className="col-span-12 lg:col-span-4 flex flex-col rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 shadow-sm">
-        {/* Sleek Tab Switcher */}
-        <div className="flex items-center gap-1 p-1 rounded-md bg-slate-100 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 mb-4">
-          <button
-            onClick={() => setPulseTab('HOLIDAYS')}
-            className={`flex-1 py-1.5 px-2 rounded-sm text-xs font-bold transition-all text-center whitespace-nowrap cursor-pointer ${
-              pulseTab === 'HOLIDAYS'
-                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-            }`}
-          >
-            📅 Holidays
+      {/* 2. Company Pulse Hub: Holidays, Birthdays, Kudos */}
+      <div className="col-span-12 lg:col-span-4 flex flex-col rounded-md border bg-card text-card-foreground p-4 sm:p-5 shadow-xs">
+        {/* Segmented Switcher */}
+        <div className="flex items-center gap-0.5 p-0.5 rounded-md bg-muted mb-4">
+          <button onClick={() => setPulseTab('HOLIDAYS')} className={pulseTabClass(pulseTab === 'HOLIDAYS')}>
+            Holidays
           </button>
-          <button
-            onClick={() => setPulseTab('CELEBRATIONS')}
-            className={`flex-1 py-1.5 px-2 rounded-sm text-xs font-bold transition-all text-center whitespace-nowrap cursor-pointer ${
-              pulseTab === 'CELEBRATIONS'
-                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-            }`}
-          >
-            🎂 Birthdays ({celebrations.length})
+          <button onClick={() => setPulseTab('CELEBRATIONS')} className={pulseTabClass(pulseTab === 'CELEBRATIONS')}>
+            Birthdays ({celebrations.length})
           </button>
-          <button
-            onClick={() => setPulseTab('KUDOS')}
-            className={`flex-1 py-1.5 px-2 rounded-sm text-xs font-bold transition-all text-center whitespace-nowrap cursor-pointer ${
-              pulseTab === 'KUDOS'
-                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-            }`}
-          >
-            ⭐ Kudos
+          <button onClick={() => setPulseTab('KUDOS')} className={pulseTabClass(pulseTab === 'KUDOS')}>
+            Kudos
           </button>
         </div>
 
         {/* Tab 1: Holidays Content */}
         {pulseTab === 'HOLIDAYS' && (
-          <div className="space-y-3.5 flex-1">
-            {/* Highlight Next Holiday Card */}
+          <div className="space-y-3 flex-1">
+            {/* Next Holiday Highlight */}
             {nextHoliday && (
-              <div className="rounded-md bg-indigo-900 text-white p-4 shadow-sm">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-500">
-                  Upcoming Public Holiday
+              <div className="rounded-sm border border-indigo-200 bg-accent p-4 dark:border-indigo-400/25">
+                <span className="text-xs font-medium text-accent-foreground">
+                  Upcoming public holiday
                 </span>
-                <h3 className="text-base font-bold tracking-tight mt-1">{nextHoliday.name}</h3>
-                <div className="mt-3 flex items-center justify-between text-xs text-slate-200">
-                  <span className="font-mono">{nextHoliday.date}</span>
-                  <span className="rounded-sm bg-white/20 px-2.5 py-0.5 font-semibold text-xs">
+                <h3 className="text-base font-semibold tracking-tight mt-1 text-foreground">{nextHoliday.name}</h3>
+                <div className="mt-2 flex items-center justify-between text-xs">
+                  <span className="font-mono text-muted-foreground">{nextHoliday.date}</span>
+                  <span className="rounded-sm bg-card px-1.5 py-0.5 font-medium text-foreground ring-1 ring-inset ring-border">
                     {getDaysUntil(nextHoliday.date)}
                   </span>
                 </div>
@@ -438,31 +398,26 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
             )}
 
             {/* Holiday Chronological List */}
-            <div className="space-y-2 max-h-72 overflow-y-auto">
+            <div className="divide-y max-h-72 overflow-y-auto">
               {holidays.slice(0, 5).map((h) => {
                 const dateObj = formatHolidayDate(h.date);
                 const isPast = h.date < todayStr;
 
                 return (
-                  <div
-                    key={h.id}
-                    className={`flex items-center gap-3 p-2.5 rounded-md border transition-colors ${
-                      isPast
-                        ? 'border-slate-100 dark:border-slate-800/40 bg-slate-50/50 dark:bg-slate-950/20 opacity-50'
-                        : 'border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-950/40 hover:border-indigo-500/30'
-                    }`}
-                  >
+                  <div key={h.id} className="flex items-center gap-3 py-2.5">
                     {/* Date Chip */}
-                    <div className="grid size-10 place-items-center rounded-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-center shrink-0">
-                      <span className="text-xs uppercase text-slate-400 leading-none">
+                    <div className="flex flex-col items-center justify-center size-10 rounded-sm border bg-card text-center shrink-0">
+                      <span className="text-xs text-muted-foreground leading-none">
                         {dateObj.month}
                       </span>
-                      <span className="text-sm text-slate-900 dark:text-white leading-none mt-0.5">{dateObj.day}</span>
+                      <span className="text-sm font-semibold text-foreground leading-none mt-0.5 tabular-nums">{dateObj.day}</span>
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-bold text-slate-900 dark:text-white">{h.name}</p>
-                      <p className="text-xs text-slate-400">{dateObj.weekday} · Paid Corporate Leave</p>
+                      <p className={`truncate text-sm font-medium ${isPast ? 'text-muted-foreground' : 'text-foreground'}`}>
+                        {h.name}
+                      </p>
+                      <p className="text-xs text-muted-foreground">{dateObj.weekday} · Paid Corporate Leave</p>
                     </div>
                   </div>
                 );
@@ -473,54 +428,46 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
 
         {/* Tab 2: Celebrations Content */}
         {pulseTab === 'CELEBRATIONS' && (
-          <div className="space-y-2.5 max-h-80 overflow-y-auto flex-1">
+          <div className="divide-y max-h-80 overflow-y-auto flex-1">
             {celebrations.length === 0 ? (
-              <div className="py-10 text-center text-xs text-slate-400">
+              <div className="py-10 text-center text-sm text-muted-foreground">
                 No birthdays or work milestones in the next 45 days.
               </div>
             ) : (
               celebrations.map((item) => {
                 const isBday = item.type === 'BIRTHDAY';
                 return (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between p-3 rounded-md border border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-950/40 hover:border-indigo-500/30 transition-all group"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`size-9 rounded-md flex items-center justify-center shrink-0 ${
-                          isBday
-                            ? 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
-                            : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
-                        }`}
-                      >
+                  <div key={item.id} className="flex items-center justify-between gap-3 py-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="size-8 rounded-full flex items-center justify-center shrink-0 bg-muted text-muted-foreground">
                         {isBday ? <Cake className="size-4" /> : <PartyPopper className="size-4" />}
                       </div>
-                      <div>
-                        <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                          <span>{item.name}</span>
+                      <div className="min-w-0">
+                        <div className="font-medium text-sm text-foreground flex items-center gap-1.5">
+                          <span className="truncate">{item.name}</span>
                           {item.daysUntil === 0 && (
-                            <span className="px-1.5 py-0.2 rounded-sm text-xs font-semibold bg-rose-500 text-white animate-pulse">
-                              TODAY
+                            <span className="px-1.5 py-0.5 rounded-sm text-xs font-medium bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:ring-orange-400/25">
+                              Today
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                        <div className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5 flex-wrap">
                           <span>{isBday ? 'Birthday' : 'Work Milestone'}</span>
-                          <span>•</span>
-                          <span className="font-medium text-indigo-500 dark:text-indigo-400">
+                          <span>·</span>
+                          <span className="font-medium text-foreground">
                             {item.dateStr} ({item.detail})
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <button
-                      onClick={() => toast.success(`Wishes sent to ${item.name}! 🎉🎈`)}
-                      className="h-7 px-2.5 text-xs rounded-sm border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors cursor-pointer"
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => toast.success(`Wishes sent to ${item.name}!`)}
                     >
-                      Wish 🎉
-                    </button>
+                      Wish
+                    </Button>
                   </div>
                 );
               })
@@ -530,54 +477,46 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
 
         {/* Tab 3: Kudos Content */}
         {pulseTab === 'KUDOS' && (
-          <div className="space-y-3 flex-1 flex flex-col justify-between">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-              <span className="text-xs font-bold text-slate-500">Recent Appreciations</span>
-              <Button
-                size="sm"
-                onClick={() => setKudosModalOpen(true)}
-                className="h-7 text-xs bg-indigo-600 hover:bg-indigo-500 text-white gap-1 px-2.5 shadow-xs"
-              >
+          <div className="flex-1 flex flex-col">
+            <div className="flex items-center justify-between pb-3 border-b">
+              <span className="text-sm font-medium text-foreground">Recent appreciations</span>
+              <Button size="sm" onClick={() => setKudosModalOpen(true)}>
                 <Plus className="size-3.5" />
                 Give Kudos
               </Button>
             </div>
 
-            <div className="space-y-2.5 max-h-72 overflow-y-auto flex-1">
+            <div className="divide-y max-h-72 overflow-y-auto flex-1">
               {kudosList.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-400">
+                <div className="py-8 text-center text-sm text-muted-foreground">
                   No kudos posted yet. Be the first to applaud a colleague!
                 </div>
               ) : (
                 kudosList.map((k) => (
-                  <div
-                    key={k.id}
-                    className="p-3 rounded-md border border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-950/40 space-y-1.5"
-                  >
+                  <div key={k.id} className="py-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-xs text-slate-900 dark:text-white">
+                      <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+                        <span className="font-medium text-sm text-foreground">
                           {k.receiverFirstName} {k.receiverLastName}
                         </span>
-                        <span className="text-xs px-1.5 py-0.2 rounded-sm font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        <span className="text-xs px-1.5 py-0.5 rounded-sm font-medium bg-accent text-accent-foreground">
                           {k.badge}
                         </span>
                       </div>
 
                       <button
                         onClick={() => handleLikeKudos(k.id)}
-                        className="flex items-center gap-1 text-xs text-rose-500 hover:text-rose-400 font-bold transition-transform cursor-pointer"
+                        className="flex items-center gap-1 h-8 px-2 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                        aria-label="Applaud"
                       >
-                        <Heart className="size-3.5 fill-rose-500" />
-                        <span>{k.likesCount}</span>
+                        <Heart className="size-3.5" />
+                        <span className="tabular-nums">{k.likesCount}</span>
                       </button>
                     </div>
 
-                    <p className="text-xs text-slate-600 dark:text-slate-300 italic">
-                      "{k.message}"
-                    </p>
+                    <p className="text-sm text-foreground">&ldquo;{k.message}&rdquo;</p>
 
-                    <div className="text-xs text-slate-400 flex items-center justify-between pt-1">
+                    <div className="text-xs text-muted-foreground flex items-center justify-between">
                       <span>From: {k.senderName}</span>
                       <span>{new Date(k.createdAt).toLocaleDateString()}</span>
                     </div>
@@ -591,34 +530,34 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
 
       {/* Post Notice Dialog */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="sm:max-w-md bg-card border-border">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold">Post Company Announcement</DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogTitle className="text-base font-semibold text-foreground">Post Company Announcement</DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
               Broadcast critical company updates, policy adjustments, and town hall invites.
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleCreateAnnouncement} className="space-y-3.5 pt-2">
+          <form onSubmit={handleCreateAnnouncement} className="space-y-4 pt-2">
             <div>
-              <label className="text-xs font-bold text-foreground">Announcement Title *</label>
+              <label className="text-sm font-medium text-foreground">Announcement Title *</label>
               <Input
                 type="text"
                 required
-                placeholder="e.g. 📢 Q4 Quarterly Performance Review..."
+                placeholder="e.g. Q4 Quarterly Performance Review..."
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1"
+                className="mt-1.5"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-foreground">Category</label>
+                <label className="text-sm font-medium text-foreground">Category</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1 w-full h-10 rounded-md border border-border bg-background px-3 text-xs"
+                  className={`mt-1.5 h-9 px-3 ${fieldClass}`}
                 >
                   <option value="General">General</option>
                   <option value="Event">Event</option>
@@ -629,11 +568,11 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-foreground">Priority</label>
+                <label className="text-sm font-medium text-foreground">Priority</label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
-                  className="mt-1 w-full h-10 rounded-md border border-border bg-background px-3 text-xs"
+                  className={`mt-1.5 h-9 px-3 ${fieldClass}`}
                 >
                   <option value="NORMAL">Normal</option>
                   <option value="HIGH">High / Important</option>
@@ -642,14 +581,14 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-foreground">Announcement Body *</label>
+              <label className="text-sm font-medium text-foreground">Announcement Body *</label>
               <textarea
                 rows={3}
                 required
                 placeholder="Write message details..."
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                className="mt-1 w-full rounded-md border border-border bg-background p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
+                className={`mt-1.5 p-2.5 resize-none ${fieldClass}`}
               />
             </div>
 
@@ -659,19 +598,19 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                 id="pinNotice"
                 checked={isPinned}
                 onChange={(e) => setIsPinned(e.target.checked)}
-                className="rounded border-border"
+                className="size-4 rounded-sm border-input accent-indigo-800 dark:accent-indigo-400"
               />
-              <label htmlFor="pinNotice" className="text-xs font-medium text-foreground cursor-pointer">
+              <label htmlFor="pinNotice" className="text-sm text-foreground cursor-pointer">
                 Pin to top of company board
               </label>
             </div>
 
             <DialogFooter className="pt-2">
-              <Button type="button" variant="outline" size="sm" onClick={() => setModalOpen(false)}>
+              <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" size="sm" disabled={submitting} className="font-semibold gap-1.5">
-                <Send className="size-3.5" />
+              <Button type="submit" disabled={submitting}>
+                <Send className="size-4" />
                 {submitting ? 'Publishing...' : 'Publish Notice'}
               </Button>
             </DialogFooter>
@@ -681,30 +620,23 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
 
       {/* Give Kudos Dialog */}
       <Dialog open={kudosModalOpen} onOpenChange={setKudosModalOpen}>
-        <DialogContent className="max-w-md bg-slate-900 border-slate-800 text-slate-100">
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <div className="flex items-center gap-2.5">
-              <div className="size-9 rounded-md bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                <Sparkles className="size-4.5" />
-              </div>
-              <div>
-                <DialogTitle className="text-lg font-bold text-white">Give Peer Kudos</DialogTitle>
-                <DialogDescription className="text-slate-400 text-xs">
-                  Recognize and appreciate a teammate's hard work.
-                </DialogDescription>
-              </div>
-            </div>
+            <DialogTitle className="text-base font-semibold text-foreground">Give Peer Kudos</DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
+              Recognize and appreciate a teammate&apos;s hard work.
+            </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSendKudos} className="space-y-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Select Colleague
               </label>
               <select
                 value={selectedReceiverId}
                 onChange={(e) => setSelectedReceiverId(e.target.value)}
-                className="w-full h-10 px-3 rounded-sm bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
+                className={`h-9 px-3 ${fieldClass}`}
               >
                 {employees.map((emp) => (
                   <option key={emp.id} value={emp.id}>
@@ -715,7 +647,7 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Kudos Badge
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -724,21 +656,20 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                     key={b.label}
                     type="button"
                     onClick={() => setSelectedBadge(b.label)}
-                    className={`flex items-center gap-2 p-2 rounded-md border text-xs font-medium transition-all text-left ${
+                    className={`h-9 px-3 rounded-sm border text-sm font-medium transition-colors text-left cursor-pointer ${
                       selectedBadge === b.label
-                        ? 'bg-indigo-600/20 border-indigo-500 text-indigo-300 font-bold'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'border-primary bg-accent text-accent-foreground dark:border-indigo-400'
+                        : 'bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
                     }`}
                   >
-                    <span>{b.icon}</span>
-                    <span className="truncate">{b.label}</span>
+                    <span className="truncate block">{b.label}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Appreciation Message
               </label>
               <textarea
@@ -747,25 +678,16 @@ export function CompanyNoticeBoard({ employees = [] }: { employees?: any[] }) {
                 value={kudosMessage}
                 onChange={(e) => setKudosMessage(e.target.value)}
                 placeholder="e.g. Thanks for helping troubleshoot the production deployment yesterday!"
-                className="w-full p-2.5 rounded-sm bg-slate-950 border border-slate-700 text-white placeholder:text-slate-500 text-xs focus:outline-none focus:border-indigo-500 resize-none"
+                className={`p-2.5 resize-none ${fieldClass}`}
               />
             </div>
 
             <DialogFooter className="pt-2">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setKudosModalOpen(false)}
-                className="border-slate-700 text-slate-300 text-xs"
-              >
+              <Button type="button" variant="outline" onClick={() => setKudosModalOpen(false)}>
                 Cancel
               </Button>
-              <Button
-                type="submit"
-                disabled={submittingKudos}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs gap-1.5 shadow-md"
-              >
-                <Send className="size-3.5" />
+              <Button type="submit" disabled={submittingKudos}>
+                <Send className="size-4" />
                 <span>{submittingKudos ? 'Publishing...' : 'Publish Kudos'}</span>
               </Button>
             </DialogFooter>

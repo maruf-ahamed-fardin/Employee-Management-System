@@ -4,19 +4,8 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import {
-  Gauge,
-  Activity,
   ArrowRight,
-  Clock,
-  Users,
-  CheckCircle2,
-  AlertCircle,
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  Timer,
   ChevronRight,
-  Calendar,
   Search,
   LayoutGrid,
   ListFilter,
@@ -25,11 +14,9 @@ import {
   ExternalLink,
   FileSpreadsheet,
   LogIn,
-  LogOut,
-  UserCheck,
-  UserX,
   RotateCcw,
 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/format';
 import { formatTime, formatDuration, getTodayDateString } from '@/lib/utils/date';
 import { useAttendanceStore } from '@/stores/attendance.store';
@@ -428,21 +415,21 @@ export function AttendanceChart({
           label: selectedStaff.hasPunchedOut
             ? `Shift Done (${selectedStaff.workedFormatted})`
             : `In Office (${selectedStaff.firstInAt})`,
-          badgeClass: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400',
+          badgeClass: 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
           dotColor: 'bg-emerald-500',
         };
       }
       return {
         label: 'Pending Today’s Arrival',
-        badgeClass: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-600 dark:text-indigo-400',
-        dotColor: 'bg-indigo-500',
+        badgeClass: 'bg-muted text-muted-foreground ring-border',
+        dotColor: 'bg-slate-400',
       };
     }
 
     if (selectedDay && !selectedDay.isToday) {
       return {
         label: `${selectedDay.rate >= 95 ? 'Optimal' : 'Standard'} Compliance (${selectedDay.present}/${selectedDay.total})`,
-        badgeClass: 'bg-blue-500/15 border-blue-500/30 text-blue-600 dark:text-blue-400',
+        badgeClass: 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25',
         dotColor: 'bg-blue-500',
       };
     }
@@ -450,28 +437,28 @@ export function AttendanceChart({
     if (clampedTargetRate >= 85) {
       return {
         label: 'Optimal Workforce Presence',
-        badgeClass: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400',
+        badgeClass: 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
         dotColor: 'bg-emerald-500',
       };
     }
     if (clampedTargetRate >= 60) {
       return {
         label: 'Moderate Shift Attendance',
-        badgeClass: 'bg-blue-500/15 border-blue-500/30 text-blue-600 dark:text-blue-400',
+        badgeClass: 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25',
         dotColor: 'bg-blue-500',
       };
     }
     if (clampedTargetRate >= 25) {
       return {
         label: 'Morning Influx In-Progress',
-        badgeClass: 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400',
+        badgeClass: 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25',
         dotColor: 'bg-amber-500',
       };
     }
     return {
       label: 'Shift Starting / Check-ins Open',
-      badgeClass: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-600 dark:text-indigo-400',
-      dotColor: 'bg-indigo-500',
+      badgeClass: 'bg-muted text-muted-foreground ring-border',
+      dotColor: 'bg-slate-400',
     };
   }, [selectedStaff, selectedDay, clampedTargetRate]);
 
@@ -509,73 +496,76 @@ export function AttendanceChart({
     document.body.removeChild(link);
   };
 
-  return (
-    <div className="col-span-full lg:col-span-8 rounded-md border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-950/95 p-5 sm:p-7 shadow-lg flex flex-col justify-between relative overflow-hidden group">
+  const segItemClass = (active: boolean) =>
+    cn(
+      'h-7 px-2 rounded-sm text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
+      active
+        ? 'bg-card text-foreground shadow-xs ring-1 ring-inset ring-border'
+        : 'text-muted-foreground hover:text-foreground'
+    );
 
-      {/* ─── 1. Header Bar: Title, Shift Info & Quick Superadmin Link ─────── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-200/80 dark:border-white/10 relative z-10">
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div className="size-10 sm:size-11 rounded-md bg-indigo-500 p-0.5 shadow-lg ring-1 ring-white/20 shrink-0 flex items-center justify-center text-white">
-            <Gauge className="size-5 sm:size-5.5 text-white" />
+  const statusTagBase = 'inline-flex w-fit items-center px-1.5 py-0.5 rounded-sm text-xs font-medium ring-1 ring-inset whitespace-nowrap';
+  const statusTag = {
+    COMPLETED: 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25',
+    IN_OFFICE: 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
+    LATE: 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25',
+    PENDING: 'bg-muted text-muted-foreground ring-border',
+  };
+
+  return (
+    <div className="col-span-full lg:col-span-8 rounded-md border bg-card text-card-foreground p-4 sm:p-6 shadow-xs flex flex-col justify-between">
+
+      {/* ─── 1. Header Bar: Title, Shift Info & Quick Links ──────────────── */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base font-semibold text-foreground">
+              Workforce Velocity & Attendance Dial
+            </h3>
+            <span className={cn(statusTagBase, statusTag.IN_OFFICE)}>
+              Shift 1 Active
+            </span>
           </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-                Workforce Velocity & Attendance Dial
-              </h3>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap shrink-0">
-                Shift 1 Active
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap">
-              <span className="whitespace-nowrap font-medium text-xs">Shift: 09:00 AM – 06:00 PM BST</span>
-              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
-              <span className="text-emerald-500 font-semibold whitespace-nowrap text-xs">Interactive Dial Sync</span>
-            </p>
-          </div>
+          <p className="text-sm text-muted-foreground mt-0.5">
+            Shift: 09:00 AM – 06:00 PM BST
+          </p>
         </div>
 
-        <div className="flex items-center flex-wrap gap-2 shrink-0 self-start lg:self-auto w-full sm:w-auto">
-          {/* Active Context Reset Pill if day or employee selected */}
+        <div className="flex items-center flex-wrap gap-2 shrink-0 self-start lg:self-auto">
+          {/* Reset to today if a day or employee is selected */}
           {(selectedStaff || (selectedDay && !selectedDay.isToday)) && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={resetToToday}
-              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-xs font-bold text-blue-400 transition-all cursor-pointer shadow-sm"
               title="Return to today's live team overview"
             >
-              <RotateCcw className="size-3" />
+              <RotateCcw className="size-3.5" />
               <span>Reset to Today</span>
-            </button>
+            </Button>
           )}
 
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-bold text-indigo-600 dark:text-indigo-400 transition-all cursor-pointer shadow-sm"
-          >
-            <Maximize2 className="size-3.5" />
+          <Button type="button" variant="outline" size="sm" onClick={() => setIsModalOpen(true)}>
+            <Maximize2 className="size-3.5 text-muted-foreground" />
             <span>Full Roster Audit</span>
-          </button>
-          <Link
-            href="/attendance"
-            className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 transition-all cursor-pointer"
-          >
-            <span>Punch Terminal</span>
-            <ChevronRight className="size-3.5 text-slate-400" />
-          </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link href="/attendance">
+              <span>Punch Terminal</span>
+              <ChevronRight className="size-3.5 text-muted-foreground" />
+            </Link>
+          </Button>
         </div>
       </div>
 
-      {/* ─── 2. Speedometer Gauge & Telemetry Metric Breakdown ────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 my-6 relative z-10 items-center">
-        {/* Left: Speedometer Semi-circle Dial with Real-time Animation */}
-        <div className="md:col-span-5 flex flex-col items-center justify-center p-5 rounded-md bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5 relative overflow-hidden transition-all">
-          <div className="absolute inset-0 bg-blue-500/5 pointer-events-none" />
-
+      {/* ─── 2. Gauge & Metric Breakdown ─────────────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 my-5 items-center">
+        {/* Left: Semi-circle Dial */}
+        <div className="md:col-span-5 flex flex-col items-center justify-center p-4 sm:p-5 rounded-sm border bg-muted/40">
           {/* Dynamic Top Label */}
           <div className="flex items-center gap-1.5 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 font-mono">
+            <span className="text-xs font-medium text-muted-foreground">
               {selectedStaff
                 ? `Personal Telemetry`
                 : selectedDay && !selectedDay.isToday
@@ -583,76 +573,59 @@ export function AttendanceChart({
                 : 'Operational Presence Velocity'}
             </span>
             {selectedStaff && (
-              <span className="text-xs font-mono px-1.5 rounded bg-blue-500/20 text-blue-300 font-bold border border-blue-500/30">
+              <span className="text-xs px-1.5 py-0.5 rounded-sm bg-accent text-accent-foreground font-medium">
                 Staff
               </span>
             )}
             {selectedDay && !selectedDay.isToday && (
-              <span className="text-xs font-mono px-1.5 rounded bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">
+              <span className="text-xs px-1.5 py-0.5 rounded-sm bg-accent text-accent-foreground font-medium">
                 {selectedDay.day}
               </span>
             )}
           </div>
 
-          {/* SVG Tachometer Dial */}
+          {/* SVG Dial */}
           <div className="relative w-full max-w-[240px] aspect-[240/140] flex items-center justify-center">
-            <svg viewBox="0 0 240 140" className="w-full h-full overflow-visible">
-              <defs>
-                <linearGradient id="tachometerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#6366f1" />
-                  <stop offset="50%" stopColor="#06b6d4" />
-                  <stop offset="100%" stopColor="#10b981" />
-                </linearGradient>
-                <filter id="gaugeGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="3.5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
+            <svg viewBox="0 0 240 140" className="w-full h-full overflow-visible" aria-hidden>
               {/* Inactive Track */}
               <path
                 d="M 30,115 A 90,90 0 0,1 210,115"
                 fill="none"
-                stroke="currentColor"
+                stroke="var(--border)"
                 strokeWidth="14"
                 strokeLinecap="round"
-                className="text-slate-200 dark:text-white/10"
               />
 
-              {/* Glowing Active Arc */}
+              {/* Active Arc */}
               <path
                 d="M 30,115 A 90,90 0 0,1 210,115"
                 fill="none"
-                stroke="url(#tachometerGradient)"
+                stroke="var(--success)"
                 strokeWidth="14"
                 strokeLinecap="round"
                 strokeDasharray={arcLength}
                 strokeDashoffset={strokeDashoffset}
-                filter="url(#gaugeGlow)"
                 className="transition-all duration-700 ease-out"
               />
 
               {/* Tick Markers */}
-              <text x="25" y="134" className="text-xs font-mono fill-slate-400 font-bold" textAnchor="middle">
+              <text x="25" y="134" className="text-xs font-mono fill-muted-foreground" textAnchor="middle">
                 0%
               </text>
-              <text x="120" y="18" className="text-xs font-mono fill-slate-400 font-bold" textAnchor="middle">
+              <text x="120" y="18" className="text-xs font-mono fill-muted-foreground" textAnchor="middle">
                 50%
               </text>
-              <text x="215" y="134" className="text-xs font-mono fill-slate-400 font-bold" textAnchor="middle">
+              <text x="215" y="134" className="text-xs font-mono fill-muted-foreground" textAnchor="middle">
                 100%
               </text>
 
-              {/* Perfectly Positioned Animated Pointer Tip */}
+              {/* Pointer Tip */}
               <circle
                 cx={pointerX}
                 cy={pointerY}
                 r="7"
-                fill="#ffffff"
-                stroke="#10b981"
+                fill="var(--card)"
+                stroke="var(--success)"
                 strokeWidth="3"
                 className="transition-all duration-700 ease-out"
               />
@@ -660,17 +633,17 @@ export function AttendanceChart({
                 cx={pointerX}
                 cy={pointerY}
                 r="2.5"
-                fill="#10b981"
+                fill="var(--success)"
                 className="transition-all duration-700 ease-out"
               />
             </svg>
 
-            {/* Readout Overlay with Smooth Numeric Ticker */}
+            {/* Readout Overlay */}
             <div className="absolute inset-0 flex flex-col items-center justify-end pb-1 text-center pointer-events-none">
-              <span className="text-3xl sm:text-4xl font-semibold font-mono tracking-tight text-slate-900 dark:text-white transition-all">
+              <span className="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight text-foreground">
                 {animatedRate.toFixed(1)}%
               </span>
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide truncate max-w-[200px]">
+              <span className="text-xs font-medium text-muted-foreground truncate max-w-[200px]">
                 {selectedStaff
                   ? selectedStaff.fullName
                   : selectedDay && !selectedDay.isToday
@@ -683,7 +656,7 @@ export function AttendanceChart({
           {/* Dynamic Status Badge */}
           <div
             className={cn(
-              'mt-3 flex items-center gap-1.5 px-3 py-1 rounded-sm border text-xs font-bold font-mono transition-all',
+              'mt-3 flex items-center gap-1.5 px-2 py-0.5 rounded-sm ring-1 ring-inset text-xs font-medium transition-colors',
               healthStatus.badgeClass
             )}
           >
@@ -691,152 +664,149 @@ export function AttendanceChart({
             <span>{healthStatus.label}</span>
           </div>
 
-          {/* Contextual Sub-Pills */}
-          <div className="grid grid-cols-3 gap-2 w-full mt-4 pt-3 border-t border-slate-200/80 dark:border-white/5 text-center text-xs">
+          {/* Contextual Sub-Stats */}
+          <div className="grid grid-cols-3 gap-2 w-full mt-4 pt-3 border-t text-center">
             {selectedStaff ? (
               <>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">In Time</span>
-                  <span className="text-emerald-500 font-mono font-semibold text-xs">
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">In time</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 font-mono font-semibold text-xs">
                     {selectedStaff.firstInAt || 'Not In'}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">Worked</span>
-                  <span className="text-blue-400 font-mono font-semibold text-xs">
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">Worked</span>
+                  <span className="text-foreground font-mono font-semibold text-xs">
                     {selectedStaff.workedFormatted || '--'}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">Punctual</span>
-                  <span className="text-indigo-400 font-mono font-semibold text-xs">
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">Punctual</span>
+                  <span className="text-foreground font-mono font-semibold text-xs">
                     {selectedStaff.punctualityScore}%
                   </span>
                 </div>
               </>
             ) : selectedDay && !selectedDay.isToday ? (
               <>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">Present</span>
-                  <span className="text-emerald-500 font-mono font-semibold text-sm">
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">Present</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 tabular-nums font-semibold text-sm">
                     {selectedDay.present}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">On-Time</span>
-                  <span className="text-blue-400 font-mono font-semibold text-sm">
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">On-time</span>
+                  <span className="text-foreground tabular-nums font-semibold text-sm">
                     {selectedDay.onTime}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">Late</span>
-                  <span className="text-amber-500 font-mono font-semibold text-sm">
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">Late</span>
+                  <span className="text-amber-700 dark:text-amber-400 tabular-nums font-semibold text-sm">
                     {selectedDay.late}
                   </span>
                 </div>
               </>
             ) : (
               <>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">Present</span>
-                  <span className="text-emerald-600 dark:text-emerald-400 font-mono font-semibold text-sm">
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">Present</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 tabular-nums font-semibold text-sm">
                     {arrivedCount}
                   </span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">Pending</span>
-                  <span className="text-indigo-400 font-mono font-semibold text-sm">{pendingCount}</span>
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">Pending</span>
+                  <span className="text-foreground tabular-nums font-semibold text-sm">{pendingCount}</span>
                 </div>
-                <div className="bg-slate-100 dark:bg-white/5 py-1.5 px-2 rounded-md">
-                  <span className="text-xs text-slate-400 font-bold uppercase block">Late</span>
-                  <span className="text-amber-500 font-mono font-semibold text-sm">{lateCount}</span>
+                <div className="bg-card border py-1.5 px-2 rounded-sm">
+                  <span className="text-xs text-muted-foreground block">Late</span>
+                  <span className="text-amber-700 dark:text-amber-400 tabular-nums font-semibold text-sm">{lateCount}</span>
                 </div>
               </>
             )}
           </div>
         </div>
 
-        {/* Right: Key Telemetry Cards & 5-Day Attendance Rhythm Strip */}
+        {/* Right: Key Metric Tiles & 5-Day Rhythm Strip */}
         <div className="md:col-span-7 flex flex-col justify-between space-y-4">
-          {/* Top 3 Micro Telemetry Metric Cards */}
+          {/* Top 3 Metric Tiles */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-md bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
-              <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase">
-                <span>Punctuality</span>
-                <span className="text-emerald-500 font-mono text-xs bg-emerald-500/10 px-1.5 py-0.5 rounded">
+            <div className="p-3.5 rounded-sm border bg-card">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-muted-foreground">Punctuality</span>
+                <span className="font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                   {arrivedCount > 0 ? `${Math.round(((arrivedCount - lateCount) / arrivedCount) * 100)}%` : '100%'}
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="text-xl font-semibold font-mono text-slate-900 dark:text-white">
+                <span className="text-xl font-bold tabular-nums text-foreground">
                   {Math.max(0, arrivedCount - lateCount)}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">On-Time Today</span>
+                <span className="text-xs text-muted-foreground">On-time today</span>
               </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-sm overflow-hidden">
-                <div className="h-full bg-emerald-500 rounded-sm w-[92%]" />
+              <div className="mt-2 h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                <div className="h-full bg-emerald-500 rounded-full w-[92%]" />
               </div>
             </div>
 
-            <div className="p-3.5 rounded-md bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
-              <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase">
-                <span>Earliest Punch</span>
-                <span className="text-blue-500 font-mono text-xs bg-blue-500/10 px-1.5 py-0.5 rounded">
+            <div className="p-3.5 rounded-sm border bg-card">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-muted-foreground">Earliest punch</span>
+                <span className="font-medium text-muted-foreground">
                   {arrivedCount > 0 ? 'Recorded' : 'Awaiting'}
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="text-xl font-semibold font-mono text-blue-500">
+                <span className="text-xl font-bold font-mono text-foreground">
                   {roster.find((r) => r.firstInAt)?.firstInAt || '09:00'}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">BST</span>
+                <span className="text-xs text-muted-foreground">BST</span>
               </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-sm overflow-hidden">
-                <div className="h-full bg-blue-500 rounded-sm w-[85%]" />
+              <div className="mt-2 h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                <div className="h-full bg-slate-400 dark:bg-slate-500 rounded-full w-[85%]" />
               </div>
             </div>
 
-            <div className="p-3.5 rounded-md bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
-              <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase">
-                <span>Staff Pending</span>
-                <span className="text-indigo-400 font-mono text-xs bg-indigo-500/10 px-1.5 py-0.5 rounded">
+            <div className="p-3.5 rounded-sm border bg-card">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-muted-foreground">Staff pending</span>
+                <span className="font-medium tabular-nums text-muted-foreground">
                   {pendingCount} of {totalCount}
                 </span>
               </div>
               <div className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="text-xl font-semibold font-mono text-indigo-500">{pendingCount}</span>
-                <span className="text-xs text-slate-400 font-medium">Not In Yet</span>
+                <span className="text-xl font-bold tabular-nums text-foreground">{pendingCount}</span>
+                <span className="text-xs text-muted-foreground">Not in yet</span>
               </div>
-              <div className="mt-2 h-1.5 w-full bg-slate-200 dark:bg-white/10 rounded-sm overflow-hidden">
+              <div className="mt-2 h-1.5 w-full bg-muted rounded-full overflow-hidden">
                 <div
                   style={{ width: `${Math.round((pendingCount / totalCount) * 100)}%` }}
-                  className="h-full bg-indigo-500 rounded-sm"
+                  className="h-full bg-slate-400 dark:bg-slate-500 rounded-full"
                 />
               </div>
             </div>
           </div>
 
-          {/* 5-Day Weekly Attendance Rhythm Capsules (Mon–Fri) */}
-          <div className="p-4 rounded-md bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-indigo-500" />
-                <span>Weekly Attendance Rhythm</span>
-              </span>
-              <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+          {/* 5-Day Weekly Attendance Rhythm (Mon–Fri) */}
+          <div className="p-4 rounded-sm border bg-card">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
+              <span className="text-sm font-semibold text-foreground">Weekly attendance rhythm</span>
+              <span className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <span>Selected:</span>
-                <span className="font-bold text-slate-800 dark:text-white">
+                <span className="font-medium text-foreground">
                   {selectedDay ? selectedDay.dayName : 'Custom Telemetry'}
                 </span>
                 {selectedDay && (
-                  <span>
+                  <span className="tabular-nums">
                     ({selectedDay.present}/{selectedDay.total})
                   </span>
                 )}
               </span>
             </div>
 
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
               {weeklyData.map((day) => {
                 const isSelected = !selectedStaff && selectedDay?.day === day.day;
                 return (
@@ -847,39 +817,34 @@ export function AttendanceChart({
                       setSelectedStaff(null);
                       setSelectedDay(day);
                     }}
+                    aria-pressed={isSelected}
                     className={cn(
-                      'flex flex-col items-center justify-between p-2.5 rounded-md border text-center transition-all cursor-pointer select-none relative group/day',
+                      'flex flex-col items-center justify-between px-1 py-2.5 rounded-sm border text-center transition-colors cursor-pointer select-none min-w-0',
                       isSelected
-                        ? 'bg-indigo-500/15 dark:bg-indigo-500/25 border-indigo-500 ring-2 ring-indigo-500/30 shadow-sm'
-                        : 'bg-white dark:bg-white/5 border-slate-200/80 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/20'
+                        ? 'bg-accent border-primary dark:border-indigo-400'
+                        : 'bg-card hover:bg-muted/60'
                     )}
                   >
-                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                      {day.day}
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">{day.date}</span>
+                    <span className="text-xs font-semibold text-foreground">{day.day}</span>
+                    <span className="text-xs text-muted-foreground font-mono truncate max-w-full">{day.date}</span>
 
                     {/* Mini Fill Indicator */}
-                    <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-sm my-2 overflow-hidden">
+                    <div className="w-full h-1.5 bg-muted rounded-full my-2 overflow-hidden">
                       <div
                         style={{ width: `${day.rate}%` }}
                         className={cn(
-                          'h-full rounded-sm transition-all',
-                          day.rate >= 98
-                            ? 'bg-emerald-500'
-                            : day.rate >= 95
-                            ? 'bg-blue-500'
-                            : 'bg-amber-500'
+                          'h-full rounded-full transition-[width]',
+                          day.rate >= 95 ? 'bg-emerald-500' : 'bg-amber-500'
                         )}
                       />
                     </div>
 
-                    <span className="text-xs font-mono font-bold text-slate-900 dark:text-white">
+                    <span className="text-xs font-semibold tabular-nums text-foreground">
                       {day.rate.toFixed(0)}%
                     </span>
 
                     {day.isToday && (
-                      <span className="mt-1 text-xs font-semibold uppercase px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+                      <span className="mt-1 text-xs font-medium text-accent-foreground">
                         Today
                       </span>
                     )}
@@ -891,140 +856,95 @@ export function AttendanceChart({
         </div>
       </div>
 
-      {/* ─── 3. SUPERADMIN LIVE ARRIVAL & TIME TRACKING ROSTER ─────────────── */}
-      <div className="pt-4 border-t border-slate-200/80 dark:border-white/5 relative z-10">
+      {/* ─── 3. LIVE ARRIVAL & TIME TRACKING ROSTER ──────────────────────── */}
+      <div className="pt-4 border-t">
         {/* Sub-Header with Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
-          <div className="flex items-center gap-2.5">
-            <span className="size-2 rounded-full bg-emerald-500" />
-            <div>
-              <div className="flex items-center gap-2">
-                <h4 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
-                  Live Office Arrivals & Punch Times
-                </h4>
-                {selectedStaff && (
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-sm bg-blue-500/15 text-blue-400 border border-blue-500/30 flex items-center gap-1">
-                    <span>Active: {selectedStaff.firstName}</span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        resetToToday();
-                      }}
-                      className="hover:text-white"
-                    >
-                      ×
-                    </button>
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Click any staff member to inspect their personal punctuality & gauge telemetry
-              </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h4 className="text-sm font-semibold text-foreground">
+                Live Office Arrivals & Punch Times
+              </h4>
+              {selectedStaff && (
+                <span className="text-xs pl-1.5 pr-0.5 py-0.5 rounded-sm bg-accent text-accent-foreground font-medium flex items-center gap-1">
+                  <span>Active: {selectedStaff.firstName}</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      resetToToday();
+                    }}
+                    className="size-4 inline-flex items-center justify-center rounded-sm hover:bg-card transition-colors cursor-pointer"
+                    aria-label="Clear selected staff"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </span>
+              )}
             </div>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Click any staff member to inspect their personal punctuality & gauge telemetry
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             {/* Live Search */}
             <div className="relative">
-              <Search className="size-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="size-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search staff / dept..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-7 pr-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 w-36 sm:w-44"
+                className="h-8 pl-8 pr-7 text-xs rounded-md bg-card border border-input text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring w-40 sm:w-48"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  aria-label="Clear search"
                 >
-                  <X className="size-3" />
+                  <X className="size-3.5" />
                 </button>
               )}
             </div>
 
-            {/* Filter Tabs */}
-            <div className="flex items-center p-0.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
-              <button
-                type="button"
-                onClick={() => setStatusFilter('ALL')}
-                className={cn(
-                  'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
-                  statusFilter === 'ALL'
-                    ? 'bg-slate-900 text-white dark:bg-white/20'
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                )}
-              >
+            {/* Filter Segmented Control */}
+            <div className="flex items-center gap-0.5 p-0.5 rounded-md bg-muted">
+              <button type="button" onClick={() => setStatusFilter('ALL')} className={segItemClass(statusFilter === 'ALL')}>
                 All ({roster.length})
               </button>
-              <button
-                type="button"
-                onClick={() => setStatusFilter('ARRIVED')}
-                className={cn(
-                  'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
-                  statusFilter === 'ARRIVED'
-                    ? 'bg-emerald-600 text-white'
-                    : 'text-slate-500 hover:text-emerald-500'
-                )}
-              >
+              <button type="button" onClick={() => setStatusFilter('ARRIVED')} className={segItemClass(statusFilter === 'ARRIVED')}>
                 In ({arrivedCount})
               </button>
-              <button
-                type="button"
-                onClick={() => setStatusFilter('PENDING')}
-                className={cn(
-                  'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
-                  statusFilter === 'PENDING'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-500 hover:text-indigo-400'
-                )}
-              >
+              <button type="button" onClick={() => setStatusFilter('PENDING')} className={segItemClass(statusFilter === 'PENDING')}>
                 Pending ({pendingCount})
               </button>
               {lateCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setStatusFilter('LATE')}
-                  className={cn(
-                    'px-2 py-1 rounded-sm font-bold transition-all cursor-pointer',
-                    statusFilter === 'LATE'
-                      ? 'bg-amber-600 text-white'
-                      : 'text-slate-500 hover:text-amber-400'
-                  )}
-                >
+                <button type="button" onClick={() => setStatusFilter('LATE')} className={segItemClass(statusFilter === 'LATE')}>
                   Late ({lateCount})
                 </button>
               )}
             </div>
 
             {/* View Switcher: Cards vs Table */}
-            <div className="flex items-center p-0.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+            <div className="flex items-center gap-0.5 p-0.5 rounded-md bg-muted">
               <button
                 type="button"
                 onClick={() => setViewMode('cards')}
-                className={cn(
-                  'p-1.5 rounded-sm transition-all cursor-pointer',
-                  viewMode === 'cards'
-                    ? 'bg-slate-900 text-white dark:bg-white/20'
-                    : 'text-slate-400 hover:text-white'
-                )}
+                className={cn(segItemClass(viewMode === 'cards'), 'w-7 px-0 inline-flex items-center justify-center')}
                 title="Cards Grid View"
+                aria-label="Cards view"
               >
                 <LayoutGrid className="size-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={cn(
-                  'p-1.5 rounded-sm transition-all cursor-pointer',
-                  viewMode === 'table'
-                    ? 'bg-slate-900 text-white dark:bg-white/20'
-                    : 'text-slate-400 hover:text-white'
-                )}
+                className={cn(segItemClass(viewMode === 'table'), 'w-7 px-0 inline-flex items-center justify-center')}
                 title="Compact Table Roster"
+                aria-label="Table view"
               >
                 <ListFilter className="size-3.5" />
               </button>
@@ -1032,9 +952,9 @@ export function AttendanceChart({
           </div>
         </div>
 
-        {/* ─── Cards View: Full Employee Grid with Check-in / Out Timestamps ── */}
+        {/* ─── Cards View ─────────────────────────────────────────────────── */}
         {viewMode === 'cards' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {filteredRoster.map((person) => {
               const initials =
                 `${person.firstName?.[0] || ''}${person.lastName?.[0] || ''}`.toUpperCase() || 'SX';
@@ -1052,67 +972,57 @@ export function AttendanceChart({
                     }
                   }}
                   className={cn(
-                    'flex items-center justify-between gap-3 p-3 rounded-md border transition-all cursor-pointer select-none group/card',
+                    'flex items-center justify-between gap-3 p-3 rounded-sm border transition-colors cursor-pointer select-none',
                     isSelected
-                      ? 'bg-blue-500/10 dark:bg-blue-500/15 border-blue-500 ring-2 ring-blue-500/30 shadow-lg scale-[1.02]'
-                      : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200/60 dark:border-white/5 hover:border-blue-500/40 hover:bg-slate-100/60 dark:hover:bg-white/[0.04]'
+                      ? 'bg-accent border-primary dark:border-indigo-400'
+                      : 'bg-card hover:bg-muted/60'
                   )}
                 >
                   {/* Left: Avatar & Info */}
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div
-                      className={cn(
-                        'size-9 rounded-md border flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-sm',
-                        person.hasPunchedIn
-                          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-                          : 'bg-slate-200 dark:bg-white/5 text-slate-500 border-slate-300 dark:border-white/10'
+                    <div className="relative shrink-0">
+                      <div className="size-8 rounded-full flex items-center justify-center font-semibold text-xs bg-muted text-foreground">
+                        {initials}
+                      </div>
+                      {person.hasPunchedIn && (
+                        <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-card" />
                       )}
-                    >
-                      {initials}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                        <p className="text-sm font-medium text-foreground truncate">
                           {person.fullName}
                         </p>
-                        <span className="text-xs font-mono text-slate-400 shrink-0">
+                        <span className="text-xs font-mono text-muted-foreground shrink-0">
                           {person.employeeCode}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400 truncate mt-0.5">
+                      <p className="text-xs text-muted-foreground truncate mt-0.5">
                         {person.deptName} · {person.position}
                       </p>
                     </div>
                   </div>
 
-                  {/* Right: Check In / Out Telemetry */}
+                  {/* Right: Check In / Out */}
                   <div className="flex flex-col items-end shrink-0 text-right">
                     {person.hasPunchedIn ? (
                       <>
-                        <div className="flex items-center gap-1 text-xs font-mono font-bold text-slate-900 dark:text-white">
-                          <LogIn className="size-3 text-emerald-500" />
+                        <div className="flex items-center gap-1 text-xs font-mono font-semibold text-foreground">
+                          <LogIn className="size-3.5 text-muted-foreground" />
                           <span>{person.firstInAt}</span>
                         </div>
-                        <div className="flex items-center gap-1 text-xs font-mono text-slate-400 mt-0.5">
+                        <div className="text-xs mt-0.5">
                           {person.hasPunchedOut ? (
-                            <>
-                              <LogOut className="size-2.5 text-slate-400" />
-                              <span>Out {person.lastOutAt}</span>
-                            </>
+                            <span className="font-mono text-muted-foreground">Out {person.lastOutAt}</span>
                           ) : (
-                            <span className="text-emerald-500 font-semibold flex items-center gap-1">
-                              In Office
-                            </span>
+                            <span className="font-medium text-emerald-700 dark:text-emerald-400">In Office</span>
                           )}
                         </div>
                       </>
                     ) : (
                       <>
-                        <span className="text-xs font-mono font-semibold text-slate-400 flex items-center gap-1">
-                          <Clock className="size-3 text-slate-500" />
-                          <span>Pending</span>
-                        </span>
-                        <span className="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-1.5 py-0.2 rounded mt-0.5">
+                        <span className="text-xs font-medium text-muted-foreground">Pending</span>
+                        <span className="text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded-sm mt-0.5">
                           Not In Yet
                         </span>
                       </>
@@ -1124,23 +1034,23 @@ export function AttendanceChart({
           </div>
         )}
 
-        {/* ─── Table View: High-Density Superadmin Roster ──────────────────── */}
+        {/* ─── Table View ─────────────────────────────────────────────────── */}
         {viewMode === 'table' && (
-          <div className="rounded-md border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.01] overflow-hidden">
+          <div className="rounded-md border overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100 dark:bg-white/[0.03] text-slate-400 uppercase text-xs font-bold border-b border-slate-200/80 dark:border-white/5">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-muted/60 text-muted-foreground uppercase text-xs font-medium tracking-wide border-b">
                   <tr>
-                    <th className="py-2.5 px-3">Staff Member</th>
-                    <th className="py-2.5 px-3">Department & Role</th>
-                    <th className="py-2.5 px-3">Check In (BST)</th>
-                    <th className="py-2.5 px-3">Check Out (BST)</th>
-                    <th className="py-2.5 px-3">Worked Duration</th>
-                    <th className="py-2.5 px-3">Compliance</th>
-                    <th className="py-2.5 px-3">Status</th>
+                    <th className="py-2.5 px-3 font-medium">Staff Member</th>
+                    <th className="py-2.5 px-3 font-medium">Department & Role</th>
+                    <th className="py-2.5 px-3 font-medium">Check In (BST)</th>
+                    <th className="py-2.5 px-3 font-medium">Check Out (BST)</th>
+                    <th className="py-2.5 px-3 font-medium">Worked Duration</th>
+                    <th className="py-2.5 px-3 font-medium">Compliance</th>
+                    <th className="py-2.5 px-3 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/60 dark:divide-white/5">
+                <tbody className="divide-y">
                   {filteredRoster.map((person) => {
                     const initials =
                       `${person.firstName?.[0] || ''}${person.lastName?.[0] || ''}`.toUpperCase() || 'SX';
@@ -1159,75 +1069,65 @@ export function AttendanceChart({
                         }}
                         className={cn(
                           'transition-colors cursor-pointer select-none',
-                          isSelected
-                            ? 'bg-blue-500/15 dark:bg-blue-500/20 text-white font-medium'
-                            : 'hover:bg-slate-100/60 dark:hover:bg-white/[0.03]'
+                          isSelected ? 'bg-accent' : 'hover:bg-muted/50'
                         )}
                       >
                         <td className="py-2.5 px-3">
                           <div className="flex items-center gap-2">
-                            <div className="size-6 rounded-sm bg-indigo-500/15 text-indigo-400 font-mono font-bold flex items-center justify-center text-xs">
+                            <div className="size-7 rounded-full bg-muted text-foreground font-semibold flex items-center justify-center text-xs shrink-0">
                               {initials}
                             </div>
                             <div>
-                              <span className="font-bold text-slate-900 dark:text-white block">
+                              <span className="font-medium text-foreground block whitespace-nowrap">
                                 {person.fullName}
                               </span>
-                              <span className="text-xs font-mono text-slate-400">
+                              <span className="text-xs font-mono text-muted-foreground">
                                 {person.employeeCode}
                               </span>
                             </div>
                           </div>
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="text-slate-700 dark:text-slate-300 font-medium block">
-                            {person.deptName}
-                          </span>
-                          <span className="text-xs text-slate-400">{person.position}</span>
+                          <span className="text-foreground block">{person.deptName}</span>
+                          <span className="text-xs text-muted-foreground">{person.position}</span>
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-semibold">
+                        <td className="py-2.5 px-3 font-mono text-xs">
                           {person.firstInAt ? (
-                            <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                              <LogIn className="size-3" />
-                              {person.firstInAt}
-                            </span>
+                            <span className="text-foreground font-semibold">{person.firstInAt}</span>
                           ) : (
-                            <span className="text-slate-400">--:--</span>
+                            <span className="text-muted-foreground">--:--</span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 font-mono">
+                        <td className="py-2.5 px-3 font-mono text-xs">
                           {person.lastOutAt ? (
-                            <span className="text-slate-600 dark:text-slate-300 flex items-center gap-1">
-                              <LogOut className="size-3 text-slate-400" />
-                              {person.lastOutAt}
-                            </span>
+                            <span className="text-foreground">{person.lastOutAt}</span>
                           ) : person.hasPunchedIn ? (
-                            <span className="text-emerald-500 font-semibold text-xs">Active Now</span>
+                            <span className="font-sans font-medium text-emerald-700 dark:text-emerald-400">Active Now</span>
                           ) : (
-                            <span className="text-slate-400">--:--</span>
+                            <span className="text-muted-foreground">--:--</span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-mono text-xs text-foreground">
                           {person.workedFormatted || '--'}
                         </td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-blue-400">
+                        <td className="py-2.5 px-3 tabular-nums text-foreground">
                           {person.personalRate}%
                         </td>
                         <td className="py-2.5 px-3">
                           {person.statusKey === 'COMPLETED' ? (
-                            <span className="px-2 py-0.5 rounded-sm text-xs font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                            <span className={cn(statusTagBase, statusTag.COMPLETED)}>
                               Completed ({person.workedFormatted || 'Shift'})
                             </span>
                           ) : person.statusKey === 'IN_OFFICE' ? (
-                            <span className="px-2 py-0.5 rounded-sm text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 w-fit">
+                            <span className={cn(statusTagBase, statusTag.IN_OFFICE)}>
                               In Office
                             </span>
                           ) : person.statusKey === 'LATE' ? (
-                            <span className="px-2 py-0.5 rounded-sm text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            <span className={cn(statusTagBase, statusTag.LATE)}>
                               Late (+{person.lateMinutes}m)
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-sm text-xs font-bold bg-slate-200 dark:bg-white/10 text-slate-500">
+                            <span className={cn(statusTagBase, statusTag.PENDING)}>
                               Pending Arrival
                             </span>
                           )}
@@ -1242,157 +1142,142 @@ export function AttendanceChart({
         )}
 
         {filteredRoster.length === 0 && (
-          <div className="py-8 text-center text-slate-400 text-xs">
+          <div className="py-8 text-center text-muted-foreground text-sm">
             No employees found matching &quot;{searchQuery}&quot; with filter &quot;{statusFilter}&quot;.
           </div>
         )}
       </div>
 
-      {/* ─── 4. SUPERADMIN FULL AUDIT MODAL DIALOG (Portaled to Body) ─────── */}
+      {/* ─── 4. FULL AUDIT MODAL DIALOG (Portaled to Body) ───────────────── */}
       {mounted && isModalOpen && typeof document !== 'undefined' && createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 pb-16 md:pb-6 bg-black/85 backdrop-blur-md animate-fadeIn">
-          <div className="w-full max-w-5xl h-[84dvh] sm:h-[85vh] max-h-[740px] rounded-md sm:rounded-md border border-white/15 bg-slate-950 shadow-lg flex flex-col overflow-hidden relative">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 pb-16 md:pb-6 bg-black/50 dark:bg-black/70 animate-fadeIn">
+          <div className="w-full max-w-5xl h-[84dvh] sm:h-[85vh] max-h-[740px] rounded-md border bg-popover text-popover-foreground shadow-lg flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="p-3.5 sm:p-6 pb-3 sm:pb-4 border-b border-white/10 shrink-0 flex items-center justify-between bg-slate-950">
-              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div className="size-9 sm:size-10 rounded-md sm:rounded-md bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
-                  <ShieldCheck className="size-4.5 sm:size-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm sm:text-lg font-semibold text-white truncate sm:whitespace-normal">
-                    Superadmin Attendance & Punch Telemetry
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-0.5 truncate sm:whitespace-normal">
-                    Live operational audit of all {totalCount} workforce check-in and check-out logs
-                  </p>
-                </div>
+            <div className="p-4 sm:px-6 sm:py-5 border-b shrink-0 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground truncate sm:whitespace-normal">
+                  Superadmin Attendance & Punch Telemetry
+                </h3>
+                <p className="text-sm text-muted-foreground mt-0.5 truncate sm:whitespace-normal">
+                  Live operational audit of all {totalCount} workforce check-in and check-out logs
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="size-8 sm:size-9 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
+                className="size-9 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer shrink-0"
+                aria-label="Close"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            {/* Modal Quick Controls Toolbar */}
-            <div className="px-3.5 sm:px-6 py-2.5 sm:py-3 border-b border-white/5 bg-white/[0.02] shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            {/* Modal Toolbar */}
+            <div className="px-4 sm:px-6 py-3 border-b bg-muted/40 shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
               <div className="relative flex-1 min-w-0 w-full sm:max-w-md">
-                <Search className="size-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search by name, ID or department..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-md bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full h-9 pl-9 pr-3 text-sm rounded-md bg-card border border-input text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </div>
 
-              <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto w-full sm:w-auto justify-end">
-                <button
-                  type="button"
-                  onClick={exportRosterCSV}
-                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-400 transition-all cursor-pointer"
-                >
-                  <FileSpreadsheet className="size-3.5" />
+              <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                <Button type="button" variant="outline" size="sm" onClick={exportRosterCSV}>
+                  <FileSpreadsheet className="size-3.5 text-muted-foreground" />
                   <span>Export CSV Log</span>
-                </button>
-                <Link
-                  href="/attendance"
-                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-all cursor-pointer"
-                >
-                  <span>Terminal</span>
-                  <ExternalLink className="size-3.5" />
-                </Link>
+                </Button>
+                <Button asChild size="sm">
+                  <Link href="/attendance">
+                    <span>Terminal</span>
+                    <ExternalLink className="size-3.5" />
+                  </Link>
+                </Button>
               </div>
             </div>
 
-            {/* Modal Table Container - Scrollable area */}
+            {/* Modal Table - Scrollable area */}
             <div className="flex-1 min-h-0 overflow-y-auto overflow-x-auto p-3 sm:p-6">
-              <div className="rounded-md sm:rounded-md border border-white/10 bg-white/[0.01] overflow-hidden">
-                <table className="w-full min-w-[760px] text-left text-xs">
-                  <thead className="bg-white/[0.04] text-slate-400 uppercase text-xs font-bold border-b border-white/10 sticky top-0 backdrop-blur-md">
+              <div className="rounded-md border overflow-hidden">
+                <table className="w-full min-w-[760px] text-left text-sm">
+                  <thead className="bg-muted text-muted-foreground uppercase text-xs tracking-wide border-b sticky top-0">
                     <tr>
-                      <th className="py-3 px-4 min-w-[170px]">Employee</th>
-                      <th className="py-3 px-4 min-w-[130px]">Department</th>
-                      <th className="py-3 px-4 min-w-[105px]">First In (BST)</th>
-                      <th className="py-3 px-4 min-w-[105px]">Last Out (BST)</th>
-                      <th className="py-3 px-4 min-w-[80px]">Worked</th>
-                      <th className="py-3 px-4 min-w-[85px]">Compliance</th>
-                      <th className="py-3 px-4 min-w-[115px]">Status</th>
-                      <th className="py-3 px-4 text-right min-w-[80px]">Action</th>
+                      <th className="py-3 px-4 font-medium min-w-[170px]">Employee</th>
+                      <th className="py-3 px-4 font-medium min-w-[130px]">Department</th>
+                      <th className="py-3 px-4 font-medium min-w-[105px]">First In (BST)</th>
+                      <th className="py-3 px-4 font-medium min-w-[105px]">Last Out (BST)</th>
+                      <th className="py-3 px-4 font-medium min-w-[80px]">Worked</th>
+                      <th className="py-3 px-4 font-medium min-w-[85px]">Compliance</th>
+                      <th className="py-3 px-4 font-medium min-w-[115px]">Status</th>
+                      <th className="py-3 px-4 font-medium text-right min-w-[80px]">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y">
                     {filteredRoster.map((person) => {
                       const initials =
                         `${person.firstName?.[0] || ''}${person.lastName?.[0] || ''}`.toUpperCase() || 'SX';
 
                       return (
-                        <tr key={person.id} className="hover:bg-white/[0.02] transition-colors">
+                        <tr key={person.id} className="hover:bg-muted/50 transition-colors">
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-2.5">
-                              <div className="size-7 rounded-sm bg-indigo-500/20 text-indigo-300 font-mono font-bold flex items-center justify-center text-xs shrink-0">
+                              <div className="size-7 rounded-full bg-muted text-foreground font-semibold flex items-center justify-center text-xs shrink-0">
                                 {initials}
                               </div>
                               <div className="min-w-0">
-                                <span className="font-bold text-white block truncate">{person.fullName}</span>
-                                <span className="text-xs font-mono text-slate-400">
+                                <span className="font-medium text-foreground block truncate">{person.fullName}</span>
+                                <span className="text-xs font-mono text-muted-foreground">
                                   {person.employeeCode}
                                 </span>
                               </div>
                             </div>
                           </td>
                           <td className="py-3 px-4">
-                            <span className="text-slate-300 font-medium block">{person.deptName}</span>
-                            <span className="text-xs text-slate-500">{person.position}</span>
+                            <span className="text-foreground block">{person.deptName}</span>
+                            <span className="text-xs text-muted-foreground">{person.position}</span>
                           </td>
-                          <td className="py-3 px-4 font-mono font-semibold">
+                          <td className="py-3 px-4 font-mono text-xs">
                             {person.firstInAt ? (
-                              <span className="text-emerald-400 flex items-center gap-1.5">
-                                <LogIn className="size-3" />
-                                {person.firstInAt}
-                              </span>
+                              <span className="text-foreground font-semibold">{person.firstInAt}</span>
                             ) : (
-                              <span className="text-slate-500">Not Punched</span>
+                              <span className="font-sans text-muted-foreground">Not Punched</span>
                             )}
                           </td>
-                          <td className="py-3 px-4 font-mono">
+                          <td className="py-3 px-4 font-mono text-xs">
                             {person.lastOutAt ? (
-                              <span className="text-slate-300 flex items-center gap-1.5">
-                                <LogOut className="size-3 text-slate-400" />
-                                {person.lastOutAt}
-                              </span>
+                              <span className="text-foreground">{person.lastOutAt}</span>
                             ) : person.hasPunchedIn ? (
-                              <span className="text-emerald-400 font-bold text-xs flex items-center gap-1">
+                              <span className="font-sans font-medium text-emerald-700 dark:text-emerald-400">
                                 Active Shift
                               </span>
                             ) : (
-                              <span className="text-slate-500">--</span>
+                              <span className="text-muted-foreground">--</span>
                             )}
                           </td>
-                          <td className="py-3 px-4 font-mono text-slate-300">
+                          <td className="py-3 px-4 font-mono text-xs text-foreground">
                             {person.workedFormatted || '--'}
                           </td>
-                          <td className="py-3 px-4 font-mono font-bold text-blue-400">
+                          <td className="py-3 px-4 tabular-nums text-foreground">
                             {person.personalRate}%
                           </td>
                           <td className="py-3 px-4">
                             {person.statusKey === 'COMPLETED' ? (
-                              <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                              <span className={cn(statusTagBase, statusTag.COMPLETED)}>
                                 Completed ({person.workedFormatted || 'Shift'})
                               </span>
                             ) : person.statusKey === 'IN_OFFICE' ? (
-                              <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              <span className={cn(statusTagBase, statusTag.IN_OFFICE)}>
                                 In Office
                               </span>
                             ) : person.statusKey === 'LATE' ? (
-                              <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                              <span className={cn(statusTagBase, statusTag.LATE)}>
                                 Late (+{person.lateMinutes}m)
                               </span>
                             ) : (
-                              <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-white/10 text-slate-400">
+                              <span className={cn(statusTagBase, statusTag.PENDING)}>
                                 Pending Arrival
                               </span>
                             )}
@@ -1400,10 +1285,10 @@ export function AttendanceChart({
                           <td className="py-3 px-4 text-right whitespace-nowrap">
                             <Link
                               href={`/attendance?employeeId=${person.id}`}
-                              className="text-indigo-400 hover:text-indigo-300 font-bold text-xs inline-flex items-center gap-1 justify-end hover:underline"
+                              className="text-primary dark:text-indigo-300 font-medium text-xs inline-flex items-center gap-1 justify-end hover:underline underline-offset-4"
                             >
                               <span>Inspect</span>
-                              <ArrowRight className="size-3" />
+                              <ArrowRight className="size-3.5" />
                             </Link>
                           </td>
                         </tr>
@@ -1414,14 +1299,23 @@ export function AttendanceChart({
               </div>
             </div>
 
-            {/* Modal Footer Summary - Fixed and NEVER clipped! */}
-            <div className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-t border-white/10 bg-slate-950 shrink-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-3 text-xs text-slate-400">
-              <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-                <span className="text-emerald-400 font-bold whitespace-nowrap">● {arrivedCount} Arrived</span>
-                <span className="text-indigo-400 font-bold whitespace-nowrap">● {pendingCount} Pending</span>
-                <span className="text-amber-400 font-bold whitespace-nowrap">● {lateCount} Late</span>
+            {/* Modal Footer Summary */}
+            <div className="px-4 sm:px-6 py-3 border-t shrink-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-3 text-xs">
+              <div className="flex items-center gap-3 sm:gap-4 flex-wrap text-foreground font-medium">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="size-2 rounded-full bg-emerald-500" />
+                  {arrivedCount} Arrived
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="size-2 rounded-full bg-slate-400" />
+                  {pendingCount} Pending
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="size-2 rounded-full bg-amber-500" />
+                  {lateCount} Late
+                </span>
               </div>
-              <span className="font-mono text-slate-400 whitespace-nowrap text-xs">
+              <span className="font-mono text-muted-foreground whitespace-nowrap">
                 Shift: 09:00 AM – 06:00 PM BST
               </span>
             </div>

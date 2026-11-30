@@ -11,11 +11,8 @@ import {
   Receipt,
   CheckSquare,
   CreditCard,
-  Sparkles,
-  MapPin,
   CheckCircle2,
   ChevronRight,
-  TrendingUp,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LeaveRequestModal } from '@/components/leave/LeaveRequestModal';
@@ -149,74 +146,67 @@ export function DashboardHero({
   const displayName = user?.employeeName || user?.email?.split('@')[0] || 'Team Member';
 
   return (
-    <div className="relative overflow-hidden rounded-md border border-slate-200/80 dark:border-slate-800 bg-slate-900 p-6 lg:p-7 text-white shadow-md">
-      <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
-      <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+    <div className="rounded-md border bg-card text-card-foreground p-4 sm:p-6 shadow-xs">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         {/* Left: Personalized Greeting & Live Clock */}
-        <div className="space-y-2">
-          {/* Status Badges Row */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-              <span className="size-2 rounded-full bg-emerald-400" />
+        <div className="space-y-2 min-w-0">
+          {/* Status Row */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="size-2 rounded-full bg-emerald-500" />
               Dhaka HQ Operational
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 font-mono">
-              <Clock className="size-3 text-indigo-400" />
+            <span className="font-mono font-medium tabular-nums text-foreground">
               {timeStr || '16:30:00 PM'}
             </span>
-            <span className="text-xs text-slate-400 hidden sm:inline">• {dateStr}</span>
+            <span className="text-muted-foreground hidden sm:inline">{dateStr}</span>
           </div>
 
           {/* Heading */}
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white flex items-center gap-2.5">
-            <span>{greeting}, {displayName}</span>
-            <span className="inline-block animate-wave origin-bottom-right">👋</span>
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+            {greeting}, {displayName}
           </h1>
 
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-            Welcome back to SeloraX EMS. Track team workloads, approve requests, and monitor presence in real time.
+          <p className="text-sm text-muted-foreground max-w-xl">
+            Track team workloads, approve requests, and monitor presence in real time.
           </p>
         </div>
 
         {/* Right: Presence Station & Quick Action Dock */}
-        <div className="w-full lg:w-auto flex flex-col items-start lg:items-end gap-3.5 pt-2 lg:pt-0">
-          {/* Dedicated Workday Presence Pod */}
-          <div className="w-full sm:w-[430px] rounded-md bg-slate-950/80 border border-slate-700/70 p-4 shadow-md ring-1 ring-white/10">
-            <div className="flex items-center justify-between gap-2 mb-2.5">
+        <div className="w-full lg:w-auto flex flex-col items-stretch lg:items-end gap-3">
+          {/* Workday Presence Panel */}
+          <div className="w-full sm:w-[430px] rounded-md border bg-muted/50 p-4">
+            <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <span className="relative flex size-2.5">
-                  <span
-                    className={`relative inline-flex rounded-full size-2.5 ${
-                      isCheckedIn
-                        ? 'bg-emerald-500'
-                        : isCheckedOut
-                        ? 'bg-indigo-500'
-                        : 'bg-amber-500'
-                    }`}
-                  />
-                </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                <span
+                  className={`inline-flex rounded-full size-2 ${
+                    isCheckedIn
+                      ? 'bg-emerald-500'
+                      : isCheckedOut
+                      ? 'bg-slate-400'
+                      : 'bg-amber-500'
+                  }`}
+                />
+                <span className="text-sm font-semibold text-foreground">
                   {isCheckedIn
-                    ? 'Active Workday'
+                    ? 'Active workday'
                     : isCheckedOut
-                    ? 'Workday Finished'
-                    : 'Awaiting Check-In'}
+                    ? 'Workday finished'
+                    : 'Awaiting check-in'}
                 </span>
               </div>
 
-              {/* Status / Stopwatch Badge */}
+              {/* Status / Stopwatch */}
               {isCheckedIn ? (
-                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-xs">
-                  <Clock className="size-3 text-emerald-400 animate-pulse" />
-                  <span>{elapsed || '00:00:00'}</span>
-                </div>
+                <span className="font-mono font-semibold tabular-nums text-sm text-emerald-700 dark:text-emerald-400">
+                  {elapsed || '00:00:00'}
+                </span>
               ) : isCheckedOut ? (
-                <span className="text-xs font-bold text-emerald-400 font-mono">
+                <span className="text-xs font-semibold font-mono text-emerald-700 dark:text-emerald-400">
                   {formatDuration(attendance?.workedMinutes || 0)} Worked
                 </span>
               ) : (
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-muted-foreground font-mono">
                   Shift: 09:00 – 17:00
                 </span>
               )}
@@ -225,38 +215,37 @@ export function DashboardHero({
             {/* Main Action Button */}
             <div>
               {isCheckedOut ? (
-                <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-                  <span className="flex items-center gap-2 font-bold whitespace-nowrap">
-                    <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
-                    Shift Completed Today
+                <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 rounded-md border border-emerald-200 bg-card dark:border-emerald-500/30 text-sm">
+                  <span className="flex items-center gap-2 font-medium text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                    <CheckCircle2 className="size-4 shrink-0" />
+                    Shift completed today
                   </span>
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <button
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Button
+                      size="sm"
+                      variant="outline"
                       onClick={() => resumeShift()}
                       disabled={isPunching}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm transition-all cursor-pointer whitespace-nowrap"
                       title="Accidentally checked out? Click to resume shift"
                     >
                       <RotateCcw className={`size-3.5 ${isPunching ? 'animate-spin' : ''}`} />
                       <span>{isPunching ? 'Resuming...' : 'Resume Shift'}</span>
-                    </button>
+                    </Button>
                     <Link
                       href="/attendance"
-                      className="text-xs text-slate-400 hover:text-white underline font-medium whitespace-nowrap"
+                      className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-primary dark:hover:text-indigo-300 whitespace-nowrap transition-colors"
                     >
-                      Logs →
+                      Logs
                     </Link>
                   </div>
                 </div>
               ) : (
-                <button
+                <Button
                   onClick={handlePunchAction}
                   disabled={isPunching}
-                  className={`w-full flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-md font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-lg cursor-pointer text-white ${
-                    isCheckedIn
-                      ? 'bg-amber-600 hover:bg-amber-500'
-                      : 'bg-emerald-600 hover:bg-emerald-500'
-                  }`}
+                  size="lg"
+                  variant={isCheckedIn ? 'outline' : 'default'}
+                  className="w-full"
                 >
                   {isPunching ? (
                     <>
@@ -272,17 +261,17 @@ export function DashboardHero({
                     <>
                       <LogIn className="size-4" />
                       <span>Check In Now</span>
-                      <span className="text-xs uppercase font-bold px-1.5 py-0.5 rounded bg-white/20 text-white ml-1">
+                      <span className="text-xs font-medium px-1.5 py-0.5 rounded-sm bg-white/15 text-primary-foreground">
                         Day Shift
                       </span>
                     </>
                   )}
-                </button>
+                </Button>
               )}
             </div>
 
             {/* Bottom info & link */}
-            <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400 px-0.5">
+            <div className="mt-3 flex items-center justify-between gap-2 text-xs text-muted-foreground">
               <span>
                 {isCheckedIn
                   ? `Checked in at ${formatTime(attendance?.firstInAt)}`
@@ -292,47 +281,37 @@ export function DashboardHero({
               </span>
               <Link
                 href="/attendance"
-                className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors flex items-center gap-0.5"
+                className="font-medium text-foreground hover:text-primary dark:hover:text-indigo-300 transition-colors flex items-center gap-0.5"
               >
                 <span>Terminal</span>
-                <ChevronRight className="size-3" />
+                <ChevronRight className="size-3.5" />
               </Link>
             </div>
           </div>
 
-          {/* Quick Action Shortcuts Bar */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
-            <button
-              onClick={() => setLeaveModalOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer"
-            >
-              <CalendarPlus className="size-3.5 text-indigo-400" />
+          {/* Quick Action Shortcuts */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+            <Button variant="outline" size="sm" className="h-9" onClick={() => setLeaveModalOpen(true)}>
+              <CalendarPlus className="size-4 text-muted-foreground" />
               <span>Apply Leave</span>
-            </button>
+            </Button>
 
-            <button
-              onClick={() => setExpenseModalOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer"
-            >
-              <Receipt className="size-3.5 text-emerald-400" />
+            <Button variant="outline" size="sm" className="h-9" onClick={() => setExpenseModalOpen(true)}>
+              <Receipt className="size-4 text-muted-foreground" />
               <span>Claim Expense</span>
-            </button>
+            </Button>
 
-            <button
-              onClick={() => setTaskModalOpen(true)}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700/70 text-slate-200 text-xs font-semibold whitespace-nowrap transition-all hover:border-slate-600 hover:text-white cursor-pointer"
-            >
-              <CheckSquare className="size-3.5 text-blue-400" />
+            <Button variant="outline" size="sm" className="h-9" onClick={() => setTaskModalOpen(true)}>
+              <CheckSquare className="size-4 text-muted-foreground" />
               <span>Assign Task</span>
-            </button>
+            </Button>
 
-            <Link
-              href="/payroll"
-              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 h-9 rounded-md bg-indigo-600 hover:bg-indigo-500 border border-indigo-500 text-white text-xs font-bold whitespace-nowrap transition-all shadow-md text-center"
-            >
-              <CreditCard className="size-3.5" />
-              <span>My Payslip</span>
-            </Link>
+            <Button asChild variant="outline" size="sm" className="h-9">
+              <Link href="/payroll">
+                <CreditCard className="size-4 text-muted-foreground" />
+                <span>My Payslip</span>
+              </Link>
+            </Button>
           </div>
         </div>
       </div>
