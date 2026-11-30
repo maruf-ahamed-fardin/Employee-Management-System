@@ -23,15 +23,21 @@
   --radius-3xl: 6px;
   --radius-4xl: 6px;
 
+  /* Weights tuned for Plus Jakarta Sans (variable) */
+  --font-weight-normal: 450;
+  --font-weight-medium: 550;
+  --font-weight-semibold: 650;
+  --font-weight-bold: 750;
+
   /* Neutral — graphite (replaces slate) */
   --color-slate-50: #f7f8fa;
   --color-slate-100: #eff1f4;
-  --color-slate-200: #e2e5ea;
-  --color-slate-300: #c4c9d2;
-  --color-slate-400: #868d9a;
-  --color-slate-500: #575e6b;
-  --color-slate-600: #414753;
-  --color-slate-700: #2f343d;
+  --color-slate-200: #dde1e7;
+  --color-slate-300: #bfc5ce;
+  --color-slate-400: #7b8290;
+  --color-slate-500: #4c5361;
+  --color-slate-600: #373d49;
+  --color-slate-700: #272b34;
   --color-slate-800: #23262d;
   --color-slate-900: #16181d;
   --color-slate-950: #0e0f12;
@@ -41,10 +47,10 @@
   --color-indigo-100: #e5e5f6;
   --color-indigo-200: #cbcaee;
   --color-indigo-300: #a9a7e1;
-  --color-indigo-400: #8582d0;
-  --color-indigo-500: #625fbd;
-  --color-indigo-600: #4a46a6;
-  --color-indigo-700: #37338e;
+  --color-indigo-400: #7e79e0;
+  --color-indigo-500: #5751d1;
+  --color-indigo-600: #4039b8;
+  --color-indigo-700: #312b9a;
   --color-indigo-800: #252175;
   --color-indigo-900: #1b1859;
   --color-indigo-950: #110f39;
@@ -67,10 +73,10 @@
   --color-blue-100: #ddeaf5;
   --color-blue-200: #bcd5ea;
   --color-blue-300: #90b9da;
-  --color-blue-400: #6399c5;
-  --color-blue-500: #417cad;
-  --color-blue-600: #326391;
-  --color-blue-700: #295076;
+  --color-blue-400: #5a9be0;
+  --color-blue-500: #357dc8;
+  --color-blue-600: #2565a8;
+  --color-blue-700: #1f5188;
   --color-blue-800: #22405e;
   --color-blue-900: #1c3349;
   --color-blue-950: #12202f;
@@ -80,10 +86,10 @@
   --color-emerald-100: #d9f1e3;
   --color-emerald-200: #b4e2c8;
   --color-emerald-300: #84cda7;
-  --color-emerald-400: #52b384;
-  --color-emerald-500: #2f9868;
-  --color-emerald-600: #237c54;
-  --color-emerald-700: #1e6345;
+  --color-emerald-400: #3fbf82;
+  --color-emerald-500: #1fa065;
+  --color-emerald-600: #168152;
+  --color-emerald-700: #126643;
   --color-emerald-800: #1a4f39;
   --color-emerald-900: #164130;
   --color-emerald-950: #0b251b;
@@ -93,10 +99,10 @@
   --color-amber-100: #f9edce;
   --color-amber-200: #f2d999;
   --color-amber-300: #eabf63;
-  --color-amber-400: #e0a63c;
-  --color-amber-500: #c98d22;
-  --color-amber-600: #a97117;
-  --color-amber-700: #875616;
+  --color-amber-400: #f0a92e;
+  --color-amber-500: #d98e12;
+  --color-amber-600: #b0700b;
+  --color-amber-700: #8c560c;
   --color-amber-800: #6f4617;
   --color-amber-900: #5d3b17;
   --color-amber-950: #351e09;
@@ -106,14 +112,23 @@
   --color-rose-100: #fae3e3;
   --color-rose-200: #f4caca;
   --color-rose-300: #eba5a5;
-  --color-rose-400: #de7676;
-  --color-rose-500: #cc4f4f;
-  --color-rose-600: #b33a3a;
-  --color-rose-700: #952f2f;
+  --color-rose-400: #ec6b6b;
+  --color-rose-500: #dc4343;
+  --color-rose-600: #c23030;
+  --color-rose-700: #a02626;
   --color-rose-800: #7b2a2a;
   --color-rose-900: #662727;
   --color-rose-950: #381111;
 
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* `font-mono` is used for times, IDs and figures: render them in the UI face
+     with tabular digits; real code blocks keep the monospace face below. */
+  --font-mono: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-code: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Semantic tokens resolve per element, so scoped themes (e.g. the brand sidebar) work */
+@theme inline {
   /* Semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -145,9 +160,6 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
-
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
@@ -159,29 +171,29 @@
   --brand-orange: #f37021;
   --brand-orange-hover: #d65a17;
 
-  --background: #f7f8fa;
-  --foreground: #111317;
+  --background: #f0f2f5;
+  --foreground: #0b0d12;
   --card: #ffffff;
-  --card-foreground: #111317;
+  --card-foreground: #0b0d12;
   --popover: #ffffff;
-  --popover-foreground: #111317;
+  --popover-foreground: #0b0d12;
   --primary: #252175;
   --primary-foreground: #ffffff;
-  --secondary: #eff1f4;
-  --secondary-foreground: #23262d;
-  --muted: #eff1f4;
-  --muted-foreground: #4b515d;
-  --accent: #f3f3fb;
+  --secondary: #eceef2;
+  --secondary-foreground: #1c1f26;
+  --muted: #eceef2;
+  --muted-foreground: #464c58;
+  --accent: #ecebfa;
   --accent-foreground: #252175;
-  --destructive: #b33a3a;
+  --destructive: #c23030;
   --destructive-foreground: #ffffff;
-  --border: #dcdfe5;
-  --input: #c9ced6;
-  --ring: #4a46a6;
+  --border: #d9dde4;
+  --input: #c3c9d2;
+  --ring: #4039b8;
 
-  --success: #237c54;
-  --warning: #a97117;
-  --info: #326391;
+  --success: #168152;
+  --warning: #b0700b;
+  --info: #2565a8;
 
   --sidebar: #ffffff;
   --sidebar-foreground: #2f343d;
@@ -190,8 +202,8 @@
   --sidebar-border: #dcdfe5;
 
   --brand-gradient: #252175;
-  --shadow-panel: 0 1px 2px 0 rgb(16 18 24 / 0.05);
-  --shadow-card: 0 1px 3px 0 rgb(16 18 24 / 0.08), 0 1px 2px -1px rgb(16 18 24 / 0.06);
+  --shadow-panel: 0 1px 2px 0 rgb(16 18 40 / 0.06), 0 1px 3px 0 rgb(16 18 40 / 0.04);
+  --shadow-card: 0 4px 12px -2px rgb(16 18 40 / 0.10), 0 2px 4px -2px rgb(16 18 40 / 0.06);
 }
 
 .dark {
@@ -201,29 +213,29 @@
   --brand-orange: #f58b4d;
   --brand-orange-hover: #f37021;
 
-  --background: #111215;
-  --foreground: #f3f4f6;
-  --card: #17191e;
-  --card-foreground: #f3f4f6;
-  --popover: #1c1f25;
-  --popover-foreground: #f3f4f6;
-  --primary: #625fbd;
+  --background: #0b0c0f;
+  --foreground: #f8f9fa;
+  --card: #15171c;
+  --card-foreground: #f8f9fa;
+  --popover: #1b1e24;
+  --popover-foreground: #f8f9fa;
+  --primary: #4f48d6;
   --primary-foreground: #ffffff;
-  --secondary: #22252c;
-  --secondary-foreground: #f3f4f6;
-  --muted: #22252c;
-  --muted-foreground: #aeb4bf;
+  --secondary: #22252d;
+  --secondary-foreground: #f8f9fa;
+  --muted: #22252d;
+  --muted-foreground: #b8bec8;
   --accent: #23233a;
   --accent-foreground: #cbcaee;
-  --destructive: #cc4f4f;
+  --destructive: #dc4343;
   --destructive-foreground: #ffffff;
-  --border: #2c3039;
-  --input: #383d48;
-  --ring: #8582d0;
+  --border: #2b2f38;
+  --input: #3a3f4b;
+  --ring: #7e79e0;
 
-  --success: #52b384;
-  --warning: #e0a63c;
-  --info: #6399c5;
+  --success: #3fbf82;
+  --warning: #f0a92e;
+  --info: #5a9be0;
 
   --sidebar: #15171b;
   --sidebar-foreground: #c4c9d2;
@@ -234,6 +246,26 @@
   --brand-gradient: #1b1859;
   --shadow-panel: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-card: 0 2px 6px -1px rgb(0 0 0 / 0.4), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+}
+
+/*
+  Brand sidebar: deep navy in both themes. The element also carries `.dark`
+  so every dark: variant inside it (logo, icons) uses its light-on-dark form;
+  these tokens then tint that dark scope with the brand navy.
+*/
+.sidebar-brand {
+  --sidebar: #1a1656;
+  --sidebar-foreground: #d6d5f0;
+  --sidebar-border: rgb(255 255 255 / 0.09);
+  --foreground: #ffffff;
+  --muted: rgb(255 255 255 / 0.07);
+  --muted-foreground: #a9a7d6;
+  --accent: rgb(255 255 255 / 0.12);
+  --accent-foreground: #ffffff;
+  --ring: #a9a7e1;
+}
+.dark .sidebar-brand {
+  --sidebar: #141138;
 }
 
 /*
@@ -253,6 +285,7 @@
 
 body {
   font-family: var(--font-sans);
+  font-weight: 450;
   background-color: var(--background);
   color: var(--foreground);
   font-size: 0.875rem;
@@ -271,6 +304,10 @@ h1, h2, h3, h4 {
 /* Figures line up in tables, stats and timestamps */
 table, .font-mono, [class*="tabular"] {
   font-variant-numeric: tabular-nums;
+}
+
+pre, code, kbd, samp {
+  font-family: var(--font-code);
 }
 
 /* Custom scrollbar */
