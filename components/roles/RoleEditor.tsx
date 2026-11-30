@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, RotateCcw, Save, Shield, Check, Info } from 'lucide-react';
+import { Lock, RotateCcw, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 
@@ -108,13 +108,11 @@ export function RoleEditor({
   return (
     <div className="space-y-6">
       {!role.editable && (
-        <div className="flex items-center gap-3 rounded-md border border-primary/20 bg-accent/60 p-4 text-xs text-foreground">
-          <div className="size-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-            <Lock className="size-4" />
-          </div>
+        <div className="flex items-start gap-3 rounded-md border bg-card p-4 shadow-xs">
+          <Lock className="mt-0.5 size-4 text-muted-foreground" />
           <div>
-            <p className="font-bold text-foreground">Super Admin Full System Privileges</p>
-            <p className="text-muted-foreground mt-0.5">
+            <p className="text-sm font-semibold text-foreground">Super Admin Full System Privileges</p>
+            <p className="mt-0.5 text-sm text-muted-foreground">
               Super Admin always holds every permission organization-wide so administrative control is never lost.
             </p>
           </div>
@@ -124,18 +122,18 @@ export function RoleEditor({
       {modules.map(([moduleName, perms]) => (
         <section
           key={moduleName}
-          className="overflow-hidden rounded-md border border-border/80 bg-card shadow-xs"
+          className="overflow-hidden rounded-md border bg-card shadow-xs"
         >
-          <div className="border-b border-border/60 bg-muted/40 px-5 py-3 flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+          <div className="flex items-center justify-between border-b bg-muted/60 px-4 py-2.5 sm:px-5">
+            <h3 className="text-sm font-semibold capitalize text-foreground">
               {moduleName.replaceAll('_', ' ')}
             </h3>
-            <span className="text-xs text-muted-foreground font-mono">
+            <span className="text-xs tabular-nums text-muted-foreground">
               {perms.length} actions
             </span>
           </div>
 
-          <div className="divide-y divide-border/60">
+          <div className="divide-y">
             {perms.map((p) => {
               const currentScope = grants[p.key] || 'NONE';
               const isEdited = changed.includes(p.key);
@@ -143,21 +141,21 @@ export function RoleEditor({
               return (
                 <div
                   key={p.key}
-                  className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 sm:px-5 transition-colors ${
-                    isEdited ? 'bg-amber-500/10' : ''
+                  className={`flex flex-col items-start justify-between gap-3 px-4 py-3 transition-colors sm:flex-row sm:items-center sm:px-5 ${
+                    isEdited ? 'bg-amber-50/70 dark:bg-amber-950/25' : ''
                   }`}
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                       <span>{p.description}</span>
                       {isEdited && (
-                        <span className="size-1.5 rounded-full bg-orange-500" title="Modified" />
+                        <span className="size-1.5 rounded-full bg-amber-500" title="Modified" aria-label="Modified" />
                       )}
                     </p>
                     <p className="font-mono text-xs text-muted-foreground">{p.key}</p>
                   </div>
 
-                  <div className="flex items-center gap-1 bg-secondary/60 p-1 rounded-md border border-border/60 shrink-0">
+                  <div className="flex max-w-full shrink-0 items-center gap-0.5 overflow-x-auto rounded-md border bg-muted p-0.5">
                     {SCOPES.map((s) => {
                       const selected = currentScope === s.value;
                       return (
@@ -166,13 +164,13 @@ export function RoleEditor({
                           type="button"
                           disabled={!role.editable || saving}
                           onClick={() => handleScopeChange(p.key, s.value)}
-                          className={`px-2.5 py-1 rounded-sm text-xs font-semibold transition-all ${
+                          className={`h-7 whitespace-nowrap rounded-sm px-2.5 text-xs font-medium transition-colors ${
                             selected
                               ? s.value === 'NONE'
-                                ? 'bg-muted-foreground/20 text-foreground shadow-xs'
+                                ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
                                 : 'bg-primary text-primary-foreground shadow-xs'
-                              : 'text-muted-foreground hover:text-foreground hover:bg-secondary/90'
-                          } ${!role.editable ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
+                              : 'text-muted-foreground hover:bg-card hover:text-foreground'
+                          } ${!role.editable ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
                           title={s.desc}
                         >
                           {s.label}
@@ -188,12 +186,12 @@ export function RoleEditor({
       ))}
 
       {role.editable && (
-        <div className="sticky bottom-4 z-20 flex items-center justify-between gap-3 rounded-md border border-border/90 bg-card/95 p-3.5 shadow-md backdrop-blur">
-          <div className="text-xs">
+        <div className="sticky bottom-4 z-20 flex items-center justify-between gap-3 rounded-md border bg-popover p-3 shadow-lg">
+          <div className="text-sm">
             {changed.length === 0 ? (
               <span className="text-muted-foreground">All permissions up to date</span>
             ) : (
-              <span className="font-bold text-orange-500">
+              <span className="font-medium text-amber-700 dark:text-amber-400">
                 {changed.length} {changed.length === 1 ? 'change' : 'changes'} not saved
               </span>
             )}
@@ -205,9 +203,8 @@ export function RoleEditor({
               size="sm"
               onClick={handleReset}
               disabled={saving || changed.length === 0}
-              className="text-xs font-semibold"
             >
-              <RotateCcw className="size-3.5 mr-1" />
+              <RotateCcw className="mr-1 size-3.5" />
               Undo
             </Button>
 
@@ -215,9 +212,8 @@ export function RoleEditor({
               size="sm"
               onClick={handleSave}
               disabled={saving || changed.length === 0}
-              className="text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90"
             >
-              <Save className="size-3.5 mr-1" />
+              <Save className="mr-1 size-3.5" />
               Save {role.name}
             </Button>
           </div>

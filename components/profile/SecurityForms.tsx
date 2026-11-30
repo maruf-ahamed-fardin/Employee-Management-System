@@ -1,18 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  KeyRound,
-  Shield,
-  Laptop,
-  Smartphone,
-  LogOut,
-  Loader2,
-  CheckCircle2,
-  AlertCircle,
-  Eye,
-  EyeOff,
-} from 'lucide-react';
+import { KeyRound, Laptop, LogOut, Loader2, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -75,35 +64,33 @@ export function SecurityForms() {
   return (
     <div className="space-y-6">
       {/* Change Password Card */}
-      <section className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6">
-        <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-          <div className="size-10 rounded-md bg-accent text-accent-foreground flex items-center justify-center">
-            <KeyRound className="size-5 text-primary" />
-          </div>
+      <section className="rounded-md border bg-card shadow-xs">
+        <div className="border-b px-4 py-4 sm:px-6">
           <div>
-            <h2 className="text-base font-bold text-foreground">Change Password</h2>
-            <p className="text-xs text-muted-foreground">
+            <h2 className="text-base font-semibold text-foreground">Change Password</h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">
               Choose a strong, unique password to safeguard your account.
             </p>
           </div>
         </div>
 
-        <form onSubmit={handleChangePassword} className="space-y-4 max-w-lg">
+        <form onSubmit={handleChangePassword} className="max-w-lg space-y-4 p-4 sm:p-6">
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">Current Password</label>
+            <label className="text-sm font-medium text-foreground">Current Password</label>
             <div className="relative">
               <Input
                 type={showCurrent ? 'text' : 'password'}
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter your current password"
-                className="h-10 text-xs pr-10"
+                className="pr-10"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowCurrent(!showCurrent)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label={showCurrent ? 'Hide password' : 'Show password'}
+                className="absolute right-1 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {showCurrent ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
@@ -111,20 +98,21 @@ export function SecurityForms() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">New Password</label>
+            <label className="text-sm font-medium text-foreground">New Password</label>
             <div className="relative">
               <Input
                 type={showNew ? 'text' : 'password'}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
-                className="h-10 text-xs pr-10"
+                className="pr-10"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowNew(!showNew)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label={showNew ? 'Hide password' : 'Show password'}
+                className="absolute right-1 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {showNew ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
@@ -132,13 +120,12 @@ export function SecurityForms() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">Confirm New Password</label>
+            <label className="text-sm font-medium text-foreground">Confirm New Password</label>
             <Input
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Re-enter your new password"
-              className="h-10 text-xs"
               required
             />
           </div>
@@ -147,7 +134,6 @@ export function SecurityForms() {
             <Button
               type="submit"
               disabled={changingPass || !newPassword || !currentPassword}
-              className="font-bold bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {changingPass ? (
                 <Loader2 className="size-4 animate-spin mr-1.5" />
@@ -161,34 +147,32 @@ export function SecurityForms() {
       </section>
 
       {/* Active Sessions & Remote Revocation Card */}
-      <section className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6">
-        <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-          <div className="size-10 rounded-md bg-accent text-accent-foreground flex items-center justify-center">
-            <Shield className="size-5 text-primary" />
-          </div>
+      <section className="rounded-md border bg-card shadow-xs">
+        <div className="border-b px-4 py-4 sm:px-6">
           <div>
-            <h2 className="text-base font-bold text-foreground">Device & Sign-in Sessions</h2>
-            <p className="text-xs text-muted-foreground">
+            <h2 className="text-base font-semibold text-foreground">Device & Sign-in Sessions</h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">
               Devices and browsers where your account is currently signed in.
             </p>
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-3 p-4 sm:p-6">
           {/* Current Session */}
-          <div className="flex items-center justify-between p-4 rounded-md border border-primary/20 bg-accent/40">
-            <div className="flex items-center gap-3.5">
-              <span className="size-10 rounded-md bg-card border border-border flex items-center justify-center text-primary">
-                <Laptop className="size-5" />
+          <div className="flex items-center justify-between rounded-sm border p-4">
+            <div className="flex items-center gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
+                <Laptop className="size-4" />
               </span>
               <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-xs font-bold text-foreground">Current Active Session</p>
-                  <span className="rounded-sm bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-medium text-foreground">Current Active Session</p>
+                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25">
+                    <span aria-hidden className="size-1.5 rounded-full bg-emerald-500" />
                     This Device
                   </span>
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="mt-0.5 text-sm text-muted-foreground">
                   Web Browser · Windows 11 · Active now
                 </p>
               </div>
@@ -196,10 +180,10 @@ export function SecurityForms() {
           </div>
         </div>
 
-        <div className="border-t border-border/60 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex flex-col items-start justify-between gap-3 border-t px-4 py-4 sm:flex-row sm:items-center sm:px-6">
           <div>
-            <p className="text-xs font-semibold text-foreground">Sign out of other devices</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm font-medium text-foreground">Sign out of other devices</p>
+            <p className="text-sm text-muted-foreground">
               Revoke active logins on all other computers, tablets, or phones immediately.
             </p>
           </div>
@@ -209,7 +193,7 @@ export function SecurityForms() {
             variant="outline"
             onClick={handleSignOutOthers}
             disabled={signingOutOthers}
-            className="text-xs font-semibold border-destructive/40 text-destructive hover:bg-destructive/10 shrink-0"
+            className="shrink-0 border-rose-300 text-rose-700 hover:bg-rose-50 hover:text-rose-800 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/40 dark:hover:text-rose-200"
           >
             {signingOutOthers ? (
               <Loader2 className="size-3.5 animate-spin mr-1.5" />

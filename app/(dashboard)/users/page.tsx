@@ -1,5 +1,4 @@
 import { prisma } from '@/lib/db';
-import { UsersRound, Shield } from 'lucide-react';
 import { UserManagementClient } from '@/components/users/UserManagementClient';
 
 export const metadata = {
@@ -49,22 +48,13 @@ export default async function UsersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b pb-5">
-        <div>
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-md bg-indigo-800/10 dark:bg-indigo-800/30">
-              <UsersRound className="size-6 text-indigo-800 dark:text-orange-500" />
-            </div>
-            <div>
-              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-indigo-800 dark:text-white">
-                User Management & Access Control
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                Authorize operator accounts, assign permission roles, and manage credentials.
-              </p>
-            </div>
-          </div>
-        </div>
+      <div>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+          User Management & Access Control
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Authorize operator accounts, assign permission roles, and manage credentials.
+        </p>
       </div>
 
       <UserManagementClient

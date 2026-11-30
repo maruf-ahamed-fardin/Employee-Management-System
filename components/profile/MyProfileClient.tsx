@@ -9,14 +9,6 @@ import {
   Save,
   Plus,
   Trash2,
-  Building2,
-  Briefcase,
-  Calendar,
-  Droplet,
-  MapPin,
-  Phone,
-  Mail,
-  Shield,
   Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -189,22 +181,25 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
           </p>
         </div>
 
-        <Button asChild variant="outline" className="gap-2 font-semibold">
+        <Button asChild variant="outline" className="gap-2">
           <Link href="/profile/security">
-            <KeyRound className="size-4 text-primary" />
+            <KeyRound className="size-4" />
             <span>Password & Security</span>
           </Link>
         </Button>
       </div>
 
       {/* Tabs Switcher */}
-      <div className="flex items-center gap-2 border-b border-border pb-3">
+      <div role="tablist" className="flex items-center gap-6 overflow-x-auto border-b scrollbar-none">
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'details'}
           onClick={() => setActiveTab('details')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold transition-all cursor-pointer ${
+          className={`-mb-px inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 border-b-2 text-sm font-medium transition-colors ${
             activeTab === 'details'
-              ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
-              : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
+              ? 'border-primary text-foreground dark:border-indigo-300'
+              : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
           }`}
         >
           <User className="size-4" />
@@ -212,11 +207,14 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'card'}
           onClick={() => setActiveTab('card')}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-bold transition-all cursor-pointer ${
+          className={`-mb-px inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 border-b-2 text-sm font-medium transition-colors ${
             activeTab === 'card'
-              ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
-              : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
+              ? 'border-primary text-foreground dark:border-indigo-300'
+              : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
           }`}
         >
           <Contact className="size-4" />
@@ -228,19 +226,19 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
       {activeTab === 'details' && (
         <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6">
           {/* Read-only Job Meta Card */}
-          <aside className="rounded-md border border-border/80 bg-card p-6 shadow-xs space-y-5 h-fit">
+          <aside className="h-fit space-y-5 rounded-md border bg-card p-4 shadow-xs sm:p-6">
             <div>
-              <div className="size-16 rounded-md bg-indigo-800 text-orange-500 font-bold text-xl flex items-center justify-center mb-3 ring-4 ring-card shadow-sm">
+              <div className="mb-3 flex size-16 items-center justify-center rounded-full bg-accent text-xl font-semibold text-accent-foreground">
                 {data.fullName.slice(0, 2).toUpperCase()}
               </div>
-              <h2 className="text-lg font-bold text-foreground">{data.fullName}</h2>
-              <p className="text-xs font-medium text-muted-foreground">{data.position}</p>
+              <h2 className="text-lg font-semibold text-foreground">{data.fullName}</h2>
+              <p className="text-sm text-muted-foreground">{data.position}</p>
             </div>
 
-            <dl className="space-y-3 border-t border-border/60 pt-4 text-xs">
+            <dl className="space-y-3 border-t pt-4 text-sm">
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Employee ID</dt>
-                <dd className="font-mono font-bold text-foreground">{data.employeeCode}</dd>
+                <dd className="font-mono font-medium text-foreground">{data.employeeCode}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Department</dt>
@@ -258,7 +256,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Work Email</dt>
-                <dd className="font-medium text-foreground truncate max-w-[150px]">
+                <dd className="min-w-0 truncate pl-3 font-medium text-foreground">
                   {data.email}
                 </dd>
               </div>
@@ -272,32 +270,31 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
           {/* Editable Personal Form */}
           <form
             onSubmit={handleSaveDetails}
-            className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6"
+            className="space-y-6 rounded-md border bg-card p-4 shadow-xs sm:p-6"
           >
             <div>
-              <h2 className="text-base font-bold text-foreground">Contact & Identity</h2>
-              <p className="text-xs text-muted-foreground">
+              <h2 className="text-base font-semibold text-foreground">Contact & Identity</h2>
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 Your direct mobile phone, blood group for emergency, and address.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">Mobile Phone</label>
+                <label className="text-sm font-medium text-foreground">Mobile Phone</label>
                 <Input
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+8801700000000"
-                  className="h-10 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">Blood Group</label>
+                <label className="text-sm font-medium text-foreground">Blood Group</label>
                 <select
                   value={bloodGroup}
                   onChange={(e) => setBloodGroup(e.target.value)}
-                  className="w-full h-10 px-3 rounded-sm border border-input bg-background text-xs text-foreground focus:outline-none"
+                  className="w-full h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                 >
                   {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
                     <option key={bg} value={bg}>
@@ -308,57 +305,52 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-foreground">Avatar Image URL</label>
+                <label className="text-sm font-medium text-foreground">Avatar Image URL</label>
                 <Input
                   value={photoUrl}
                   onChange={(e) => setPhotoUrl(e.target.value)}
                   placeholder="https://images.unsplash.com/..."
-                  className="h-10 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-foreground">Home Address Line</label>
+                <label className="text-sm font-medium text-foreground">Home Address Line</label>
                 <Input
                   value={addressLine}
                   onChange={(e) => setAddressLine(e.target.value)}
                   placeholder="e.g. House 42, Road 11, Banani"
-                  className="h-10 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">City</label>
+                <label className="text-sm font-medium text-foreground">City</label>
                 <Input
                   value={addressCity}
                   onChange={(e) => setAddressCity(e.target.value)}
                   placeholder="Dhaka"
-                  className="h-10 text-xs"
                 />
               </div>
             </div>
 
-            <div className="border-t border-border/60 pt-5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
+            <div className="border-t pt-5">
+              <h3 className="mb-3 text-sm font-semibold text-foreground">
                 Emergency Contact
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-foreground">Contact Person Name</label>
+                  <label className="text-sm font-medium text-foreground">Contact Person Name</label>
                   <Input
                     value={emergencyName}
                     onChange={(e) => setEmergencyName(e.target.value)}
                     placeholder="e.g. Spouse / Parent Name"
-                    className="h-10 text-xs"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-foreground">Contact Phone</label>
+                  <label className="text-sm font-medium text-foreground">Contact Phone</label>
                   <Input
                     value={emergencyPhone}
                     onChange={(e) => setEmergencyPhone(e.target.value)}
                     placeholder="+8801800000000"
-                    className="h-10 text-xs"
                   />
                 </div>
               </div>
@@ -368,7 +360,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
               <Button
                 type="submit"
                 disabled={saving}
-                className="gap-2 font-bold bg-primary text-primary-foreground hover:bg-primary/90"
+                className="gap-2"
               >
                 {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
                 <span>Save Personal Details</span>
@@ -384,48 +376,46 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
           {/* Card Form */}
           <form
             onSubmit={handleSaveCard}
-            className="rounded-md border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6"
+            className="space-y-6 rounded-md border bg-card p-4 shadow-xs sm:p-6"
           >
             <div>
-              <h2 className="text-base font-bold text-foreground">Digital Card Customization</h2>
-              <p className="text-xs text-muted-foreground">
+              <h2 className="text-base font-semibold text-foreground">Digital Card Customization</h2>
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 Colleagues and clients see this when they scan your QR code or NFC card.
               </p>
             </div>
 
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">Headline / Bio Line</label>
+                <label className="text-sm font-medium text-foreground">Headline / Bio Line</label>
                 <Input
                   value={headline}
                   onChange={(e) => setHeadline(e.target.value)}
                   placeholder="e.g. Architecting resilient full-stack systems and high-throughput platforms"
-                  className="h-10 text-xs"
                   maxLength={140}
                 />
                 <span className="text-xs text-muted-foreground">Maximum 140 characters</span>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">Business Line (Work Phone)</label>
+                <label className="text-sm font-medium text-foreground">Business Line (Work Phone)</label>
                 <Input
                   value={businessPhone}
                   onChange={(e) => setBusinessPhone(e.target.value)}
                   placeholder="+88029870001"
-                  className="h-10 text-xs"
                 />
               </div>
 
-              <div className="flex items-center gap-3 p-3 rounded-md border border-border/80 bg-secondary/30">
+              <div className="flex items-start gap-3 rounded-sm border bg-card p-3">
                 <input
                   type="checkbox"
                   id="showPersonalPhone"
                   checked={showPersonalPhone}
                   onChange={(e) => setShowPersonalPhone(e.target.checked)}
-                  className="size-4 text-primary rounded cursor-pointer"
+                  className="mt-0.5 size-4 cursor-pointer rounded accent-[var(--primary)]"
                 />
-                <label htmlFor="showPersonalPhone" className="text-xs text-foreground cursor-pointer">
-                  <span className="font-semibold block">Show personal phone number on card</span>
+                <label htmlFor="showPersonalPhone" className="cursor-pointer text-sm text-foreground">
+                  <span className="block font-medium">Show personal phone number on card</span>
                   <span className="text-xs text-muted-foreground">
                     If unchecked, only your work email and business line will be public on your card.
                   </span>
@@ -434,10 +424,10 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
             </div>
 
             {/* Social Links Manager */}
-            <div className="border-t border-border/60 pt-5 space-y-3">
-              <div className="flex items-center justify-between">
+            <div className="space-y-3 border-t pt-5">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+                  <h3 className="text-sm font-semibold text-foreground">
                     Public Social & Web Links
                   </h3>
                   <p className="text-xs text-muted-foreground">
@@ -450,7 +440,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                   variant="outline"
                   size="sm"
                   onClick={handleAddLink}
-                  className="text-xs font-semibold gap-1.5 h-8"
+                  className="h-8 shrink-0 gap-1.5"
                 >
                   <Plus className="size-3.5" />
                   <span>Add Link</span>
@@ -458,7 +448,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
               </div>
 
               {links.length === 0 ? (
-                <p className="text-xs text-muted-foreground italic py-3 text-center border border-dashed border-border rounded-md">
+                <p className="rounded-sm border border-dashed py-4 text-center text-sm text-muted-foreground">
                   No links added yet. Click &quot;Add Link&quot; above to connect your LinkedIn or GitHub.
                 </p>
               ) : (
@@ -468,7 +458,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                       <select
                         value={link.kind}
                         onChange={(e) => handleUpdateLink(idx, 'kind', e.target.value)}
-                        className="h-9 px-2.5 rounded-sm border border-input bg-background text-xs font-semibold text-foreground focus:outline-none"
+                        className="shrink-0 h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                       >
                         <option value="LINKEDIN">LinkedIn</option>
                         <option value="GITHUB">GitHub</option>
@@ -481,7 +471,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                         value={link.url}
                         onChange={(e) => handleUpdateLink(idx, 'url', e.target.value)}
                         placeholder="https://..."
-                        className="h-9 text-xs flex-1"
+                        className="min-w-0 flex-1"
                       />
 
                       <Button
@@ -489,7 +479,8 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
                         variant="ghost"
                         size="icon"
                         onClick={() => handleRemoveLink(idx)}
-                        className="size-9 text-destructive hover:bg-destructive/10 shrink-0"
+                        aria-label="Remove link"
+                        className="size-9 shrink-0 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
                       >
                         <Trash2 className="size-4" />
                       </Button>
@@ -503,7 +494,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
               <Button
                 type="submit"
                 disabled={saving}
-                className="gap-2 font-bold bg-primary text-primary-foreground hover:bg-primary/90"
+                className="gap-2"
               >
                 {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
                 <span>Save Digital Card</span>
@@ -513,7 +504,7 @@ export function MyProfileClient({ initialData }: { initialData: ProfileData }) {
 
           {/* Live Card Preview */}
           <div className="sticky top-20 space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground text-center">
+            <p className="text-center text-xs font-medium text-muted-foreground">
               Live Card Preview
             </p>
             <ProfileCardTile person={previewPerson} />

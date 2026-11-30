@@ -6,14 +6,11 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
-  AlertCircle,
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
   BarChart3,
-  Building2,
   Calendar,
-  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -21,15 +18,11 @@ import {
   FileSpreadsheet,
   Info,
   Loader2,
-  Percent,
   Printer,
   RotateCcw,
   Search,
   SearchX,
-  Sparkles,
   TrendingUp,
-  UserMinus,
-  UserPlus,
   Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -38,7 +31,6 @@ import type {
   RangePreset,
   ReportBreakdown,
   ReportData,
-  ReportKpi,
   ReportTimeSeries,
   ReportType,
 } from '@/server/services/report-builder.service';
@@ -58,29 +50,22 @@ const PRESETS: { key: Exclude<RangePreset, 'custom'>; label: string }[] = [
   { key: '12m', label: '12 months' },
 ];
 
-const KPI_ICONS: Record<ReportKpi['icon'], LucideIcon> = {
-  users: Users,
-  check: CheckCircle2,
-  clock: Clock,
-  alert: AlertCircle,
-  calendar: Calendar,
-  trend: TrendingUp,
-  percent: Percent,
-  in: UserPlus,
-  out: UserMinus,
-};
-
-// Series colors, stepped separately for the light and dark card surfaces
+// Series colors from the custom palette (globals.css), stepped separately for the
+// light (#ffffff) and dark (#17191e) card surfaces. Checked with the dataviz
+// validator: lightness band, chroma floor, CVD separation and contrast all pass,
+// except light-mode amber (2.9:1), which the tooltip and the detail table relieve.
+//   brand:      indigo-600 / orange-600  ·  dark: indigo-400 / orange-500
+//   attendance: emerald-600, amber-500, indigo-500, rose-500  ·  dark: emerald-400, amber-500, indigo-400, rose-400
 const PALETTES: Record<ReportTimeSeries['palette'], string> = {
-  brand: '[--c0:#4f46e5] [--c1:#f97316] dark:[--c0:#6366f1] dark:[--c1:#ea580c]',
+  brand: '[--c0:#4a46a6] [--c1:#d65a17] dark:[--c0:#8582d0] dark:[--c1:#f37021]',
   attendance:
-    '[--c0:#1baf7a] [--c1:#eda100] [--c2:#2a78d6] [--c3:#e34948] dark:[--c0:#199e70] dark:[--c1:#c98500] dark:[--c2:#3987e5] dark:[--c3:#e66767]',
+    '[--c0:#237c54] [--c1:#a97117] [--c2:#625fbd] [--c3:#cc4f4f] dark:[--c0:#52b384] dark:[--c1:#e0a63c] dark:[--c2:#8582d0] dark:[--c3:#de7676]',
 };
 
-const cardClass = 'rounded-md border bg-card shadow-[var(--shadow-panel)]';
+const cardClass = 'rounded-md border bg-card shadow-xs';
 
 const selectClass =
-  'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-9 w-full appearance-none rounded-md border border-input bg-card pl-3 pr-9 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
 
 const formatDay = (date: string) =>
   new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
@@ -134,13 +119,13 @@ function ColumnChart({ chart }: { chart: ReportTimeSeries }) {
     <section className={cn(cardClass, 'p-4 sm:p-6', PALETTES[chart.palette])}>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-x-6">
         <div>
-          <h2 className="text-base font-bold tracking-tight text-foreground">{chart.title}</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">{chart.description}</p>
+          <h2 className="text-base font-semibold text-foreground">{chart.title}</h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">{chart.description}</p>
         </div>
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {series.map((s, i) => (
-            <li key={s.key} className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <span className="size-2.5 rounded-[3px]" style={{ background: `var(--c${i})` }} />
+            <li key={s.key} className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+              <span className="size-2.5 rounded-[2px]" style={{ background: `var(--c${i})` }} />
               {s.label}
             </li>
           ))}
@@ -149,9 +134,7 @@ function ColumnChart({ chart }: { chart: ReportTimeSeries }) {
 
       {peak === 0 ? (
         <div className="flex h-48 flex-col items-center justify-center gap-3 text-center sm:h-56">
-          <div className="flex size-11 items-center justify-center rounded-md bg-muted text-muted-foreground">
-            <BarChart3 className="size-5" />
-          </div>
+          <BarChart3 className="size-5 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">Nothing recorded in this period.</p>
         </div>
       ) : (
@@ -225,7 +208,7 @@ function ColumnChart({ chart }: { chart: ReportTimeSeries }) {
               {/* Tooltip */}
               {activePoint && active !== null && (
                 <div
-                  className="pointer-events-none absolute bottom-full z-10 mb-2 w-40 rounded-md border bg-popover/95 p-3 text-popover-foreground shadow-[var(--shadow-card)] sm:w-44"
+                  className="pointer-events-none absolute bottom-full z-10 mb-2 w-40 rounded-md border bg-popover p-3 text-popover-foreground shadow-lg sm:w-44"
                   style={{
                     left: `${((active + 0.5) / points.length) * 100}%`,
                     transform: `translateX(-${Math.min(85, Math.max(15, ((active + 0.5) / points.length) * 100))}%)`,
@@ -287,8 +270,8 @@ function BarList({ breakdown }: { breakdown: ReportBreakdown }) {
 
   return (
     <section className={cn(cardClass, 'p-4 sm:p-6')}>
-      <h2 className="text-base font-bold tracking-tight text-foreground">{breakdown.title}</h2>
-      <p className="mt-0.5 text-xs text-muted-foreground">{breakdown.description}</p>
+      <h2 className="text-base font-semibold text-foreground">{breakdown.title}</h2>
+      <p className="mt-0.5 text-sm text-muted-foreground">{breakdown.description}</p>
 
       {total === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">Nothing to show for this period.</p>
@@ -296,15 +279,15 @@ function BarList({ breakdown }: { breakdown: ReportBreakdown }) {
         <ul className="mt-4 space-y-3">
           {breakdown.items.map((item) => (
             <li key={item.label} title={`${item.label}: ${item.value} ${breakdown.unit}`}>
-              <div className="flex items-baseline justify-between gap-3 text-xs">
-                <span className="truncate font-semibold text-foreground">{item.label}</span>
+              <div className="flex items-baseline justify-between gap-3 text-sm">
+                <span className="truncate font-medium text-foreground">{item.label}</span>
                 <span className="shrink-0 tabular-nums text-muted-foreground">
                   <span className="font-semibold text-foreground">{item.value}</span> · {Math.round((item.value / total) * 100)}%
                 </span>
               </div>
-              <div className="mt-1.5 h-2 rounded-r-[4px] bg-muted">
+              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full rounded-r-[4px] bg-primary transition-[width] duration-500"
+                  className="h-full rounded-full bg-indigo-600 transition-[width] duration-500 dark:bg-indigo-400"
                   style={{ width: `${(item.value / max) * 100}%` }}
                 />
               </div>
@@ -349,14 +332,14 @@ function DataTable({ table }: { table: ReportData['table'] }) {
     <section className={cardClass}>
       <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <h2 className="text-base font-bold tracking-tight text-foreground">{table.title}</h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <h2 className="text-base font-semibold text-foreground">{table.title}</h2>
+          <p className="mt-0.5 text-sm tabular-nums text-muted-foreground">
             {rows.length === table.rows.length ? `${rows.length} rows` : `${rows.length} of ${table.rows.length} rows`}
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center print:hidden">
           <div className="relative sm:w-64">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
               onChange={(e) => {
@@ -409,7 +392,7 @@ function DataTable({ table }: { table: ReportData['table'] }) {
         <div className="flex flex-col items-center gap-2 border-t px-6 py-12 text-center">
           <SearchX className="size-5 text-muted-foreground" />
           <p className="text-sm font-semibold text-foreground">{query ? 'No rows match your search' : 'No records for these filters'}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {query ? 'Try a different search term.' : 'Try a wider date range or a different department.'}
           </p>
         </div>
@@ -421,14 +404,14 @@ function DataTable({ table }: { table: ReportData['table'] }) {
             <li key={`${current}-${i}`} className="p-4">
               <div className="flex items-start justify-between gap-3">
                 <p className="min-w-0 truncate text-sm font-semibold text-foreground">{row[table.columns[1].key]}</p>
-                <span className="shrink-0 rounded-sm bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
+                <span className="shrink-0 rounded-sm bg-muted px-1.5 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
                   {row[table.columns[0].key]}
                 </span>
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
                 {table.columns.slice(2).map((c) => (
                   <div key={c.key} className="min-w-0">
-                    <dt className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</dt>
+                    <dt className="truncate text-xs font-medium text-muted-foreground">{c.label}</dt>
                     <dd className={cn('mt-0.5 truncate text-sm text-foreground', c.numeric && 'tabular-nums')}>{row[c.key]}</dd>
                   </div>
                 ))}
@@ -439,7 +422,7 @@ function DataTable({ table }: { table: ReportData['table'] }) {
 
         <div className="hidden overflow-x-auto border-t md:block print:block">
           <table className="w-full text-sm">
-            <thead className="border-b bg-muted/40">
+            <thead className="border-b bg-muted/60">
               <tr>
                 {table.columns.map((c) => {
                   const active = sort?.key === c.key;
@@ -449,18 +432,18 @@ function DataTable({ table }: { table: ReportData['table'] }) {
                       key={c.key}
                       scope="col"
                       aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
-                      className={cn('whitespace-nowrap px-6 py-3', c.numeric ? 'text-right' : 'text-left')}
+                      className={cn('whitespace-nowrap px-6 py-2.5', c.numeric ? 'text-right' : 'text-left')}
                     >
                       <button
                         type="button"
                         onClick={() => toggleSort(c.key, c.numeric)}
                         className={cn(
-                          'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-foreground',
+                          'inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide transition-colors hover:text-foreground',
                           active ? 'text-foreground' : 'text-muted-foreground'
                         )}
                       >
                         {c.label}
-                        <Icon className={cn('size-3 print:hidden', !active && 'opacity-50')} />
+                        <Icon className={cn('size-3.5 print:hidden', !active && 'text-slate-400 dark:text-slate-500')} />
                       </button>
                     </th>
                   );
@@ -469,12 +452,12 @@ function DataTable({ table }: { table: ReportData['table'] }) {
             </thead>
             <tbody className="divide-y">
               {visible.map((row, i) => (
-                <tr key={`${current}-${i}`} className="transition-colors hover:bg-muted/30">
+                <tr key={`${current}-${i}`} className="transition-colors hover:bg-muted/50">
                   {table.columns.map((c, ci) => (
                     <td
                       key={c.key}
                       className={cn(
-                        'whitespace-nowrap px-6 py-3.5',
+                        'whitespace-nowrap px-6 py-3',
                         c.numeric ? 'text-right tabular-nums' : 'text-left',
                         ci <= 1 ? 'font-medium text-foreground' : 'text-muted-foreground'
                       )}
@@ -551,40 +534,30 @@ export function ReportsClient({
         main { padding: 0 !important; }
       }`}</style>
 
-      {/* Hero header */}
-      <div className="relative isolate rounded-md border bg-card shadow-[var(--shadow-card)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-md print:hidden">
-          <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'var(--brand-gradient)' }} />
-        </div>
-
-        <div className="flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
+      {/* Page header */}
+      <div>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">
-              <Sparkles className="size-3" />
-              Workforce analytics
-            </span>
-            <h1 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{report.title} report</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{report.title} report</h1>
             <p className="mt-1 text-sm text-muted-foreground">{report.description}</p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-sm border bg-background/70 px-3 py-1 text-xs font-medium text-foreground">
-                <Calendar className="size-3.5 text-muted-foreground" />
+            <div className="mt-3 flex flex-wrap gap-2">
+              <span className="inline-flex items-center rounded-sm border bg-card px-2 py-0.5 text-xs font-medium tabular-nums text-foreground">
                 {report.usesDateRange ? `${formatDay(filters.from)} – ${formatDay(filters.to)}` : `As of ${formatDay(filters.to)}`}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-sm border bg-background/70 px-3 py-1 text-xs font-medium text-foreground">
-                <Building2 className="size-3.5 text-muted-foreground" />
+              <span className="inline-flex items-center rounded-sm border bg-card px-2 py-0.5 text-xs font-medium text-foreground">
                 {departmentName || 'All departments'}
               </span>
             </div>
           </div>
 
           <div className={cn('grid shrink-0 gap-2 sm:flex print:hidden', canExport ? 'grid-cols-2' : 'grid-cols-1')}>
-            <Button variant="outline" onClick={() => window.print()} className="gap-2 bg-background/70">
+            <Button variant="outline" onClick={() => window.print()} className="gap-2">
               <Printer className="size-4" />
               Print / PDF
             </Button>
             {canExport && (
-              <Button asChild className="gap-2 shadow-md">
+              <Button asChild className="gap-2">
                 <a href={exportHref} download>
                   <FileSpreadsheet className="size-4" />
                   Export CSV
@@ -596,8 +569,8 @@ export function ReportsClient({
       </div>
 
       {/* Report tabs + filters */}
-      <div className={cn(cardClass, 'space-y-3 p-2.5 sm:p-3 print:hidden')}>
-        <nav aria-label="Report types" className="flex gap-1 overflow-x-auto rounded-md bg-muted/60 p-1 [scrollbar-width:none]">
+      <div className="space-y-3 print:hidden">
+        <nav aria-label="Report types" className="flex gap-5 overflow-x-auto border-b [scrollbar-width:none] sm:gap-6">
           {REPORT_TABS.map(({ key, label, icon: Icon }) => {
             const active = filters.type === key;
             return (
@@ -607,23 +580,23 @@ export function ReportsClient({
                 scroll={false}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-w-fit flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3.5 py-2.5 text-sm font-semibold transition-all sm:px-4',
+                  '-mb-px inline-flex h-10 min-w-fit items-center gap-2 whitespace-nowrap border-b-2 text-sm font-medium transition-colors',
                   active
-                    ? 'bg-primary text-primary-foreground shadow-md'
-                    : 'text-muted-foreground hover:bg-background hover:text-foreground'
+                    ? 'border-primary text-foreground dark:border-indigo-300'
+                    : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
                 )}
               >
-                <Icon className="size-4" aria-hidden />
+                <Icon className={cn('size-4', !active && 'text-muted-foreground')} aria-hidden />
                 {label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className={cn(cardClass, 'flex flex-col gap-3 p-3 lg:flex-row lg:items-center')}>
           {report.usesDateRange ? (
             <>
-              <div className="flex gap-1 overflow-x-auto rounded-md border bg-background p-1 [scrollbar-width:none]">
+              <div className="flex gap-0.5 overflow-x-auto rounded-md border bg-muted p-0.5 [scrollbar-width:none]">
                 {PRESETS.map((p) => (
                   <button
                     key={p.key}
@@ -631,8 +604,8 @@ export function ReportsClient({
                     onClick={() => navigate({ preset: p.key, rangeExplicit: true })}
                     aria-pressed={filters.preset === p.key}
                     className={cn(
-                      'min-w-fit flex-1 whitespace-nowrap rounded-sm px-3 py-2 text-xs font-semibold transition-colors lg:flex-none lg:py-1.5',
-                      filters.preset === p.key ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
+                      'h-8 min-w-fit flex-1 whitespace-nowrap rounded-sm px-3 text-xs font-medium transition-colors lg:flex-none',
+                      filters.preset === p.key ? 'bg-card text-foreground shadow-xs ring-1 ring-border' : 'text-muted-foreground hover:text-foreground'
                     )}
                   >
                     {p.label}
@@ -650,7 +623,7 @@ export function ReportsClient({
                   aria-invalid={customInvalid}
                   className={cn('lg:w-40', customInvalid && 'border-destructive')}
                 />
-                <span className="text-xs text-muted-foreground">to</span>
+                <span className="text-sm text-muted-foreground">to</span>
                 <Input
                   type="date"
                   value={customTo}
@@ -663,8 +636,8 @@ export function ReportsClient({
               </div>
             </>
           ) : (
-            <p className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
-              <Info className="size-3.5 shrink-0" />
+            <p className="flex items-center gap-2 px-1 text-sm text-muted-foreground">
+              <Info className="size-4 shrink-0" />
               Headcount is a snapshot of today, so it has no date range.
             </p>
           )}
@@ -694,49 +667,29 @@ export function ReportsClient({
             {pending && <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" aria-label="Loading" />}
           </div>
         </div>
-        {customInvalid && <p className="px-1 text-xs font-medium text-destructive">The start date must be on or before the end date.</p>}
+        {customInvalid && <p className="px-1 text-xs font-medium text-rose-700 dark:text-rose-400">The start date must be on or before the end date.</p>}
       </div>
 
       <div className={cn('space-y-4 transition-opacity sm:space-y-5', pending && 'opacity-60')} aria-busy={pending}>
         {/* KPI tiles: the first one is the headline figure */}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           {report.kpis.map((kpi, index) => {
-            const Icon = KPI_ICONS[kpi.icon];
             const hero = index === 0;
             return (
               <div
                 key={kpi.label}
                 className={cn(
-                  'relative isolate overflow-hidden rounded-md border p-4 transition-all duration-200 hover:shadow-[var(--shadow-card)] sm:p-5',
-                  hero
-                    ? 'col-span-2 border-transparent bg-primary text-primary-foreground shadow-lg lg:col-span-1'
-                    : 'bg-card shadow-[var(--shadow-panel)]'
+                  'relative rounded-md border bg-card p-4 shadow-xs sm:p-5',
+                  hero && 'col-span-2 lg:col-span-1'
                 )}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <p
-                    className={cn(
-                      'text-xs font-semibold uppercase leading-4 tracking-wider',
-                      hero ? 'text-primary-foreground/80' : 'text-muted-foreground'
-                    )}
-                  >
-                    {kpi.label}
-                  </p>
-                  <span
-                    className={cn(
-                      'flex size-8 shrink-0 items-center justify-center rounded-sm',
-                      hero ? 'bg-white/15 text-primary-foreground' : 'bg-primary/10 text-brand-blue'
-                    )}
-                  >
-                    <Icon className="size-4" aria-hidden />
-                  </span>
-                </div>
-                <p className={cn('mt-3 font-semibold tracking-tight', hero ? 'text-4xl lg:text-3xl' : 'text-2xl sm:text-3xl')}>{kpi.value}</p>
-                {kpi.hint && (
-                  <p className={cn('mt-1.5 text-xs leading-snug', hero ? 'text-primary-foreground/80' : 'text-muted-foreground')}>
-                    {kpi.hint}
-                  </p>
-                )}
+                {/* The headline figure gets one small brand accent, not a full fill */}
+                {hero && <span aria-hidden className="absolute inset-x-4 top-0 h-0.5 rounded-b-sm bg-orange-500 sm:inset-x-5" />}
+                <p className="text-sm font-medium leading-5 text-muted-foreground">{kpi.label}</p>
+                <p className={cn('mt-2 font-semibold tabular-nums tracking-tight text-foreground', hero ? 'text-3xl' : 'text-2xl sm:text-3xl')}>
+                  {kpi.value}
+                </p>
+                {kpi.hint && <p className="mt-1.5 text-xs leading-snug text-muted-foreground">{kpi.hint}</p>}
               </div>
             );
           })}
@@ -755,10 +708,9 @@ export function ReportsClient({
         <DataTable key={`${report.type}-${filters.from}-${filters.to}-${filters.departmentId}`} table={report.table} />
 
         {report.notes.length > 0 && (
-          <ul className="space-y-1 px-1 text-xs leading-relaxed text-muted-foreground">
+          <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted-foreground marker:text-slate-400">
             {report.notes.map((note) => (
-              <li key={note} className="flex gap-2">
-                <Info className="mt-0.5 size-3 shrink-0" />
+              <li key={note}>
                 {note}
               </li>
             ))}

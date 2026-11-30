@@ -10,9 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { confirmDialog } from '@/components/ui/confirm';
 import {
   AlertTriangle,
-  CheckCircle2,
   ChevronDown,
-  Clock,
   Download,
   Eye,
   File as FileIcon,
@@ -69,9 +67,9 @@ const DAY_MS = 86_400_000;
 const PREVIEWABLE = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 const selectClass =
-  'h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
-const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
-const cardClass = 'rounded-md border bg-card shadow-[var(--shadow-panel)]';
+  'h-9 w-full appearance-none rounded-md border border-input bg-card pl-3 pr-9 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
+const labelClass = 'text-sm font-medium text-foreground';
+const cardClass = 'rounded-md border bg-card shadow-xs';
 
 const fileUrl = (id: string, download = false) => `/api/documents/${id}/file${download ? '?download=1' : ''}`;
 const typeLabel = (doc: DocumentRow) =>
@@ -88,11 +86,13 @@ function formatSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+// File type is identity, not status: the glyph distinguishes it, the tile stays neutral.
 function fileVisual(mimeType: string): { icon: LucideIcon; tone: string; label: string } {
-  if (mimeType === 'application/pdf') return { icon: FileText, tone: 'bg-rose-500/10 text-rose-600 dark:text-rose-400', label: 'PDF' };
-  if (mimeType.startsWith('image/')) return { icon: FileImage, tone: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', label: 'Image' };
-  if (mimeType.includes('word')) return { icon: FileType2, tone: 'bg-primary/10 text-brand-blue', label: 'Word' };
-  return { icon: FileIcon, tone: 'bg-muted text-muted-foreground', label: 'File' };
+  const tone = 'bg-muted text-muted-foreground';
+  if (mimeType === 'application/pdf') return { icon: FileText, tone, label: 'PDF' };
+  if (mimeType.startsWith('image/')) return { icon: FileImage, tone, label: 'Image' };
+  if (mimeType.includes('word')) return { icon: FileType2, tone, label: 'Word' };
+  return { icon: FileIcon, tone, label: 'File' };
 }
 
 function expiryOf(expiresAt: string | null, today: string): Expiry {
@@ -105,16 +105,14 @@ function expiryOf(expiresAt: string | null, today: string): Expiry {
 }
 
 function ExpiryBadge({ expiry }: { expiry: Expiry }) {
-  if (expiry.state === 'none') return <span className="text-xs text-muted-foreground">No expiry</span>;
-  const styles = {
-    expired: { icon: AlertTriangle, cls: 'bg-destructive/10 text-destructive ring-destructive/25' },
-    expiring: { icon: Clock, cls: 'bg-amber-500/10 text-amber-700 ring-amber-500/25 dark:text-amber-300' },
-    valid: { icon: CheckCircle2, cls: 'bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-300' },
+  if (expiry.state === 'none') return <span className="text-sm text-muted-foreground">No expiry</span>;
+  const cls = {
+    expired: 'bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25',
+    expiring: 'bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25',
+    valid: 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
   }[expiry.state];
-  const Icon = styles.icon;
   return (
-    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset', styles.cls)}>
-      <Icon className="size-3" />
+    <span className={cn('inline-flex items-center whitespace-nowrap rounded-sm px-2 py-0.5 text-xs font-medium ring-1 ring-inset', cls)}>
       {expiry.label}
     </span>
   );
@@ -229,30 +227,17 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
     }
   };
 
-  const tiles: { key: View; label: string; hint: string; icon: LucideIcon; tone: string; alert?: boolean }[] = [
-    { key: 'ALL', label: 'All documents', hint: canManage ? 'Across all employees' : 'In your record', icon: Files, tone: 'bg-primary/10 text-brand-blue' },
-    {
-      key: 'EXPIRING',
-      label: 'Expiring soon',
-      hint: 'Within the next 30 days',
-      icon: Clock,
-      tone: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-      alert: counts.EXPIRING > 0,
-    },
-    {
-      key: 'EXPIRED',
-      label: 'Expired',
-      hint: 'Need to be renewed',
-      icon: AlertTriangle,
-      tone: 'bg-destructive/10 text-destructive',
-      alert: counts.EXPIRED > 0,
-    },
-    { key: 'CONFIDENTIAL', label: 'Confidential', hint: 'Marked as sensitive', icon: Lock, tone: 'bg-brand-orange/10 text-brand-orange-hover dark:text-brand-orange' },
+  // Neutral tiles; a status dot appears only when something needs attention
+  const tiles: { key: View; label: string; hint: string; dot?: string; alert?: boolean }[] = [
+    { key: 'ALL', label: 'All documents', hint: canManage ? 'Across all employees' : 'In your record' },
+    { key: 'EXPIRING', label: 'Expiring soon', hint: 'Within the next 30 days', dot: 'bg-amber-500', alert: counts.EXPIRING > 0 },
+    { key: 'EXPIRED', label: 'Expired', hint: 'Need to be renewed', dot: 'bg-rose-500', alert: counts.EXPIRED > 0 },
+    { key: 'CONFIDENTIAL', label: 'Confidential', hint: 'Marked as sensitive' },
   ];
 
   const actions = (doc: DocumentRow) => {
     const canPreview = doc.hasFile && PREVIEWABLE.includes(doc.mimeType);
-    const iconButton = 'size-8 text-muted-foreground hover:bg-primary/10 hover:text-brand-blue';
+    const iconButton = 'size-8 text-muted-foreground hover:bg-muted hover:text-foreground';
     return (
       <div className="flex items-center justify-end gap-0.5">
         {canPreview && (
@@ -276,7 +261,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               variant="ghost"
               size="icon"
               disabled={deletingId === doc.id}
-              className="size-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+              className="size-8 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
               title="Delete"
               aria-label={`Delete ${doc.title}`}
               onClick={() => handleDelete(doc)}
@@ -294,15 +279,15 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
     const Icon = doc.hasFile ? visual.icon : FileWarning;
     return (
       <div className="flex min-w-0 items-center gap-3">
-        <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-md', doc.hasFile ? visual.tone : 'bg-amber-500/10 text-amber-600 dark:text-amber-400')}>
-          <Icon className="size-5" />
+        <div className={cn('flex size-9 shrink-0 items-center justify-center rounded-sm', doc.hasFile ? visual.tone : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400')}>
+          <Icon className="size-4" />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="truncate text-sm font-semibold text-foreground">{doc.title}</span>
+            <span className="truncate text-sm font-medium text-foreground">{doc.title}</span>
             {doc.isSensitive && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-brand-orange/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-brand-orange-hover dark:text-brand-orange">
-                <Lock className="size-2.5" />
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground ring-1 ring-inset ring-border">
+                <Lock className="size-3 text-muted-foreground" />
                 Confidential
               </span>
             )}
@@ -313,7 +298,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
                 {visual.label} · {formatSize(doc.sizeBytes)} · Uploaded {formatDate(doc.createdAt)}
               </>
             ) : (
-              <span className="text-amber-600 dark:text-amber-400">No file stored — delete and upload again</span>
+              <span className="text-amber-700 dark:text-amber-400">No file stored — delete and upload again</span>
             )}
           </p>
         </div>
@@ -325,7 +310,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
     <div className="space-y-4 sm:space-y-5">
       {/* Summary tiles double as quick filters */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {tiles.map(({ key, label, hint, icon: Icon, tone, alert }) => {
+        {tiles.map(({ key, label, hint, dot, alert }) => {
           const active = view === key;
           return (
             <button
@@ -334,18 +319,15 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               onClick={() => setView(active ? 'ALL' : key)}
               aria-pressed={active}
               className={cn(
-                'group relative overflow-hidden rounded-md border bg-card p-4 text-left transition-all duration-200 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-5',
-                active ? 'border-primary/60 shadow-[var(--shadow-card)] ring-1 ring-primary/40' : 'shadow-[var(--shadow-panel)]'
+                'rounded-md border bg-card p-4 text-left shadow-xs transition-colors hover:border-input hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-5',
+                active && 'border-primary ring-1 ring-primary hover:border-primary dark:border-indigo-400 dark:ring-indigo-400'
               )}
             >
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold uppercase leading-4 tracking-wider text-muted-foreground">{label}</p>
-                <span className={cn('relative flex size-8 shrink-0 items-center justify-center rounded-sm', tone)}>
-                  <Icon className="size-4" />
-                  {alert && <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-current ring-2 ring-card" />}
-                </span>
-              </div>
-              <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{counts[key]}</p>
+              <p className="flex items-center gap-2 text-sm font-medium leading-5 text-muted-foreground">
+                {alert && dot && <span aria-hidden className={cn('size-1.5 shrink-0 rounded-full', dot)} />}
+                {label}
+              </p>
+              <p className="mt-2 text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl">{counts[key]}</p>
               <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
             </button>
           );
@@ -353,9 +335,9 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
       </div>
 
       {/* Search and filters */}
-      <div className={cn(cardClass, 'flex flex-col gap-3 p-2.5 sm:flex-row sm:items-center sm:p-3')}>
+      <div className={cn(cardClass, 'flex flex-col gap-3 p-3 sm:flex-row sm:items-center')}>
         <div className="relative flex-1 sm:max-w-sm">
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder={canManage ? 'Search documents or employees...' : 'Search your documents...'}
             value={search}
@@ -384,13 +366,13 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
           </select>
           <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         </div>
-        <div className="flex items-center justify-between gap-3 px-1 text-xs text-muted-foreground sm:ml-auto">
+        <div className="flex items-center justify-between gap-3 px-1 text-sm tabular-nums text-muted-foreground sm:ml-auto">
           <span>
             <span className="font-semibold text-foreground">{filtered.length}</span> of {documents.length}
           </span>
           {hasFilters && (
-            <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline">
-              <X className="size-3" />
+            <button type="button" onClick={clearFilters} className="inline-flex h-8 items-center gap-1 rounded-sm px-2 font-medium text-foreground transition-colors hover:bg-muted">
+              <X className="size-3.5" />
               Clear filters
             </button>
           )}
@@ -399,12 +381,12 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-md border border-dashed bg-card px-6 py-16 text-center">
-          <div className="flex size-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
-            {hasFilters ? <SearchX className="size-5" /> : <Files className="size-5" />}
-          </div>
+          <span className="text-muted-foreground">
+            {hasFilters ? <SearchX className="size-6" /> : <Files className="size-6" />}
+          </span>
           <div>
             <p className="text-sm font-semibold text-foreground">{hasFilters ? 'No documents match your filters' : 'No documents yet'}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               {hasFilters ? 'Try a different search term or clear the filters.' : 'Use “Upload Document” to add the first one.'}
             </p>
           </div>
@@ -420,21 +402,21 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
           <div className={cn(cardClass, 'hidden overflow-hidden md:block')}>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="border-b bg-muted/40">
-                  <tr className="text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    <th scope="col" className="px-6 py-3">Document</th>
-                    {canManage && <th scope="col" className="px-6 py-3">Employee</th>}
-                    <th scope="col" className="px-6 py-3">Type</th>
-                    <th scope="col" className="px-6 py-3">Expiry</th>
-                    <th scope="col" className="px-6 py-3 text-right">Actions</th>
+                <thead className="border-b bg-muted/60">
+                  <tr className="text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    <th scope="col" className="px-6 py-2.5 font-medium">Document</th>
+                    {canManage && <th scope="col" className="px-6 py-2.5 font-medium">Employee</th>}
+                    <th scope="col" className="px-6 py-2.5 font-medium">Type</th>
+                    <th scope="col" className="px-6 py-2.5 font-medium">Expiry</th>
+                    <th scope="col" className="px-6 py-2.5 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
                   {filtered.map(({ doc, expiry }) => (
-                    <tr key={doc.id} className="transition-colors hover:bg-muted/30">
-                      <td className="max-w-sm px-6 py-3.5">{titleBlock(doc)}</td>
+                    <tr key={doc.id} className="transition-colors hover:bg-muted/50">
+                      <td className="max-w-sm px-6 py-3">{titleBlock(doc)}</td>
                       {canManage && (
-                        <td className="px-6 py-3.5">
+                        <td className="px-6 py-3">
                           <div className="flex items-center gap-2.5">
                             <Avatar size="sm" src={doc.employee.photoUrl} initials={`${doc.employee.firstName[0] || ''}${doc.employee.lastName[0] || ''}`} />
                             <div className="min-w-0">
@@ -446,13 +428,13 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
                           </div>
                         </td>
                       )}
-                      <td className="whitespace-nowrap px-6 py-3.5">
-                        <span className="inline-flex rounded-sm bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
+                      <td className="whitespace-nowrap px-6 py-3">
+                        <span className="inline-flex rounded-sm bg-muted px-2 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
                       </td>
-                      <td className="px-6 py-3.5">
+                      <td className="px-6 py-3">
                         <ExpiryBadge expiry={expiry} />
                       </td>
-                      <td className="px-6 py-3.5">{actions(doc)}</td>
+                      <td className="px-6 py-3">{actions(doc)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -466,14 +448,14 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
               <li key={doc.id} className={cn(cardClass, 'p-4')}>
                 {titleBlock(doc)}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex rounded-sm bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
+                  <span className="inline-flex rounded-sm bg-muted px-2 py-0.5 text-xs font-medium text-foreground">{typeLabel(doc)}</span>
                   <ExpiryBadge expiry={expiry} />
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3">
                   {canManage ? (
                     <div className="flex min-w-0 items-center gap-2">
                       <Avatar size="sm" src={doc.employee.photoUrl} initials={`${doc.employee.firstName[0] || ''}${doc.employee.lastName[0] || ''}`} />
-                      <p className="truncate text-xs font-medium text-foreground">
+                      <p className="truncate text-sm font-medium text-foreground">
                         {doc.employee.firstName} {doc.employee.lastName}
                       </p>
                     </div>
@@ -507,7 +489,7 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
                   </a>
                 </Button>
               </div>
-              <div className="min-h-0 flex-1 overflow-auto bg-muted/40">
+              <div className="min-h-0 flex-1 overflow-auto bg-muted">
                 {preview.mimeType === 'application/pdf' ? (
                   <iframe src={fileUrl(preview.id)} title={preview.title} className="h-[70dvh] w-full" />
                 ) : (
@@ -526,15 +508,14 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
           {edit && (
             <form onSubmit={handleSave}>
               <DialogHeader>
-                <DialogTitle className="flex items-center gap-2 text-xl font-bold text-foreground">
-                  <Pencil className="size-5 text-brand-orange" />
+                <DialogTitle className="text-lg font-semibold text-foreground">
                   Edit Document
                 </DialogTitle>
                 <DialogDescription>Update the title, classification or expiry. The file itself is not changed.</DialogDescription>
               </DialogHeader>
 
               {editError && (
-                <p role="alert" className="flex items-start gap-2 rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+                <p role="alert" className="flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                   {editError}
                 </p>
@@ -590,14 +571,14 @@ export function DocumentTable({ initialDocuments, documentTypes, canManage }: Pr
                     />
                   </div>
                 </div>
-                <label className="flex cursor-pointer items-center gap-3 rounded-md border bg-muted/20 p-3">
+                <label className="flex cursor-pointer items-center gap-3 rounded-sm border bg-card p-3 transition-colors hover:bg-muted/50">
                   <input
                     type="checkbox"
                     checked={edit.isSensitive}
                     onChange={(e) => setEdit({ ...edit, isSensitive: e.target.checked })}
                     className="size-4 rounded accent-[var(--primary)]"
                   />
-                  <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                  <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                     <Lock className="size-3.5 text-muted-foreground" />
                     Confidential
                   </span>

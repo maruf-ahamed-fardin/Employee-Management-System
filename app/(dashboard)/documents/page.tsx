@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { FolderLock, Layers, ShieldCheck } from 'lucide-react';
+import { Layers, ShieldCheck } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
 import { canManageDocuments, documentScope } from '@/lib/auth/documents';
@@ -37,19 +37,11 @@ export default async function DocumentsPage() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* Hero header */}
-      <div className="relative isolate rounded-md border bg-card shadow-[var(--shadow-card)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-md">
-          <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'var(--brand-gradient)' }} />
-        </div>
-
-        <div className="flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
+      {/* Page header */}
+      <div>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">
-              <FolderLock className="size-3" />
-              Secure vault
-            </span>
-            <h1 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {canManage ? 'Document Repository' : 'My Documents'}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -57,15 +49,15 @@ export default async function DocumentsPage() {
                 ? 'Employee credentials, employment agreements and compliance records in one place.'
                 : 'Your contracts, identity documents and certificates.'}
             </p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-sm border bg-background/70 px-3 py-1 text-xs font-medium text-foreground">
-              <ShieldCheck className="size-3.5 text-emerald-500" />
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-sm border bg-card px-2.5 py-1 text-xs font-medium text-foreground">
+              <ShieldCheck className="size-3.5 text-emerald-700 dark:text-emerald-400" />
               {canManage ? 'You can see every employee’s documents' : 'Only you and HR can see these files'}
             </p>
           </div>
 
           <div className={`grid shrink-0 gap-2 sm:flex ${canManage ? 'grid-cols-2' : 'grid-cols-1'}`}>
             {canManage && (
-              <Button variant="outline" asChild className="gap-2 bg-background/70">
+              <Button variant="outline" asChild className="gap-2">
                 <Link href="/documents/types">
                   <Layers className="size-4" />
                   Classifications
