@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Lock } from 'lucide-react';
+import { SeloraLogo } from '@/components/brand/SeloraLogo';
 import { toast } from 'sonner';
 
 export default function ResetPasswordPage() {
@@ -30,54 +30,58 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 bg-[#f8fafc] dark:bg-[#090d16]">
-      <div className="w-full max-w-md space-y-6">
-        <Card className="border-slate-200/80 dark:border-slate-800 shadow-xl">
-          <CardHeader>
-            <CardTitle>Create new password</CardTitle>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 sm:py-16">
+      <div className="w-full max-w-[400px]">
+        <div className="mb-8 flex justify-center">
+          <SeloraLogo size="lg" subtitle="EMS Enterprise" />
+        </div>
+
+        <Card className="shadow-xs">
+          <CardHeader className="p-5 sm:p-6 sm:pb-5">
+            <CardTitle className="text-xl font-semibold tracking-tight text-foreground">
+              Create new password
+            </CardTitle>
             <CardDescription>
               Choose a secure password with at least 6 characters
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-5 pt-0 sm:p-6 sm:pt-0">
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <div className="space-y-1.5">
+                <label htmlFor="new-password" className="text-sm font-medium text-foreground">
                   New Password
                 </label>
-                <div className="relative mt-1">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-                  <Input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    minLength={6}
-                    placeholder="••••••••"
-                    className="pl-9"
-                  />
-                </div>
+                <Input
+                  id="new-password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  placeholder="••••••••"
+                  className="h-10"
+                />
               </div>
 
-              <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <div className="space-y-1.5">
+                <label htmlFor="confirm-new-password" className="text-sm font-medium text-foreground">
                   Confirm Password
                 </label>
-                <div className="relative mt-1">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-                  <Input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required
-                    minLength={6}
-                    placeholder="••••••••"
-                    className="pl-9"
-                  />
-                </div>
+                <Input
+                  id="confirm-new-password"
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  placeholder="••••••••"
+                  className="h-10"
+                />
               </div>
 
-              <Button type="submit" disabled={loading} className="w-full h-10 font-bold">
+              <Button type="submit" disabled={loading} className="mt-1 h-10 w-full">
                 {loading ? 'Updating...' : 'Set new password'}
               </Button>
             </form>

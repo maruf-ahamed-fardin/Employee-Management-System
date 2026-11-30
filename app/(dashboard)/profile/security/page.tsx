@@ -15,15 +15,15 @@ export default function SecurityPage() {
       <nav aria-label="Breadcrumb">
         <Link
           href="/profile"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeft className="size-4" />
           <span>Back to My Profile</span>
         </Link>
       </nav>
 
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
           Password & Account Security
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">

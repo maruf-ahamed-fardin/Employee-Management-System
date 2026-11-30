@@ -1,18 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import {
-  Cake,
-  Award,
-  Heart,
-  Sparkles,
-  Send,
-  Plus,
-  Flame,
-  ThumbsUp,
-  PartyPopper,
-  Calendar,
-} from 'lucide-react';
+import { Cake, Heart, Send, Plus, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -34,11 +23,11 @@ interface CelebrationItem {
 }
 
 const KUDOS_BADGES = [
-  { label: 'Problem Solver', icon: '🧠', color: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' },
-  { label: 'Team Player', icon: '🤝', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
-  { label: 'Code Wizard', icon: '⚡', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
-  { label: 'Culture Champion', icon: '🌟', color: 'bg-purple-500/10 text-purple-400 border-purple-500/20' },
-  { label: 'Customer Hero', icon: '🎯', color: 'bg-rose-500/10 text-rose-400 border-rose-500/20' },
+  { label: 'Problem Solver', icon: '🧠' },
+  { label: 'Team Player', icon: '🤝' },
+  { label: 'Code Wizard', icon: '⚡' },
+  { label: 'Culture Champion', icon: '🌟' },
+  { label: 'Customer Hero', icon: '🎯' },
 ];
 
 export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
@@ -76,7 +65,7 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
               name: fullName,
               type: 'BIRTHDAY',
               dateStr: bdayThisYear.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-              detail: diffDays === 0 ? 'Today! 🎉' : `in ${diffDays} days`,
+              detail: diffDays === 0 ? 'Today' : `in ${diffDays} days`,
               daysUntil: diffDays,
             });
           }
@@ -162,7 +151,7 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
       });
 
       if (!res.ok) throw new Error('Failed to send kudos');
-      toast.success('Kudos published to the company wall! 🎉');
+      toast.success('Kudos published to the company wall!');
       setMessage('');
       setKudosModalOpen(false);
       fetchKudos();
@@ -173,42 +162,28 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
     }
   };
 
-  return (
-    <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 shadow-sm overflow-hidden">
-      {/* Header with Switcher Tabs */}
-      <div className="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setActiveTab('CELEBRATIONS')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-              activeTab === 'CELEBRATIONS'
-                ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
-            }`}
-          >
-            <Cake className="size-3.5" />
-            <span>Celebrations ({celebrations.length})</span>
-          </button>
+  const tabClass = (active: boolean) =>
+    `h-7 px-2.5 rounded-sm text-xs font-medium transition-colors cursor-pointer ${
+      active
+        ? 'bg-card text-foreground shadow-xs ring-1 ring-inset ring-border'
+        : 'text-muted-foreground hover:text-foreground'
+    }`;
 
-          <button
-            onClick={() => setActiveTab('KUDOS')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-              activeTab === 'KUDOS'
-                ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
-            }`}
-          >
-            <Sparkles className="size-3.5 text-amber-400" />
-            <span>Peer Recognition</span>
+  return (
+    <div className="rounded-md border bg-card text-card-foreground shadow-xs overflow-hidden">
+      {/* Header with Segmented Switcher */}
+      <div className="flex items-center justify-between gap-2 p-4 border-b">
+        <div className="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-muted">
+          <button onClick={() => setActiveTab('CELEBRATIONS')} className={tabClass(activeTab === 'CELEBRATIONS')}>
+            Celebrations ({celebrations.length})
+          </button>
+          <button onClick={() => setActiveTab('KUDOS')} className={tabClass(activeTab === 'KUDOS')}>
+            Peer Recognition
           </button>
         </div>
 
         {activeTab === 'KUDOS' && (
-          <Button
-            size="sm"
-            onClick={() => setKudosModalOpen(true)}
-            className="h-7 text-xs bg-indigo-600 hover:bg-indigo-500 text-white gap-1 shadow-xs"
-          >
+          <Button size="sm" onClick={() => setKudosModalOpen(true)}>
             <Plus className="size-3.5" />
             Give Kudos
           </Button>
@@ -217,9 +192,9 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
 
       {/* Tab 1: Celebrations Content */}
       {activeTab === 'CELEBRATIONS' && (
-        <div className="p-4 space-y-2.5 max-h-72 overflow-y-auto">
+        <div className="max-h-72 overflow-y-auto divide-y">
           {celebrations.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-400">
+            <div className="py-8 text-center text-sm text-muted-foreground">
               No birthdays or work milestones in the next 45 days.
             </div>
           ) : (
@@ -228,43 +203,38 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-950/40 hover:border-indigo-500/30 transition-all group"
+                  className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-muted/50 transition-colors"
                 >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`size-9 rounded-xl flex items-center justify-center shrink-0 ${
-                        isBday
-                          ? 'bg-rose-500/10 text-rose-500 border border-rose-500/20'
-                          : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
-                      }`}
-                    >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="size-8 rounded-full flex items-center justify-center shrink-0 bg-muted text-muted-foreground">
                       {isBday ? <Cake className="size-4" /> : <PartyPopper className="size-4" />}
                     </div>
-                    <div>
-                      <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <span>{item.name}</span>
+                    <div className="min-w-0">
+                      <div className="font-medium text-sm text-foreground flex items-center gap-1.5">
+                        <span className="truncate">{item.name}</span>
                         {item.daysUntil === 0 && (
-                          <span className="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold bg-rose-500 text-white animate-pulse">
-                            TODAY
+                          <span className="px-1.5 py-0.5 rounded-sm text-xs font-medium bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:ring-orange-400/25">
+                            Today
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+                      <div className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
                         <span>{isBday ? 'Birthday' : 'Work Milestone'}</span>
-                        <span>•</span>
-                        <span className="font-medium text-indigo-500 dark:text-indigo-400">
+                        <span>·</span>
+                        <span className="font-medium text-foreground">
                           {item.dateStr} ({item.detail})
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => toast.success(`Wishes sent to ${item.name}! 🎉🎈`)}
-                    className="h-7 px-2.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors cursor-pointer"
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => toast.success(`Wishes sent to ${item.name}!`)}
                   >
-                    Wish 🎉
-                  </button>
+                    Wish
+                  </Button>
                 </div>
               );
             })
@@ -274,44 +244,38 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
 
       {/* Tab 2: Kudos Wall Content */}
       {activeTab === 'KUDOS' && (
-        <div className="p-4 space-y-3 max-h-72 overflow-y-auto">
+        <div className="max-h-72 overflow-y-auto divide-y">
           {kudosList.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-400">
+            <div className="py-8 text-center text-sm text-muted-foreground">
               No kudos posted yet. Be the first to applaud a colleague!
             </div>
           ) : (
             kudosList.map((k) => (
-              <div
-                key={k.id}
-                className="p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-950/40 space-y-2"
-              >
+              <div key={k.id} className="px-4 py-3 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-xs text-slate-900 dark:text-white">
+                  <div className="flex items-center gap-2 flex-wrap min-w-0">
+                    <span className="font-medium text-sm text-foreground">
                       {k.receiverFirstName} {k.receiverLastName}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono">
-                      {k.receiverCode}
-                    </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <span className="text-xs text-muted-foreground font-mono">{k.receiverCode}</span>
+                    <span className="text-xs px-1.5 py-0.5 rounded-sm font-medium bg-accent text-accent-foreground">
                       {k.badge}
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleLikeKudos(k.id)}
-                    className="flex items-center gap-1 text-[11px] text-rose-500 hover:text-rose-400 font-bold transition-transform active:scale-125 cursor-pointer"
+                    className="flex items-center gap-1 h-8 px-2 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                    aria-label="Applaud"
                   >
-                    <Heart className="size-3.5 fill-rose-500" />
-                    <span>{k.likesCount}</span>
+                    <Heart className="size-3.5" />
+                    <span className="tabular-nums">{k.likesCount}</span>
                   </button>
                 </div>
 
-                <p className="text-xs text-slate-600 dark:text-slate-300 italic">
-                  "{k.message}"
-                </p>
+                <p className="text-sm text-foreground">&ldquo;{k.message}&rdquo;</p>
 
-                <div className="text-[10px] text-slate-400 flex items-center justify-between">
+                <div className="text-xs text-muted-foreground flex items-center justify-between">
                   <span>From: {k.senderName}</span>
                   <span>{new Date(k.createdAt).toLocaleDateString()}</span>
                 </div>
@@ -323,30 +287,23 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
 
       {/* Give Kudos Modal */}
       <Dialog open={kudosModalOpen} onOpenChange={setKudosModalOpen}>
-        <DialogContent className="max-w-md bg-slate-900 border-slate-800 text-slate-100">
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <div className="flex items-center gap-2.5">
-              <div className="size-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                <Sparkles className="size-4.5" />
-              </div>
-              <div>
-                <DialogTitle className="text-lg font-bold text-white">Give Peer Kudos</DialogTitle>
-                <DialogDescription className="text-slate-400 text-xs">
-                  Recognize and appreciate a teammate's hard work.
-                </DialogDescription>
-              </div>
-            </div>
+            <DialogTitle className="text-base font-semibold text-foreground">Give Peer Kudos</DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
+              Recognize and appreciate a teammate&apos;s hard work.
+            </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSendKudos} className="space-y-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Select Colleague
               </label>
               <select
                 value={selectedReceiverId}
                 onChange={(e) => setSelectedReceiverId(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
+                className="w-full h-9 px-3 rounded-md border border-input bg-card text-foreground text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {employees.map((emp) => (
                   <option key={emp.id} value={emp.id}>
@@ -357,7 +314,7 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Kudos Badge
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -366,21 +323,20 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
                     key={b.label}
                     type="button"
                     onClick={() => setSelectedBadge(b.label)}
-                    className={`flex items-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all text-left ${
+                    className={`h-9 px-3 rounded-sm border text-sm font-medium transition-colors text-left cursor-pointer ${
                       selectedBadge === b.label
-                        ? 'bg-indigo-600/20 border-indigo-500 text-indigo-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'border-primary bg-accent text-accent-foreground dark:border-indigo-400'
+                        : 'bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
                     }`}
                   >
-                    <span>{b.icon}</span>
-                    <span className="truncate">{b.label}</span>
+                    <span className="truncate block">{b.label}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Appreciation Message
               </label>
               <textarea
@@ -389,25 +345,16 @@ export function CelebrationsWidget({ employees = [] }: { employees: any[] }) {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="e.g. Thanks for helping troubleshoot the production deployment yesterday!"
-                className="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder:text-slate-500 text-xs focus:outline-none focus:border-indigo-500 resize-none"
+                className="w-full p-2.5 rounded-md border border-input bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none"
               />
             </div>
 
             <DialogFooter className="pt-2">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setKudosModalOpen(false)}
-                className="border-slate-700 text-slate-300 text-xs"
-              >
+              <Button type="button" variant="outline" onClick={() => setKudosModalOpen(false)}>
                 Cancel
               </Button>
-              <Button
-                type="submit"
-                disabled={submittingKudos}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs gap-1.5 shadow-md shadow-indigo-600/25"
-              >
-                <Send className="size-3.5" />
+              <Button type="submit" disabled={submittingKudos}>
+                <Send className="size-4" />
                 <span>{submittingKudos ? 'Publishing...' : 'Publish Kudos'}</span>
               </Button>
             </DialogFooter>

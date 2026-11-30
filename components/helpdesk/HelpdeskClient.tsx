@@ -5,21 +5,13 @@ import {
   LifeBuoy,
   Plus,
   Search,
-  Filter,
   CheckCircle2,
-  Clock,
-  AlertCircle,
   FileText,
   Laptop,
   CalendarDays,
   DollarSign,
   MessageSquare,
-  Sparkles,
   ChevronRight,
-  User,
-  ShieldCheck,
-  Send,
-  X,
   Trash2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -78,47 +70,48 @@ const CATEGORY_MAP: Record<string, { label: string; icon: any; color: string }> 
   SALARY_CERTIFICATE: {
     label: 'Salary Certificate',
     icon: DollarSign,
-    color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+    color: 'bg-muted text-muted-foreground border-border',
   },
   LEAVE_QUERY: {
     label: 'Leave & Attendance',
     icon: CalendarDays,
-    color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+    color: 'bg-muted text-muted-foreground border-border',
   },
   IT_HARDWARE: {
     label: 'IT & Hardware',
     icon: Laptop,
-    color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
+    color: 'bg-muted text-muted-foreground border-border',
   },
   EXPENSE_ISSUE: {
     label: 'Expense Claim',
     icon: FileText,
-    color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+    color: 'bg-muted text-muted-foreground border-border',
   },
   WORKPLACE_GENERAL: {
     label: 'Workplace & Facility',
     icon: LifeBuoy,
-    color: 'bg-[#f37021]/10 text-[#f37021] dark:text-[#fb923c] border-[#f37021]/20',
+    color: 'bg-muted text-muted-foreground border-border',
   },
   OTHER: {
     label: 'General Inquiry',
     icon: MessageSquare,
-    color: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20',
+    color: 'bg-muted text-muted-foreground border-border',
   },
 };
 
+// Only High/Urgent carry color; routine priorities stay neutral
 const PRIORITY_MAP: Record<string, { label: string; badge: string }> = {
-  LOW: { label: 'Low', badge: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20' },
-  MEDIUM: { label: 'Medium', badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20' },
-  HIGH: { label: 'High', badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' },
-  URGENT: { label: 'Urgent', badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 font-bold' },
+  LOW: { label: 'Low', badge: 'bg-card text-muted-foreground border-border' },
+  MEDIUM: { label: 'Medium', badge: 'bg-muted text-muted-foreground border-border' },
+  HIGH: { label: 'High', badge: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25' },
+  URGENT: { label: 'Urgent', badge: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25' },
 };
 
 const STATUS_MAP: Record<string, { label: string; badge: string; dot: string }> = {
-  OPEN: { label: 'Open', badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20', dot: 'bg-blue-500' },
-  IN_PROGRESS: { label: 'In Progress', badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20', dot: 'bg-amber-500' },
-  RESOLVED: { label: 'Resolved', badge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20', dot: 'bg-emerald-500' },
-  CLOSED: { label: 'Closed', badge: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20', dot: 'bg-slate-500' },
+  OPEN: { label: 'Open', badge: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25', dot: 'bg-blue-500' },
+  IN_PROGRESS: { label: 'In Progress', badge: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25', dot: 'bg-amber-500' },
+  RESOLVED: { label: 'Resolved', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25', dot: 'bg-emerald-500' },
+  CLOSED: { label: 'Closed', badge: 'bg-muted text-muted-foreground border-border', dot: 'bg-slate-400' },
 };
 
 export function HelpdeskClient({
@@ -251,15 +244,14 @@ export function HelpdeskClient({
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               HR Helpdesk & Requests
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
-              <LifeBuoy className="size-3 text-[#f37021]" />
-              <span>{totalCount} Total</span>
+            <span className="inline-flex items-center rounded-sm border bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
+              {totalCount} Total
             </span>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
@@ -270,7 +262,7 @@ export function HelpdeskClient({
         <Button
           type="button"
           onClick={() => setCreateModalOpen(true)}
-          className="gap-2 bg-gradient-to-r from-[#252175] to-[#4f46e5] text-white shadow-md shadow-[#252175]/20 hover:opacity-95 rounded-xl cursor-pointer"
+          className="gap-2"
         >
           <Plus className="size-4" />
           <span>New Ticket</span>
@@ -278,66 +270,41 @@ export function HelpdeskClient({
       </div>
 
       {/* 4 Metric Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-border/80 bg-card/60 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted-foreground">Total Tickets</span>
-            <div className="size-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-              <LifeBuoy className="size-4" />
-            </div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        {[
+          { label: 'Total Tickets', value: totalCount, dot: '' },
+          { label: 'Open Tickets', value: openCount, dot: 'bg-blue-500' },
+          { label: 'In Progress', value: inProgressCount, dot: 'bg-amber-500' },
+          { label: 'Resolved', value: resolvedCount, dot: 'bg-emerald-500' },
+        ].map((stat) => (
+          <div key={stat.label} className="rounded-md border bg-card p-4 shadow-xs sm:p-5">
+            <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+              {stat.dot && <span aria-hidden className={cn('size-1.5 shrink-0 rounded-full', stat.dot)} />}
+              {stat.label}
+            </p>
+            <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">{stat.value}</p>
           </div>
-          <p className="text-2xl font-extrabold text-foreground">{totalCount}</p>
-        </div>
-
-        <div className="rounded-2xl border border-blue-500/20 bg-blue-500/5 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">Open Tickets</span>
-            <div className="size-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-              <AlertCircle className="size-4" />
-            </div>
-          </div>
-          <p className="text-2xl font-extrabold text-foreground">{openCount}</p>
-        </div>
-
-        <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">In Progress</span>
-            <div className="size-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-              <Clock className="size-4" />
-            </div>
-          </div>
-          <p className="text-2xl font-extrabold text-foreground">{inProgressCount}</p>
-        </div>
-
-        <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 backdrop-blur-xl p-4.5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Resolved</span>
-            <div className="size-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <CheckCircle2 className="size-4" />
-            </div>
-          </div>
-          <p className="text-2xl font-extrabold text-foreground">{resolvedCount}</p>
-        </div>
+        ))}
       </div>
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+        <div className="relative max-w-md flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search tickets, number, or employee..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-10 rounded-xl border border-input bg-card pl-9 pr-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+            className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 pl-9"
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
+            className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 cursor-pointer"
           >
             <option value="ALL">All Status</option>
             <option value="OPEN">Open</option>
@@ -349,7 +316,7 @@ export function HelpdeskClient({
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs cursor-pointer"
+            className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 cursor-pointer"
           >
             <option value="ALL">All Categories</option>
             <option value="SALARY_CERTIFICATE">Salary Certificate</option>
@@ -362,8 +329,8 @@ export function HelpdeskClient({
       </div>
 
       {/* Tickets List Card */}
-      <div className="rounded-2xl border border-border/80 bg-card overflow-hidden shadow-sm">
-        <div className="divide-y divide-border/60">
+      <div className="overflow-hidden rounded-md border bg-card shadow-xs">
+        <div className="divide-y">
           {filteredTickets.map((ticket) => {
             const cat = CATEGORY_MAP[ticket.category] || CATEGORY_MAP.OTHER;
             const pri = PRIORITY_MAP[ticket.priority] || PRIORITY_MAP.MEDIUM;
@@ -374,46 +341,47 @@ export function HelpdeskClient({
               <div
                 key={ticket.id}
                 onClick={() => setSelectedTicket(ticket)}
-                className="p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-muted/30 transition-colors cursor-pointer group"
+                className="flex cursor-pointer flex-col items-start justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-muted/50 sm:px-5 md:flex-row md:items-center md:gap-4"
               >
-                <div className="flex items-start gap-3.5 min-w-0">
+                <div className="flex min-w-0 items-start gap-3">
                   <div
                     className={cn(
-                      'size-10 rounded-xl border flex items-center justify-center shrink-0 mt-0.5',
+                      'mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-sm border',
                       cat.color
                     )}
+                    title={cat.label}
                   >
-                    <CatIcon className="size-5" />
+                    <CatIcon className="size-4" />
                   </div>
 
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-bold text-primary px-1.5 py-0.5 rounded bg-primary/10">
+                      <span className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                         {ticket.ticketNumber}
                       </span>
-                      <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors truncate">
+                      <h3 className="truncate text-sm font-semibold text-foreground">
                         {ticket.title}
                       </h3>
                     </div>
 
-                    <p className="text-xs text-muted-foreground line-clamp-1">
+                    <p className="line-clamp-1 text-sm text-muted-foreground">
                       {ticket.description}
                     </p>
 
-                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground pt-0.5">
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground pt-0.5">
                       <span className="font-medium text-foreground">
                         {ticket.employee.firstName} {ticket.employee.lastName}
                       </span>
-                      <span>•</span>
-                      <span>{new Date(ticket.createdAt).toLocaleDateString()}</span>
+                      <span aria-hidden>·</span>
+                      <span className="tabular-nums">{new Date(ticket.createdAt).toLocaleDateString()}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 self-end md:self-center shrink-0">
+                <div className="flex shrink-0 items-center gap-2 self-end md:self-center">
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border',
+                      'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-medium',
                       sta.badge
                     )}
                   >
@@ -423,24 +391,24 @@ export function HelpdeskClient({
 
                   <span
                     className={cn(
-                      'px-2 py-0.5 rounded-md text-[10px] font-semibold border',
+                      'rounded-sm border px-2 py-0.5 text-xs font-medium',
                       pri.badge
                     )}
                   >
                     {pri.label}
                   </span>
 
-                  <ChevronRight className="size-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
                 </div>
               </div>
             );
           })}
 
           {filteredTickets.length === 0 && (
-            <div className="text-center py-16">
-              <LifeBuoy className="size-12 text-muted-foreground/40 mx-auto mb-3" />
-              <p className="font-bold text-foreground">No tickets match your filter</p>
-              <p className="text-xs text-muted-foreground mt-1">
+            <div className="py-16 text-center">
+              <LifeBuoy className="mx-auto mb-3 size-6 text-muted-foreground" />
+              <p className="text-sm font-semibold text-foreground">No tickets match your filter</p>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Try changing your search keywords or create a new request.
               </p>
             </div>
@@ -450,23 +418,23 @@ export function HelpdeskClient({
 
       {/* Create Ticket Modal */}
       <Dialog open={createModalOpen} onOpenChange={setCreateModalOpen}>
-        <DialogContent className="max-w-lg bg-card border-border shadow-2xl rounded-2xl p-6">
+        <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold">New Helpdesk Request</DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogTitle className="text-lg font-semibold text-foreground">New Helpdesk Request</DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
               Submit an official request to the HR, Administration, or Operations team.
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleCreate} className="space-y-4 pt-2">
             <div>
-              <label className="text-xs font-semibold text-foreground block mb-1">
+              <label className="mb-1.5 block text-sm font-medium text-foreground">
                 Requester Employee *
               </label>
               <select
                 value={employeeId}
                 onChange={(e) => setEmployeeId(e.target.value)}
-                className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
               >
                 {employees.map((emp) => (
                   <option key={emp.id} value={emp.id}>
@@ -478,13 +446,13 @@ export function HelpdeskClient({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold text-foreground block mb-1">
+                <label className="mb-1.5 block text-sm font-medium text-foreground">
                   Category *
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                  className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                 >
                   <option value="SALARY_CERTIFICATE">Salary Certificate</option>
                   <option value="LEAVE_QUERY">Leave & Attendance</option>
@@ -496,13 +464,13 @@ export function HelpdeskClient({
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground block mb-1">
+                <label className="mb-1.5 block text-sm font-medium text-foreground">
                   Priority *
                 </label>
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                  className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                 >
                   <option value="LOW">Low</option>
                   <option value="MEDIUM">Medium</option>
@@ -513,7 +481,7 @@ export function HelpdeskClient({
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-foreground block mb-1">
+              <label className="mb-1.5 block text-sm font-medium text-foreground">
                 Subject / Title *
               </label>
               <input
@@ -522,12 +490,12 @@ export function HelpdeskClient({
                 placeholder="e.g. Request for Salary Certificate for Embassy"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full h-10 rounded-xl border border-input bg-card px-3 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs"
+                className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-foreground block mb-1">
+              <label className="mb-1.5 block text-sm font-medium text-foreground">
                 Detailed Description *
               </label>
               <textarea
@@ -536,7 +504,7 @@ export function HelpdeskClient({
                 placeholder="Provide details of your request, purpose, and any specific deadlines..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-xl border border-input bg-card p-3 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-xs resize-none"
+                className="w-full resize-none rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
               />
             </div>
 
@@ -546,14 +514,13 @@ export function HelpdeskClient({
                 variant="outline"
                 size="sm"
                 onClick={() => setCreateModalOpen(false)}
-                className="rounded-xl"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={submitting}
-                className="rounded-xl bg-primary text-white shadow-sm"
+                size="sm"
               >
                 {submitting ? 'Submitting...' : 'Submit Ticket'}
               </Button>
@@ -565,50 +532,50 @@ export function HelpdeskClient({
       {/* Ticket Details & Resolution Modal */}
       {selectedTicket && (
         <Dialog open={!!selectedTicket} onOpenChange={() => setSelectedTicket(null)}>
-          <DialogContent className="max-w-xl bg-card border-border shadow-2xl rounded-2xl p-6">
+          <DialogContent className="max-w-xl">
             <DialogHeader className="space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-primary px-2 py-0.5 rounded bg-primary/10">
+                <span className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                   {selectedTicket.ticketNumber}
                 </span>
                 <span
                   className={cn(
-                    'px-2 py-0.5 rounded text-[11px] font-bold border',
+                    'rounded-sm border px-2 py-0.5 text-xs font-medium',
                     (PRIORITY_MAP[selectedTicket.priority] || PRIORITY_MAP.MEDIUM).badge
                   )}
                 >
                   {(PRIORITY_MAP[selectedTicket.priority] || PRIORITY_MAP.MEDIUM).label} Priority
                 </span>
               </div>
-              <DialogTitle className="text-lg font-bold text-foreground pt-1">
+              <DialogTitle className="pt-1 text-lg font-semibold text-foreground">
                 {selectedTicket.title}
               </DialogTitle>
             </DialogHeader>
 
-            <div className="space-y-4 pt-2 text-xs">
+            <div className="space-y-4 pt-2 text-sm">
               {/* Employee Info Box */}
-              <div className="p-3 rounded-xl border border-border/70 bg-muted/20 flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3 rounded-sm border bg-muted/50 p-3">
                 <div className="flex items-center gap-3">
                   <Avatar className="size-10 ring-1 ring-border bg-card">
                     {selectedTicket.employee.photoUrl && (
                       <AvatarImage src={selectedTicket.employee.photoUrl} />
                     )}
-                    <AvatarFallback className="font-bold text-xs bg-primary/10 text-primary">
+                    <AvatarFallback className="bg-accent text-xs font-semibold text-accent-foreground">
                       {selectedTicket.employee.firstName.charAt(0)}
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-bold text-foreground">
+                    <p className="font-semibold text-foreground">
                       {selectedTicket.employee.firstName} {selectedTicket.employee.lastName}
                     </p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {selectedTicket.employee.department?.name} · {selectedTicket.employee.employeeCode}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-[10px] text-muted-foreground block">Submitted On</span>
-                  <span className="font-semibold text-foreground">
+                <div className="shrink-0 text-right">
+                  <span className="block text-xs text-muted-foreground">Submitted On</span>
+                  <span className="font-medium tabular-nums text-foreground">
                     {new Date(selectedTicket.createdAt).toLocaleDateString()}
                   </span>
                 </div>
@@ -616,8 +583,8 @@ export function HelpdeskClient({
 
               {/* Description */}
               <div className="space-y-1">
-                <span className="font-semibold text-muted-foreground block">Request Details</span>
-                <p className="p-3 rounded-xl border border-border bg-card text-foreground whitespace-pre-line leading-relaxed">
+                <span className="block text-xs font-medium text-muted-foreground">Request Details</span>
+                <p className="whitespace-pre-line rounded-sm border bg-card p-3 leading-relaxed text-foreground">
                   {selectedTicket.description}
                 </p>
               </div>
@@ -625,19 +592,19 @@ export function HelpdeskClient({
               {/* Resolution Note if any */}
               {selectedTicket.resolution && (
                 <div className="space-y-1">
-                  <span className="font-semibold text-emerald-600 dark:text-emerald-400 block flex items-center gap-1">
-                    <CheckCircle2 className="size-3.5" />
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <CheckCircle2 className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                     Resolution Note
                   </span>
-                  <p className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-foreground leading-relaxed">
+                  <p className="rounded-sm border border-emerald-200 bg-emerald-50/70 p-3 leading-relaxed text-foreground dark:border-emerald-900 dark:bg-emerald-950/30">
                     {selectedTicket.resolution}
                   </p>
                 </div>
               )}
 
               {/* Status Update Actions for HR Admin */}
-              <div className="pt-2 border-t border-border/60 space-y-3">
-                <span className="font-semibold text-foreground block">Update Status & Resolution</span>
+              <div className="space-y-3 border-t pt-4">
+                <span className="block text-sm font-semibold text-foreground">Update Status & Resolution</span>
 
                 <div className="flex flex-wrap gap-2">
                   <Button
@@ -646,7 +613,7 @@ export function HelpdeskClient({
                     size="sm"
                     onClick={() => handleStatusChange(selectedTicket.id, 'OPEN')}
                     disabled={updating}
-                    className="h-8 text-xs rounded-lg"
+                    className="h-8 text-xs rounded-sm"
                   >
                     Open
                   </Button>
@@ -656,7 +623,7 @@ export function HelpdeskClient({
                     size="sm"
                     onClick={() => handleStatusChange(selectedTicket.id, 'IN_PROGRESS')}
                     disabled={updating}
-                    className="h-8 text-xs rounded-lg"
+                    className="h-8 text-xs rounded-sm"
                   >
                     In Progress
                   </Button>
@@ -666,7 +633,7 @@ export function HelpdeskClient({
                     size="sm"
                     onClick={() => handleStatusChange(selectedTicket.id, 'RESOLVED')}
                     disabled={updating}
-                    className="h-8 text-xs rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white"
+                    className="h-8 rounded-sm border-transparent bg-emerald-700 text-xs text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
                   >
                     Resolve Ticket
                   </Button>
@@ -675,7 +642,7 @@ export function HelpdeskClient({
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDelete(selectedTicket.id)}
-                    className="h-8 text-xs rounded-lg text-rose-600 hover:bg-rose-500/10 ml-auto"
+                    className="ml-auto h-8 rounded-sm text-xs text-rose-700 hover:bg-rose-50 hover:text-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
                   >
                     <Trash2 className="size-3.5 mr-1" />
                     Delete
@@ -683,7 +650,7 @@ export function HelpdeskClient({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] text-muted-foreground block">
+                  <label className="block text-sm font-medium text-foreground">
                     Add/Edit Resolution Note (Visible to requester):
                   </label>
                   <div className="flex gap-2">
@@ -692,14 +659,14 @@ export function HelpdeskClient({
                       placeholder="e.g. Document signed and emailed to employee."
                       value={resolutionNote}
                       onChange={(e) => setResolutionNote(e.target.value)}
-                      className="flex-1 h-9 rounded-xl border border-input bg-card px-3 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="h-9 min-w-0 flex-1 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                     />
                     <Button
                       type="button"
                       size="sm"
                       onClick={() => handleStatusChange(selectedTicket.id, selectedTicket.status)}
                       disabled={updating || !resolutionNote.trim()}
-                      className="h-9 rounded-xl text-xs"
+                      className="h-9 rounded-md"
                     >
                       Save Note
                     </Button>

@@ -48,16 +48,17 @@ export interface PositionItem {
 
 const LEVELS = ['Intern', 'Junior', 'Mid-Level', 'Senior', 'Lead / Staff', 'Director / Head'] as const;
 
+// Seniority is ordinal, not a status: neutral tags, with a single brand tint for leadership levels.
+const LEVEL_NEUTRAL = 'bg-muted text-foreground ring-border';
+const LEVEL_LEAD = 'bg-accent text-accent-foreground ring-indigo-200 dark:ring-indigo-400/25';
 const LEVEL_STYLES: Record<string, string> = {
-  Intern: 'bg-slate-500/10 text-slate-600 ring-slate-500/20 dark:text-slate-300',
-  Junior: 'bg-sky-500/10 text-sky-700 ring-sky-500/25 dark:text-sky-300',
-  'Mid-Level': 'bg-primary/10 text-brand-blue ring-primary/25',
-  Senior: 'bg-violet-500/10 text-violet-700 ring-violet-500/25 dark:text-violet-300',
-  'Lead / Staff': 'bg-amber-500/10 text-amber-700 ring-amber-500/25 dark:text-amber-300',
-  'Director / Head': 'bg-brand-orange/10 text-brand-orange-hover ring-brand-orange/30 dark:text-brand-orange',
+  Intern: LEVEL_NEUTRAL,
+  Junior: LEVEL_NEUTRAL,
+  'Mid-Level': LEVEL_NEUTRAL,
+  Senior: LEVEL_NEUTRAL,
+  'Lead / Staff': LEVEL_LEAD,
+  'Director / Head': LEVEL_LEAD,
 };
-
-const DEPT_DOTS = ['bg-brand-blue', 'bg-emerald-400', 'bg-amber-400', 'bg-sky-400', 'bg-rose-400', 'bg-violet-400', 'bg-teal-400', 'bg-brand-orange'];
 
 type SortKey = 'title' | 'level' | 'salary' | 'headcount';
 interface StaffMember {
@@ -79,13 +80,13 @@ const isArchived = (p: PositionItem) => p.isActive === false;
 const sameTitle = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 const selectClass =
-  'h-10 w-full appearance-none rounded-xl border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-10 w-full appearance-none rounded-md border border-input bg-card pl-3 pr-9 text-sm text-foreground shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring';
 
 function LevelBadge({ level }: { level: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset whitespace-nowrap',
+        'inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-medium ring-1 ring-inset whitespace-nowrap',
         LEVEL_STYLES[level] || LEVEL_STYLES['Mid-Level']
       )}
     >
@@ -97,7 +98,7 @@ function LevelBadge({ level }: { level: string }) {
 function Headcount({ count, onClick }: { count: number; onClick?: () => void }) {
   if (count === 0) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
         <UserPlus className="size-3.5" />
         Vacant
       </span>
@@ -117,10 +118,10 @@ function Headcount({ count, onClick }: { count: number; onClick?: () => void }) 
       type="button"
       onClick={onClick}
       title="View assigned staff"
-      className="-mx-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-brand-blue"
+      className="-mx-2 inline-flex min-h-8 items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
     >
       {content}
-      <ChevronRight className="size-3 text-muted-foreground" />
+      <ChevronRight className="size-3.5 text-muted-foreground" />
     </button>
   );
 }
@@ -157,11 +158,6 @@ export function PositionsClient({
   const [staffTarget, setStaffTarget] = useState<PositionItem | null>(null);
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [staffLoading, setStaffLoading] = useState(false);
-
-  const deptDot = (id?: string | null) => {
-    const idx = departments.findIndex((d) => d.id === id);
-    return idx === -1 ? 'bg-slate-400' : DEPT_DOTS[idx % DEPT_DOTS.length];
-  };
 
   const activePositions = useMemo(() => positions.filter((p) => !isArchived(p)), [positions]);
   const archivedCount = positions.length - activePositions.length;
@@ -350,10 +346,10 @@ export function PositionsClient({
   };
 
   const statTiles = [
-    { label: 'Total Positions', value: stats.total, icon: Briefcase, tone: 'bg-primary/10 text-brand-blue' },
-    { label: 'Active Staff', value: stats.headcount, icon: Users, tone: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300' },
-    { label: 'Avg. Base Salary', value: formatCurrency(stats.avgSalary), icon: DollarSign, tone: 'bg-brand-orange/10 text-brand-orange-hover dark:text-brand-orange' },
-    { label: 'Vacant Roles', value: stats.vacant, icon: UserPlus, tone: 'bg-amber-500/10 text-amber-600 dark:text-amber-300' },
+    { label: 'Total positions', value: stats.total },
+    { label: 'Active staff', value: stats.headcount },
+    { label: 'Avg. base salary', value: formatCurrency(stats.avgSalary) },
+    { label: 'Vacant roles', value: stats.vacant },
   ];
 
   const SortHeader = ({ label, sortKey, className }: { label: string; sortKey: SortKey; className?: string }) => {
@@ -363,18 +359,18 @@ export function PositionsClient({
       <th
         scope="col"
         aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
-        className={cn('px-5 py-3 text-left', className)}
+        className={cn('px-5 py-2.5 text-left', className)}
       >
         <button
           type="button"
           onClick={() => toggleSort(sortKey)}
           className={cn(
-            'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors hover:text-foreground',
+            'inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide transition-colors hover:text-foreground',
             active ? 'text-foreground' : 'text-muted-foreground'
           )}
         >
           {label}
-          <Icon className={cn('size-3', !active && 'opacity-50')} />
+          <Icon className="size-3.5" />
         </button>
       </th>
     );
@@ -385,53 +381,53 @@ export function PositionsClient({
       <Button
         variant="ghost"
         size="icon"
-        className="size-8 text-muted-foreground hover:text-brand-blue hover:bg-primary/10"
+        className="size-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
         title="Edit position"
         aria-label={`Edit ${pos.title}`}
         onClick={() => openEdit(pos)}
       >
-        <Pencil className="size-3.5" />
+        <Pencil className="size-4" />
       </Button>
       <Button
         variant="ghost"
         size="icon"
         disabled={archivingId === pos.id}
-        className="size-8 text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-500/10"
+        className="size-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
         title={isArchived(pos) ? 'Restore position' : 'Archive position'}
         aria-label={`${isArchived(pos) ? 'Restore' : 'Archive'} ${pos.title}`}
         onClick={() => handleSetActive(pos, isArchived(pos))}
       >
         {archivingId === pos.id ? (
-          <Loader2 className="size-3.5 animate-spin" />
+          <Loader2 className="size-4 animate-spin" />
         ) : isArchived(pos) ? (
-          <ArchiveRestore className="size-3.5" />
+          <ArchiveRestore className="size-4" />
         ) : (
-          <Archive className="size-3.5" />
+          <Archive className="size-4" />
         )}
       </Button>
       <Button
         variant="ghost"
         size="icon"
-        className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+        className="size-8 rounded-md text-muted-foreground hover:text-rose-700 hover:bg-rose-50 dark:hover:text-rose-300 dark:hover:bg-rose-500/15"
         title="Delete position"
         aria-label={`Delete ${pos.title}`}
         onClick={() => setDeleteTarget(pos)}
       >
-        <Trash2 className="size-3.5" />
+        <Trash2 className="size-4" />
       </Button>
     </div>
   );
 
   const emptyState = (
     <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
-      <div className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
-        {hasFilters ? <SearchX className="size-5" /> : showArchived ? <Archive className="size-5" /> : <Briefcase className="size-5" />}
+      <div className="text-muted-foreground">
+        {hasFilters ? <SearchX className="size-6" /> : showArchived ? <Archive className="size-6" /> : <Briefcase className="size-6" />}
       </div>
       <div>
         <p className="text-sm font-semibold text-foreground">
           {hasFilters ? 'No positions match your filters' : showArchived ? 'No archived positions' : 'No positions yet'}
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           {hasFilters
             ? 'Try a different search term or clear the filters.'
             : showArchived
@@ -461,24 +457,19 @@ export function PositionsClient({
     <div className="space-y-5">
       {/* Summary Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {statTiles.map(({ label, value, icon: Icon, tone }) => (
-          <div key={label} className="flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-[var(--shadow-panel)]">
-            <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl', tone)}>
-              <Icon className="size-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-              <p className="text-xl font-black tracking-tight text-foreground tabular-nums">{value}</p>
-            </div>
+        {statTiles.map(({ label, value }) => (
+          <div key={label} className="min-w-0 rounded-md border bg-card p-4 shadow-xs">
+            <p className="truncate text-xs font-medium text-muted-foreground">{label}</p>
+            <p className="mt-1 truncate text-2xl font-bold tracking-tight text-foreground tabular-nums">{value}</p>
           </div>
         ))}
       </div>
 
       {/* Filter and Actions Toolbar */}
-      <div className="rounded-2xl border bg-card p-3 shadow-[var(--shadow-panel)] space-y-3">
+      <div className="rounded-md border bg-card p-3 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative flex-1 sm:max-w-xs">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input
               placeholder="Search positions or departments..."
               value={search}
@@ -490,9 +481,9 @@ export function PositionsClient({
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
               >
-                <X className="size-3.5" />
+                <X className="size-4" />
               </button>
             )}
           </div>
@@ -515,7 +506,7 @@ export function PositionsClient({
           </div>
 
           <div className="flex items-center gap-3 sm:ml-auto">
-            <div className="hidden md:flex items-center rounded-xl border bg-background p-1">
+            <div className="hidden md:flex items-center rounded-md border bg-muted p-1">
               {([
                 { key: 'table', icon: List, label: 'List view' },
                 { key: 'grid', icon: LayoutGrid, label: 'Grid view' },
@@ -528,8 +519,8 @@ export function PositionsClient({
                   aria-pressed={view === key}
                   title={label}
                   className={cn(
-                    'rounded-lg p-1.5 transition-colors',
-                    view === key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                    'rounded-sm p-1.5 transition-colors',
+                    view === key ? 'bg-card text-foreground shadow-xs ring-1 ring-border' : 'text-muted-foreground hover:text-foreground'
                   )}
                 >
                   <Icon className="size-4" />
@@ -538,8 +529,8 @@ export function PositionsClient({
             </div>
 
             {canManage && (
-              <Button onClick={openAdd} className="flex-1 sm:flex-none gap-2 font-medium shrink-0">
-                <Plus className="size-4 text-brand-orange" />
+              <Button onClick={openAdd} className="flex-1 sm:flex-none gap-2 shrink-0">
+                <Plus className="size-4" />
                 Add Job Position
               </Button>
             )}
@@ -548,7 +539,7 @@ export function PositionsClient({
 
         {/* Seniority quick filters */}
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5 -mx-1 px-1">
-          <div className="flex shrink-0 items-center rounded-full border bg-background p-0.5">
+          <div className="flex shrink-0 items-center rounded-md border bg-muted p-0.5">
             {[
               { archived: false, label: 'Active', count: activePositions.length },
               { archived: true, label: 'Archived', count: archivedCount },
@@ -562,12 +553,12 @@ export function PositionsClient({
                 }}
                 aria-pressed={showArchived === archived}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors',
-                  showArchived === archived ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
+                  'inline-flex h-7 items-center gap-1.5 rounded-sm px-3 text-xs font-medium transition-colors',
+                  showArchived === archived ? 'bg-card text-foreground shadow-xs ring-1 ring-border' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 {label}
-                <span className="tabular-nums text-muted-foreground/70">{count}</span>
+                <span className="tabular-nums text-muted-foreground">{count}</span>
               </button>
             ))}
           </div>
@@ -581,14 +572,14 @@ export function PositionsClient({
                 onClick={() => setSelectedLevel(lvl)}
                 aria-pressed={active}
                 className={cn(
-                  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
+                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm border px-3 text-xs font-medium transition-colors',
                   active
-                    ? 'border-transparent bg-primary text-primary-foreground'
-                    : 'border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground'
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'bg-card text-foreground hover:bg-muted'
                 )}
               >
                 {lvl || 'All levels'}
-                <span className={cn('tabular-nums', active ? 'text-primary-foreground/70' : 'text-muted-foreground/70')}>
+                <span className={cn('tabular-nums', active ? 'text-primary-foreground' : 'text-muted-foreground')}>
                   {lvl ? levelCounts[lvl] : scopedPositions.length}
                 </span>
               </button>
@@ -598,37 +589,37 @@ export function PositionsClient({
       </div>
 
       {/* Result summary */}
-      <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+      <div className="flex items-center justify-between gap-3 px-1 text-sm text-muted-foreground">
         <span>
           Showing <span className="font-semibold text-foreground">{filteredPositions.length}</span> of {scopedPositions.length} {showArchived ? 'archived' : 'active'} positions
         </span>
         {hasFilters && (
-          <button type="button" onClick={clearFilters} className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline">
-            <X className="size-3" />
+          <button type="button" onClick={clearFilters} className="inline-flex shrink-0 items-center gap-1 font-medium text-foreground hover:underline">
+            <X className="size-4" />
             Clear filters
           </button>
         )}
       </div>
 
       {filteredPositions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed bg-card">{emptyState}</div>
+        <div className="rounded-md border border-dashed border-input bg-card">{emptyState}</div>
       ) : (
         <>
           {/* Table (desktop list view) */}
-          <div className={cn('rounded-2xl border bg-card overflow-hidden shadow-[var(--shadow-panel)]', view === 'table' ? 'hidden md:block' : 'hidden')}>
+          <div className={cn('rounded-md border bg-card overflow-hidden shadow-xs', view === 'table' ? 'hidden md:block' : 'hidden')}>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="border-b bg-muted/40">
+                <thead className="border-b bg-muted/50">
                   <tr>
                     {SortHeader({ label: "Designation", sortKey: "title" })}
-                    <th scope="col" className="px-5 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <th scope="col" className="px-5 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
                       Department
                     </th>
                     {SortHeader({ label: "Seniority", sortKey: "level" })}
                     {SortHeader({ label: "Base Salary", sortKey: "salary" })}
                     {SortHeader({ label: "Headcount", sortKey: "headcount" })}
                     {canManage && (
-                      <th scope="col" className="px-5 py-3 text-right text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <th scope="col" className="px-5 py-2.5 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">
                         Actions
                       </th>
                     )}
@@ -636,49 +627,43 @@ export function PositionsClient({
                 </thead>
                 <tbody className="divide-y">
                   {filteredPositions.map((pos) => (
-                    <tr key={pos.id} className="group hover:bg-muted/30 transition-colors">
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-3">
-                          <div className="size-9 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center text-brand-blue">
-                            <Briefcase className="size-4" />
-                          </div>
-                          <span className={cn('font-semibold', isArchived(pos) ? 'text-muted-foreground' : 'text-foreground')}>
-                            {pos.title}
-                          </span>
-                        </div>
+                    <tr key={pos.id} className="hover:bg-muted/50 transition-colors">
+                      <td className="px-5 py-3">
+                        <span className={cn('font-medium', isArchived(pos) ? 'text-muted-foreground' : 'text-foreground')}>
+                          {pos.title}
+                        </span>
                       </td>
 
-                      <td className="px-5 py-3.5">
-                        <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                          <span className={cn('size-2 shrink-0 rounded-full', deptDot(pos.departmentId))} />
+                      <td className="px-5 py-3">
+                        <span className="text-sm text-muted-foreground">
                           {pos.department?.name || 'Cross-Departmental'}
                         </span>
                       </td>
 
-                      <td className="px-5 py-3.5">
+                      <td className="px-5 py-3">
                         <LevelBadge level={levelOf(pos)} />
                       </td>
 
-                      <td className="px-5 py-3.5">
+                      <td className="px-5 py-3">
                         <div className="w-32">
-                          <p className="text-sm font-semibold tabular-nums text-foreground">
+                          <p className="text-sm font-medium tabular-nums text-foreground whitespace-nowrap">
                             {formatCurrency(salaryOf(pos))}
                             <span className="ml-1 text-xs font-normal text-muted-foreground">/ mo</span>
                           </p>
-                          <div className="mt-1.5 h-1 rounded-full bg-muted">
+                          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
                             <div
-                              className="h-full rounded-full bg-emerald-500/70"
+                              className="h-full rounded-full bg-indigo-600 dark:bg-indigo-400"
                               style={{ width: `${Math.max(6, (salaryOf(pos) / maxSalary) * 100)}%` }}
                             />
                           </div>
                         </div>
                       </td>
 
-                      <td className="px-5 py-3.5">
+                      <td className="px-5 py-3">
                         <Headcount count={headcountOf(pos)} onClick={canManage ? () => openStaff(pos) : undefined} />
                       </td>
 
-                      {canManage && <td className="px-5 py-3.5">{RowActions({ pos })}</td>}
+                      {canManage && <td className="px-5 py-3">{RowActions({ pos })}</td>}
                     </tr>
                   ))}
                 </tbody>
@@ -691,21 +676,15 @@ export function PositionsClient({
             {filteredPositions.map((pos) => (
               <div
                 key={pos.id}
-                className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-[var(--shadow-panel)] transition-colors hover:border-primary/40"
+                className="flex flex-col gap-4 rounded-md border bg-card p-4 shadow-xs transition-colors hover:border-input"
               >
-                <div className="flex items-start gap-3">
-                  <div className="size-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center text-brand-blue">
-                    <Briefcase className="size-4" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className={cn('font-semibold text-sm leading-snug', isArchived(pos) ? 'text-muted-foreground' : 'text-foreground')}>
-                      {pos.title}
-                    </p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <span className={cn('size-1.5 shrink-0 rounded-full', deptDot(pos.departmentId))} />
-                      <span className="truncate">{pos.department?.name || 'Cross-Departmental'}</span>
-                    </p>
-                  </div>
+                <div className="min-w-0">
+                  <p className={cn('font-semibold text-sm leading-snug', isArchived(pos) ? 'text-muted-foreground' : 'text-foreground')}>
+                    {pos.title}
+                  </p>
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                    {pos.department?.name || 'Cross-Departmental'}
+                  </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
@@ -714,8 +693,8 @@ export function PositionsClient({
                 </div>
 
                 <div className="flex items-baseline justify-between border-t pt-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Base salary</span>
-                  <span className="text-sm font-bold tabular-nums text-foreground">
+                  <span className="text-xs font-medium text-muted-foreground">Base salary</span>
+                  <span className="text-sm font-semibold tabular-nums text-foreground">
                     {formatCurrency(salaryOf(pos))}
                     <span className="ml-1 text-xs font-normal text-muted-foreground">/ mo</span>
                   </span>
@@ -734,8 +713,7 @@ export function PositionsClient({
           {form && (
             <form onSubmit={handleSubmit}>
               <DialogHeader>
-                <DialogTitle className="text-xl font-bold text-foreground flex items-center gap-2">
-                  {form.id ? <Pencil className="size-5 text-brand-orange" /> : <Briefcase className="size-5 text-brand-orange" />}
+                <DialogTitle className="text-base font-semibold text-foreground">
                   {form.id ? 'Edit Position' : 'Add New Job Position'}
                 </DialogTitle>
                 <DialogDescription>
@@ -747,7 +725,7 @@ export function PositionsClient({
 
               <div className="space-y-4 py-4">
                 <div>
-                  <Label htmlFor="position-title" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <Label htmlFor="position-title" className="text-sm font-medium text-foreground">
                     Position Title *
                   </Label>
                   <Input
@@ -761,11 +739,11 @@ export function PositionsClient({
                     autoFocus
                     aria-invalid={!!formError}
                     aria-describedby={formError ? 'position-form-error' : undefined}
-                    className={cn('mt-1.5', formError && 'border-destructive focus-visible:ring-destructive')}
+                    className={cn('mt-1.5', formError && 'border-rose-600 focus-visible:ring-rose-600 dark:border-rose-400 dark:focus-visible:ring-rose-400')}
                     placeholder="e.g. Lead Cloud Architect"
                   />
                   {formError && (
-                    <p id="position-form-error" role="alert" className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-destructive">
+                    <p id="position-form-error" role="alert" className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-rose-700 dark:text-rose-300">
                       <AlertTriangle className="mt-px size-3.5 shrink-0" />
                       {formError}
                     </p>
@@ -773,7 +751,7 @@ export function PositionsClient({
                 </div>
 
                 <div>
-                  <Label htmlFor="position-department" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <Label htmlFor="position-department" className="text-sm font-medium text-foreground">
                     Department
                   </Label>
                   <div className="relative mt-1.5">
@@ -797,7 +775,7 @@ export function PositionsClient({
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Seniority Level</Label>
+                  <Label className="text-sm font-medium text-foreground">Seniority Level</Label>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {LEVELS.map((lvl) => (
                       <button
@@ -806,10 +784,10 @@ export function PositionsClient({
                         onClick={() => setForm({ ...form, level: lvl })}
                         aria-pressed={form.level === lvl}
                         className={cn(
-                          'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
+                          'h-8 rounded-sm border px-3 text-xs font-medium transition-colors',
                           form.level === lvl
-                            ? 'border-transparent bg-primary text-primary-foreground'
-                            : 'border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground'
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'bg-card text-foreground hover:bg-muted'
                         )}
                       >
                         {lvl}
@@ -819,11 +797,11 @@ export function PositionsClient({
                 </div>
 
                 <div>
-                  <Label htmlFor="position-salary" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <Label htmlFor="position-salary" className="text-sm font-medium text-foreground">
                     Base Salary (per month)
                   </Label>
                   <div className="relative mt-1.5">
-                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                    <DollarSign className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     <Input
                       id="position-salary"
                       type="number"
@@ -858,8 +836,8 @@ export function PositionsClient({
           {deleteTarget && (
             <>
               <DialogHeader>
-                <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-                  <span className="flex size-9 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+                <DialogTitle className="flex items-center gap-2.5 text-base font-semibold text-foreground">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
                     <AlertTriangle className="size-4" />
                   </span>
                   Delete position?
@@ -915,8 +893,7 @@ export function PositionsClient({
           {staffTarget && (
             <>
               <DialogHeader>
-                <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-                  <Users className="size-5 text-brand-orange" />
+                <DialogTitle className="text-base font-semibold text-foreground">
                   {staffTarget.title}
                 </DialogTitle>
                 <DialogDescription>
@@ -936,11 +913,11 @@ export function PositionsClient({
                     <li key={emp.id}>
                       <Link
                         href={`/employees/${emp.id}`}
-                        className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted"
+                        className="flex items-center gap-3 rounded-sm px-2 py-2 transition-colors hover:bg-muted"
                       >
                         <Avatar size="sm" src={emp.photoUrl} initials={`${emp.firstName[0] || ''}${emp.lastName[0] || ''}`} />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-foreground">
+                          <p className="truncate text-sm font-medium text-foreground">
                             {emp.firstName} {emp.lastName}
                           </p>
                           <p className="truncate text-xs text-muted-foreground">
@@ -948,7 +925,7 @@ export function PositionsClient({
                           </p>
                         </div>
                         {emp.status !== 'ACTIVE' && (
-                          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          <span className="shrink-0 rounded-sm border bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
                             {emp.status}
                           </span>
                         )}

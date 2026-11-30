@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Lock, Mail, Sparkles, UserPlus, LogIn, AlertCircle, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 import { SeloraLogo } from '@/components/brand/SeloraLogo';
 import {
@@ -191,103 +191,115 @@ export default function LoginPage() {
     }
   };
 
+
+  const demoAccounts = [
+    { email: 'superadmin@selorax.test', name: 'Super Admin', desc: 'Full system control' },
+    { email: 'hr@selorax.test', name: 'HR Admin', desc: 'Staff & payroll' },
+    { email: 'manager@selorax.test', name: 'Manager', desc: 'Team approvals' },
+    { email: 'employee@selorax.test', name: 'Employee', desc: 'Self service & card' },
+  ];
+
+  const tabClass = (active: boolean) =>
+    `h-8 rounded-sm text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+      active
+        ? 'bg-card font-semibold text-foreground shadow-xs dark:bg-slate-700'
+        : 'font-medium text-muted-foreground hover:text-foreground'
+    }`;
+
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 bg-background">
-      <div className="w-full max-w-md space-y-6">
-        {/* Brand header */}
-        <div className="flex flex-col items-center justify-center text-center space-y-2">
-          <div className="p-3.5 rounded-2xl bg-card border border-border shadow-xl shadow-[#252175]/5 dark:shadow-black/40">
-            <SeloraLogo size="lg" subtitle="EMS Enterprise" />
-          </div>
-          <p className="text-xs text-muted-foreground font-medium pt-1">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 sm:py-16">
+      <div className="w-full max-w-[400px]">
+        {/* Brand */}
+        <div className="mb-8 flex flex-col items-center text-center">
+          <SeloraLogo size="lg" subtitle="EMS Enterprise" />
+          <p className="mt-4 text-sm text-muted-foreground">
             Enterprise Workforce & Employee Management
           </p>
         </div>
 
         {/* Warning if Firebase env is missing */}
         {!hasFirebaseConfig && (
-          <div className="p-3 text-xs bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-700 dark:text-amber-400 flex items-start gap-2.5">
-            <ShieldAlert className="size-4 shrink-0 mt-0.5" />
+          <div
+            role="alert"
+            className="mb-4 flex items-start gap-2.5 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+          >
+            <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
             <div>
               <p className="font-semibold">Firebase config missing</p>
-              <p className="text-[11px] opacity-90 mt-0.5">
-                Add your Firebase API keys to <code className="bg-amber-500/20 px-1 py-0.5 rounded">.env</code> to activate Google & Email verification sign-in.
+              <p className="mt-0.5 text-xs leading-relaxed">
+                Add your Firebase API keys to{' '}
+                <code className="rounded-sm bg-amber-100 px-1 py-0.5 font-mono dark:bg-amber-500/20">.env</code>{' '}
+                to activate Google & Email verification sign-in.
               </p>
             </div>
           </div>
         )}
 
-        <Card className="border-border shadow-xl bg-card">
-          <CardHeader className="pb-3">
-            {/* Mode Tabs */}
-            <div className="flex rounded-xl p-1 bg-muted/60 mb-2 border border-border/50">
+        <Card className="shadow-xs">
+          <CardHeader className="space-y-4 p-5 sm:p-6 sm:pb-5">
+            {/* Mode toggle */}
+            <div
+              role="tablist"
+              aria-label="Authentication mode"
+              className="grid grid-cols-2 gap-1 rounded-md border border-border bg-muted p-1"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={mode === 'signin'}
                 onClick={() => {
                   setMode('signin');
                   setNeedsVerification(false);
                 }}
-                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  mode === 'signin'
-                    ? 'bg-card text-foreground shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
+                className={tabClass(mode === 'signin')}
               >
-                <LogIn className="size-3.5" />
                 Sign In
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={mode === 'signup'}
                 onClick={() => {
                   setMode('signup');
                   setNeedsVerification(false);
                 }}
-                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  mode === 'signup'
-                    ? 'bg-card text-foreground shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
+                className={tabClass(mode === 'signup')}
               >
-                <UserPlus className="size-3.5" />
                 Create Account
               </button>
             </div>
 
-            <CardTitle className="text-xl">
-              {mode === 'signin' ? 'Welcome back' : 'Create an employee account'}
-            </CardTitle>
-            <CardDescription className="text-xs">
-              {mode === 'signin'
-                ? 'Sign in using your Google account or work email'
-                : 'Registration creates a verified Employee account'}
-            </CardDescription>
+            <div className="space-y-1">
+              <CardTitle className="text-xl font-semibold tracking-tight text-foreground">
+                {mode === 'signin' ? 'Welcome back' : 'Create an employee account'}
+              </CardTitle>
+              <CardDescription>
+                {mode === 'signin'
+                  ? 'Sign in using your Google account or work email'
+                  : 'Registration creates a verified Employee account'}
+              </CardDescription>
+            </div>
           </CardHeader>
 
-          <CardContent className="space-y-4">
-            {/* Verification Notice Banner */}
+          <CardContent className="space-y-5 p-5 pt-0 sm:p-6 sm:pt-0">
+            {/* Verification notice */}
             {needsVerification && (
-              <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs space-y-2">
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="size-4 shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
+              <div className="space-y-3 rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-100">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-blue-700 dark:text-blue-300" aria-hidden />
                   <div>
                     <p className="font-semibold">Verify your email address</p>
-                    <p className="text-[11px] opacity-90 mt-0.5">
-                      We sent a verification link to <span className="font-semibold text-foreground">{email}</span>. Click the link in your email, then return here to sign in.
+                    <p className="mt-0.5 text-xs leading-relaxed">
+                      We sent a verification link to <span className="font-semibold">{email}</span>. Click the link in your email, then return here to sign in.
                     </p>
                   </div>
                 </div>
-                <div className="pt-1 flex items-center justify-between">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-7 text-[11px]"
-                    onClick={handleResendVerification}
-                  >
+                <div className="flex items-center justify-between pl-6.5">
+                  <Button type="button" variant="outline" size="sm" onClick={handleResendVerification}>
                     Resend link
                   </Button>
                   {verificationSent && (
-                    <span className="text-[10px] text-blue-600 dark:text-blue-400 font-medium">
+                    <span className="text-xs font-medium text-blue-800 dark:text-blue-200">
                       Link sent!
                     </span>
                   )}
@@ -295,15 +307,15 @@ export default function LoginPage() {
               </div>
             )}
 
-            {/* Google Sign In Button */}
+            {/* Google sign in */}
             <Button
               type="button"
               variant="outline"
               onClick={handleGoogleSignIn}
               disabled={loading || googleLoading || !hasFirebaseConfig}
-              className="w-full h-11 text-xs font-semibold border-border hover:bg-slate-50 dark:hover:bg-slate-800/60 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+              className="h-10 w-full gap-2.5"
             >
-              <svg className="size-4" viewBox="0 0 24 24">
+              <svg className="size-4" viewBox="0 0 24 24" aria-hidden>
                 <path
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                   fill="#4285F4"
@@ -331,92 +343,83 @@ export default function LoginPage() {
             </Button>
 
             <div className="relative flex items-center justify-center">
-              <div className="absolute inset-0 flex items-center">
+              <div className="absolute inset-0 flex items-center" aria-hidden>
                 <span className="w-full border-t border-border" />
               </div>
-              <span className="relative bg-card px-2 text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+              <span className="relative bg-card px-3 text-xs text-muted-foreground">
                 Or with work email
               </span>
             </div>
 
-            {/* Email + Password Form */}
-            <form onSubmit={handleEmailAuth} className="space-y-3.5">
-              <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+            {/* Email + password form */}
+            <form onSubmit={handleEmailAuth} className="space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="login-email" className="text-sm font-medium text-foreground">
                   Work Email
                 </label>
-                <div className="relative mt-1">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                  <Input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    placeholder="name@company.com"
-                    className="pl-9"
-                  />
-                </div>
+                <Input
+                  id="login-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoComplete="email"
+                  placeholder="name@company.com"
+                  className="h-10"
+                />
               </div>
 
-              <div>
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="login-password" className="text-sm font-medium text-foreground">
                     Password
                   </label>
                   {mode === 'signin' && (
                     <Link
                       href="/forgot-password"
-                      className="text-[11px] font-semibold text-primary hover:text-[#f37021] dark:hover:text-[#fb923c] transition-colors hover:underline"
+                      className="rounded-sm text-sm font-medium text-indigo-700 underline-offset-4 transition-colors hover:underline dark:text-indigo-300"
                     >
                       Forgot password?
                     </Link>
                   )}
                 </div>
-                <div className="relative mt-1">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                  <Input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    placeholder="••••••••"
-                    className="pl-9"
-                    minLength={6}
-                  />
-                </div>
+                <Input
+                  id="login-password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                  placeholder="••••••••"
+                  className="h-10"
+                  minLength={6}
+                />
               </div>
 
               {mode === 'signup' && (
-                <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <div className="space-y-1.5">
+                  <label htmlFor="login-confirm-password" className="text-sm font-medium text-foreground">
                     Confirm Password
                   </label>
-                  <div className="relative mt-1">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                    <Input
-                      type="password"
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      required
-                      placeholder="••••••••"
-                      className="pl-9"
-                      minLength={6}
-                    />
-                  </div>
-                  <div className="mt-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-border text-[11px] text-muted-foreground flex items-start gap-1.5">
-                    <AlertCircle className="size-3.5 text-[#f37021] shrink-0 mt-0.5" />
-                    <span>
-                      Self-service registration assigns the standard <strong>Employee</strong> role. Elevated permissions require an administrator.
-                    </span>
-                  </div>
+                  <Input
+                    id="login-confirm-password"
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    required
+                    autoComplete="new-password"
+                    placeholder="••••••••"
+                    className="h-10"
+                    minLength={6}
+                  />
+                  <p className="pt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    Self-service registration assigns the standard{' '}
+                    <span className="font-semibold text-foreground">Employee</span> role. Elevated permissions require an administrator.
+                  </p>
                 </div>
               )}
 
-              <Button
-                type="submit"
-                disabled={loading || googleLoading}
-                className="w-full h-11 text-xs font-bold mt-2"
-              >
+              <Button type="submit" disabled={loading || googleLoading} className="h-10 w-full">
                 {loading
                   ? 'Processing...'
                   : mode === 'signup'
@@ -425,45 +428,21 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            {/* Quick Demo Logins for Testing */}
-            <div className="pt-4 border-t border-border">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-2">
-                <Sparkles className="size-3 text-[#f37021]" />
-                <span>Quick Demo Accounts</span>
-              </div>
-              <div className="grid grid-cols-2 gap-1.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => fillDemo('superadmin@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
-                >
-                  <p className="font-bold text-slate-900 dark:text-white">Super Admin</p>
-                  <p className="text-[10px] text-muted-foreground">Full system control</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemo('hr@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
-                >
-                  <p className="font-bold text-slate-900 dark:text-white">HR Admin</p>
-                  <p className="text-[10px] text-muted-foreground">Staff & payroll</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemo('manager@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
-                >
-                  <p className="font-bold text-slate-900 dark:text-white">Manager</p>
-                  <p className="text-[10px] text-muted-foreground">Team approvals</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemo('employee@selorax.test')}
-                  className="p-2.5 rounded-xl border border-border bg-slate-50/60 dark:bg-slate-800/40 text-left hover:border-[#f37021]/50 dark:hover:border-[#f37021]/50 transition-colors cursor-pointer"
-                >
-                  <p className="font-bold text-slate-900 dark:text-white">Employee</p>
-                  <p className="text-[10px] text-muted-foreground">Self service & card</p>
-                </button>
+            {/* Quick demo logins for testing */}
+            <div className="border-t border-border pt-5">
+              <p className="mb-2.5 text-xs font-medium text-muted-foreground">Quick demo accounts</p>
+              <div className="grid grid-cols-2 gap-2">
+                {demoAccounts.map((account) => (
+                  <button
+                    key={account.email}
+                    type="button"
+                    onClick={() => fillDemo(account.email)}
+                    className="rounded-sm border border-border bg-card px-3 py-2.5 text-left transition-colors hover:border-input hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                  >
+                    <p className="text-sm font-medium text-foreground">{account.name}</p>
+                    <p className="text-xs text-muted-foreground">{account.desc}</p>
+                  </button>
+                ))}
               </div>
             </div>
           </CardContent>

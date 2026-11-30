@@ -2,23 +2,17 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Clock,
   LogIn,
   LogOut,
   CheckCircle2,
   Coffee,
-  Sparkles,
-  Timer,
-  Calendar,
-  AlertCircle,
-  Play,
-  Pause,
   SunMedium,
   Moon,
   Check,
   RotateCcw,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { formatTime, formatDuration } from '@/lib/utils/date';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils/format';
@@ -57,7 +51,7 @@ const SHIFT_CONFIGS: Record<ShiftType, ShiftConfig> = {
     breakTimeRange: '01:00 PM – 02:00 PM',
     breakStartHour: 13,
     breakEndHour: 14,
-    badgeTone: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    badgeTone: 'bg-muted text-foreground',
   },
   NIGHT: {
     type: 'NIGHT',
@@ -73,7 +67,7 @@ const SHIFT_CONFIGS: Record<ShiftType, ShiftConfig> = {
     breakTimeRange: '01:00 AM – 02:00 AM',
     breakStartHour: 1,
     breakEndHour: 2,
-    badgeTone: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    badgeTone: 'bg-muted text-foreground',
   },
 };
 
@@ -139,7 +133,7 @@ export function LivePunchTerminal({
     } catch {}
     toast.info(
       shift === 'DAY'
-        ? 'Switched to Standard Day Shift (09:00 AM – 05:00 PM) ☀️'
+        ? 'Switched to Standard Day Shift (09:00 AM – 05:00 PM)'
         : 'Switched to Overnight Operations Shift (09:00 PM – 05:00 AM) 🌙'
     );
   };
@@ -225,7 +219,7 @@ export function LivePunchTerminal({
         status: 'ACTIVE',
         label: `${selectedShift === 'DAY' ? 'Lunch & Prayer' : 'Midnight Meal & Prayer'} Break Active`,
         detail: `Auto scheduled break in progress (${currentShiftConfig.breakTimeRange})`,
-        badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 animate-pulse',
+        badgeClass: 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
       };
     } else if (
       selectedShift === 'DAY'
@@ -236,14 +230,14 @@ export function LivePunchTerminal({
         status: 'UPCOMING',
         label: `Scheduled ${selectedShift === 'DAY' ? 'Lunch & Prayer' : 'Midnight Break'}`,
         detail: `Slot: ${currentShiftConfig.breakTimeRange}`,
-        badgeClass: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+        badgeClass: 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25',
       };
     } else {
       return {
         status: 'COMPLETED',
         label: `${selectedShift === 'DAY' ? 'Lunch & Prayer' : 'Midnight Break'} Recorded`,
         detail: `Fixed 1h break (${currentShiftConfig.breakTimeRange}) slot`,
-        badgeClass: 'bg-slate-500/15 text-slate-400 border-slate-500/30',
+        badgeClass: 'bg-muted text-muted-foreground ring-border',
       };
     }
   }, [currentTime, currentShiftConfig, selectedShift]);
@@ -257,7 +251,7 @@ export function LivePunchTerminal({
         if (prev <= 1) {
           clearInterval(interval);
           setIsCoffeeBreakActive(false);
-          toast.success('15-minute coffee break completed! Welcome back to work. ⚡');
+          toast.success('15-minute coffee break completed! Welcome back to work.');
           return 0;
         }
         return prev - 1;
@@ -352,12 +346,12 @@ export function LivePunchTerminal({
 
     setCoffeeSecondsLeft(COFFEE_BREAK_MINUTES * 60);
     setIsCoffeeBreakActive(true);
-    toast.info(`Coffee break #${nextUsed} started! 15 minutes timer active. Refresh & relax! ☕`);
+    toast.info(`Coffee break #${nextUsed} started! 15 minutes timer active. Refresh & relax!`);
   };
 
   const handleEndCoffeeBreakEarly = () => {
     setIsCoffeeBreakActive(false);
-    toast.success('Resumed work early! Active shift running. ⚡');
+    toast.success('Resumed work early! Active shift running.');
   };
 
   // Format elapsed time as HH : MM : SS
@@ -392,12 +386,12 @@ export function LivePunchTerminal({
     if (isLate) {
       punctualityBadge = {
         label: 'Grace Period / Late',
-        color: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/25',
+        color: 'warning' as const,
       };
     } else {
       punctualityBadge = {
         label: 'On-Time Arrival',
-        color: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25',
+        color: 'success' as const,
       };
     }
   }
@@ -405,33 +399,26 @@ export function LivePunchTerminal({
   const isAnyBreakActive = isCoffeeBreakActive || fixedBreakStatus.status === 'ACTIVE';
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-gradient-to-br from-white via-slate-50 to-indigo-50/20 dark:from-[#0b101d] dark:via-[#0e1628] dark:to-[#141b30] p-6 lg:p-7 shadow-xl shadow-slate-950/5 space-y-6">
-      {/* Background Ambient Glows */}
-      <div
-        className={cn(
-          'absolute -top-16 -right-16 size-64 rounded-full blur-3xl pointer-events-none transition-colors duration-700',
-          selectedShift === 'DAY'
-            ? 'bg-[#F37021]/10 dark:bg-[#F37021]/15'
-            : 'bg-indigo-600/15 dark:bg-indigo-500/20'
-        )}
-      />
-      <div className="absolute -bottom-16 -left-16 size-64 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl pointer-events-none" />
-
-      {/* ─── SECTION 1: MAIN TERMINAL ROW (Shift Toggle, Timer & Punch Actions) ─ */}
-      <div className="relative z-10 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-6">
-        {/* Left: Shift Details & Day/Night Toggle */}
+    <div className="rounded-md border bg-card text-card-foreground p-4 sm:p-6 shadow-xs space-y-6">
+      {/* Shift selector, timer and punch actions */}
+      <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-6">
+        {/* Left: shift details & day/night toggle */}
         <div className="space-y-3 max-w-md">
-          {/* Day & Night Shift Switcher Pill */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="inline-flex items-center p-1 rounded-2xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-800 shadow-inner">
+            <div
+              role="group"
+              aria-label="Shift"
+              className="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-muted border"
+            >
               <button
                 type="button"
                 onClick={() => handleShiftChange('DAY')}
+                aria-pressed={selectedShift === 'DAY'}
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer select-none active:scale-95',
+                  'flex items-center gap-1.5 h-8 px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer select-none',
                   selectedShift === 'DAY'
-                    ? 'bg-gradient-to-r from-amber-500 to-[#F37021] text-white shadow-md shadow-orange-500/25'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+                    : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 <SunMedium className="size-3.5" />
@@ -441,11 +428,12 @@ export function LivePunchTerminal({
               <button
                 type="button"
                 onClick={() => handleShiftChange('NIGHT')}
+                aria-pressed={selectedShift === 'NIGHT'}
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer select-none active:scale-95',
+                  'flex items-center gap-1.5 h-8 px-3 rounded-sm text-xs font-medium transition-colors cursor-pointer select-none',
                   selectedShift === 'NIGHT'
-                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/25'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+                    : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 <Moon className="size-3.5" />
@@ -454,242 +442,196 @@ export function LivePunchTerminal({
             </div>
 
             {punctualityBadge && (
-              <span
-                className={cn(
-                  'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border',
-                  punctualityBadge.color
-                )}
-              >
-                {punctualityBadge.label}
-              </span>
+              <Badge variant={punctualityBadge.color}>{punctualityBadge.label}</Badge>
             )}
           </div>
 
           <div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-              <span>{currentShiftConfig.title}</span>
-              <span
-                className={cn(
-                  'size-2.5 rounded-full animate-pulse',
-                  selectedShift === 'DAY' ? 'bg-[#F37021]' : 'bg-indigo-400'
-                )}
-              />
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              {currentShiftConfig.title}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Biometric time terminal with automatic {selectedShift === 'DAY' ? 'lunch/prayer' : 'midnight meal/prayer'} breaks and dual-shift rosters.
+            <p className="text-sm text-muted-foreground mt-1">
+              {currentShiftConfig.timeRange} · includes a fixed{' '}
+              {selectedShift === 'DAY' ? 'lunch & prayer' : 'midnight meal & prayer'} break.
             </p>
           </div>
         </div>
 
-        {/* Center: Digital Stopwatch & Progress Meter */}
-        <div className="flex-1 max-w-md mx-auto xl:mx-0 w-full rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 p-4 sm:p-5 backdrop-blur-md shadow-inner text-center">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5 px-1 font-semibold">
-            <span className="flex items-center gap-1.5">
+        {/* Center: work timer & progress */}
+        <div className="flex-1 max-w-md mx-auto xl:mx-0 w-full rounded-sm border bg-muted/50 p-4 sm:p-5 text-center">
+          <div className="flex items-center justify-between gap-3 text-xs font-medium text-muted-foreground">
+            <span className="flex items-center gap-1.5 text-foreground">
               <span
+                aria-hidden
                 className={cn(
                   'size-2 rounded-full',
                   hasCheckedOut
                     ? 'bg-slate-400'
                     : hasCheckedIn
                     ? isAnyBreakActive
-                      ? 'bg-amber-400 animate-pulse'
-                      : 'bg-emerald-400 animate-pulse'
+                      ? 'bg-amber-500'
+                      : 'bg-emerald-500'
                     : 'bg-slate-400'
                 )}
               />
               {hasCheckedOut
-                ? `${currentShiftConfig.shortLabel} Completed`
+                ? `${currentShiftConfig.shortLabel} completed`
                 : hasCheckedIn
                 ? isCoffeeBreakActive
-                  ? 'Coffee Break (15m) Active ☕'
+                  ? 'Coffee break (15m) active'
                   : fixedBreakStatus.status === 'ACTIVE'
-                  ? `${selectedShift === 'DAY' ? 'Lunch & Prayer' : 'Midnight Break'} Active`
-                  : 'Active Session Live'
-                : 'Not Checked In'}
+                  ? `${selectedShift === 'DAY' ? 'Lunch & prayer' : 'Midnight'} break active`
+                  : 'Session active'
+                : 'Not checked in'}
             </span>
-            <span className="font-mono">{shiftPercent}% Target</span>
+            <span className="tabular-nums">{shiftPercent}% of target</span>
           </div>
 
-          {/* Large Live Digital Ticker */}
-          <div className="font-mono text-3xl sm:text-4xl lg:text-5xl font-black tracking-wider text-slate-900 dark:text-white py-1.5">
-            <span className="inline-block min-w-[2ch]">{pad(hours)}</span>
-            <span
-              className={cn(
-                'animate-pulse mx-1',
-                selectedShift === 'DAY' ? 'text-[#F37021]' : 'text-indigo-400'
-              )}
-            >
-              :
-            </span>
-            <span className="inline-block min-w-[2ch]">{pad(minutes)}</span>
-            <span
-              className={cn(
-                'animate-pulse mx-1',
-                selectedShift === 'DAY' ? 'text-[#F37021]' : 'text-indigo-400'
-              )}
-            >
-              :
-            </span>
-            <span
-              className={cn(
-                'inline-block min-w-[2ch]',
-                selectedShift === 'DAY' ? 'text-[#F37021]' : 'text-indigo-400'
-              )}
-            >
-              {pad(seconds)}
-            </span>
+          {/* Worked time */}
+          <div
+            className="text-4xl sm:text-5xl font-semibold tracking-tight tabular-nums text-foreground py-3"
+            aria-label={`Worked ${hours} hours ${minutes} minutes ${seconds} seconds`}
+          >
+            <span>{pad(hours)}</span>
+            <span className="text-muted-foreground mx-0.5">:</span>
+            <span>{pad(minutes)}</span>
+            <span className="text-muted-foreground mx-0.5">:</span>
+            <span className="text-muted-foreground">{pad(seconds)}</span>
           </div>
 
-          {/* Visual Shift Progress Bar */}
-          <div className="mt-2.5 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          {/* Shift progress */}
+          <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
             <div
               className={cn(
-                'h-full rounded-full transition-all duration-1000',
+                'h-full rounded-full transition-[width] duration-1000',
                 hasCheckedOut
-                  ? 'bg-slate-500'
+                  ? 'bg-slate-500 dark:bg-slate-400'
                   : isAnyBreakActive
                   ? 'bg-amber-500'
-                  : selectedShift === 'DAY'
-                  ? 'bg-gradient-to-r from-emerald-500 via-[#818cf8] to-[#F37021]'
-                  : 'bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400'
+                  : 'bg-primary'
               )}
               style={{ width: `${Math.max(shiftPercent, 4)}%` }}
             />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 mt-2 px-1 font-mono">
-            <span>{currentShiftConfig.timeRange.split('–')[0]?.trim()} Start</span>
-            <span>8h Target</span>
-            <span>{currentShiftConfig.timeRange.split('–')[1]?.trim()} End</span>
+          <div className="flex items-center justify-between text-xs text-muted-foreground mt-2 tabular-nums">
+            <span>{currentShiftConfig.timeRange.split('–')[0]?.trim()} start</span>
+            <span>8h target</span>
+            <span>{currentShiftConfig.timeRange.split('–')[1]?.trim()} end</span>
           </div>
         </div>
 
-        {/* Right: Timestamps & Punch Actions */}
-        <div className="flex flex-col sm:flex-row xl:flex-col items-center justify-between gap-4">
-          <div className="flex items-center justify-around w-full gap-4 py-2 px-4 rounded-xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
-            <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                First In
-              </span>
-              <span className="text-xs font-black font-mono text-slate-800 dark:text-slate-200">
+        {/* Right: timestamps & punch actions */}
+        <div className="flex flex-col sm:flex-row xl:flex-col items-stretch sm:items-center xl:items-stretch justify-between gap-4 xl:min-w-[280px]">
+          <dl className="grid grid-cols-3 w-full rounded-sm border divide-x text-center">
+            <div className="px-3 py-2">
+              <dt className="text-xs text-muted-foreground">First in</dt>
+              <dd className="text-sm font-semibold tabular-nums text-foreground">
                 {formatTime(attendance?.firstInAt)}
-              </span>
+              </dd>
             </div>
-            <div className="h-6 w-px bg-slate-300 dark:bg-slate-800" />
-            <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                Last Out
-              </span>
-              <span className="text-xs font-black font-mono text-slate-800 dark:text-slate-200">
+            <div className="px-3 py-2">
+              <dt className="text-xs text-muted-foreground">Last out</dt>
+              <dd className="text-sm font-semibold tabular-nums text-foreground">
                 {formatTime(attendance?.lastOutAt)}
-              </span>
+              </dd>
             </div>
-            <div className="h-6 w-px bg-slate-300 dark:bg-slate-800" />
-            <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                Total Logged
-              </span>
-              <span className="text-xs font-black font-mono text-emerald-600 dark:text-emerald-400">
+            <div className="px-3 py-2">
+              <dt className="text-xs text-muted-foreground">Total</dt>
+              <dd className="text-sm font-semibold tabular-nums text-foreground">
                 {formatDuration(attendance?.workedMinutes || Math.floor(elapsedSeconds / 60))}
-              </span>
+              </dd>
             </div>
-          </div>
+          </dl>
 
-          {/* Primary Action Button */}
+          {/* Primary action */}
           <div className="w-full sm:w-auto xl:w-full">
             {!hasCheckedIn ? (
-              <button
+              <Button
                 type="button"
+                size="lg"
                 onClick={() => handlePunch('CHECK_IN')}
                 disabled={punching}
-                className={cn(
-                  'w-full h-12 px-6 rounded-2xl text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2.5 transition-all active:scale-95 cursor-pointer disabled:opacity-50',
-                  selectedShift === 'DAY'
-                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-600/25'
-                    : 'bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 shadow-indigo-600/25'
-                )}
+                className="w-full h-11"
               >
-                <LogIn className="size-4.5" />
-                <span>{punching ? 'Recording Punch...' : `Check In (${currentShiftConfig.shortLabel})`}</span>
-              </button>
+                <LogIn className="size-4" />
+                <span>{punching ? 'Recording punch...' : `Check in (${currentShiftConfig.shortLabel})`}</span>
+              </Button>
             ) : !hasCheckedOut ? (
-              <button
+              <Button
                 type="button"
+                size="lg"
                 onClick={() => handlePunch('CHECK_OUT')}
                 disabled={punching}
-                className="w-full h-12 px-6 rounded-2xl bg-gradient-to-r from-[#F37021] to-rose-600 hover:from-[#ff8838] hover:to-rose-500 text-white font-bold text-sm shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2.5 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                className="w-full h-11"
               >
-                <LogOut className="size-4.5" />
-                <span>{punching ? 'Recording...' : `Check Out (${currentShiftConfig.shortLabel})`}</span>
-              </button>
+                <LogOut className="size-4" />
+                <span>{punching ? 'Recording...' : `Check out (${currentShiftConfig.shortLabel})`}</span>
+              </Button>
             ) : (
-              <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full">
-                <div className="flex-1 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm px-4">
-                  <CheckCircle2 className="size-4.5 text-emerald-500 shrink-0" />
-                  <span>{currentShiftConfig.shortLabel} Fully Completed</span>
+              <div className="flex flex-col sm:flex-row items-stretch gap-2 w-full">
+                <div className="flex-1 h-11 rounded-md border bg-muted text-foreground text-sm font-medium flex items-center justify-center gap-2 px-4">
+                  <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>{currentShiftConfig.shortLabel} completed</span>
                 </div>
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="lg"
                   onClick={handleResumeShift}
                   disabled={punching}
-                  className="h-12 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer shrink-0"
+                  className="h-11 shrink-0"
                   title="Accidentally checked out? Click to resume shift"
                 >
-                  <RotateCcw className={`size-4 ${punching ? 'animate-spin' : ''}`} />
-                  <span>Resume Shift</span>
-                </button>
+                  <RotateCcw className={cn('size-4', punching && 'animate-spin')} />
+                  <span>Resume shift</span>
+                </Button>
               </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* ─── SECTION 2: BREAK MANAGEMENT (Fixed Shift Break & Flexible Coffee) ─ */}
-      <div className="border-t border-slate-200/80 dark:border-slate-800/80 pt-5">
+      {/* Break management */}
+      <div className="border-t pt-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Card A: Auto & Fixed Shift Break */}
+          {/* Fixed shift break */}
           <div
             className={cn(
-              'relative overflow-hidden rounded-2xl border p-4 transition-all duration-300',
+              'rounded-sm border p-4 transition-colors',
               fixedBreakStatus.status === 'ACTIVE'
-                ? 'bg-emerald-500/10 dark:bg-emerald-950/20 border-emerald-500/40 ring-2 ring-emerald-500/20'
-                : 'bg-white/70 dark:bg-[#070b14]/70 border-slate-200/80 dark:border-slate-800'
+                ? 'border-emerald-300 dark:border-emerald-800'
+                : 'border-border'
             )}
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className={cn(
-                    'size-10 rounded-xl flex items-center justify-center shrink-0 border',
-                    selectedShift === 'DAY'
-                      ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
-                      : 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
-                  )}
-                >
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="size-9 rounded-sm flex items-center justify-center shrink-0 bg-muted text-muted-foreground">
                   {selectedShift === 'DAY' ? (
-                    <SunMedium className="size-5" />
+                    <SunMedium className="size-4" />
                   ) : (
-                    <Moon className="size-5" />
+                    <Moon className="size-4" />
                   )}
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h4 className="text-sm font-semibold text-foreground">
                       {currentShiftConfig.breakTitle}
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                      Auto · Fixed 60m
+                    <span className="px-1.5 py-0.5 rounded-sm text-xs font-medium bg-muted text-muted-foreground">
+                      Auto · fixed 60m
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Official slot: <strong>{currentShiftConfig.breakTimeRange}</strong>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Official slot:{' '}
+                    <span className="font-medium text-foreground">{currentShiftConfig.breakTimeRange}</span>
                   </p>
                 </div>
               </div>
 
               <span
                 className={cn(
-                  'px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0',
+                  'px-2 py-0.5 rounded-sm text-xs font-medium ring-1 ring-inset shrink-0',
                   fixedBreakStatus.badgeClass
                 )}
               >
@@ -697,44 +639,43 @@ export function LivePunchTerminal({
               </span>
             </div>
 
-            <div className="mt-3 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-              <span className="font-medium">{fixedBreakStatus.detail}</span>
-              <span className="text-[11px] font-mono font-semibold text-slate-500">
-                1h 00m Standard Slot
-              </span>
+            <div className="mt-3 pt-3 border-t flex items-center justify-between gap-3 text-xs text-muted-foreground">
+              <span>{fixedBreakStatus.detail}</span>
+              <span className="tabular-nums shrink-0">1h 00m slot</span>
             </div>
           </div>
 
-          {/* Card B: Flexible Coffee Break Quota (15 min each, 2 times a day) */}
+          {/* Flexible coffee breaks (15 min each, 2 per day) */}
           <div
             className={cn(
-              'relative overflow-hidden rounded-2xl border p-4 transition-all duration-300',
-              isCoffeeBreakActive
-                ? 'bg-amber-500/10 dark:bg-amber-950/20 border-amber-500/40 ring-2 ring-amber-500/20'
-                : 'bg-white/70 dark:bg-[#070b14]/70 border-slate-200/80 dark:border-slate-800'
+              'rounded-sm border p-4 transition-colors',
+              isCoffeeBreakActive ? 'border-amber-300 dark:border-amber-800' : 'border-border'
             )}
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="size-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/20">
-                  <Coffee className="size-5" />
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="size-9 rounded-sm bg-muted text-muted-foreground flex items-center justify-center shrink-0">
+                  <Coffee className="size-4" />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                      Flexible Coffee Breaks
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h4 className="text-sm font-semibold text-foreground">
+                      Flexible coffee breaks
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                    <span className="px-1.5 py-0.5 rounded-sm text-xs font-medium bg-muted text-muted-foreground">
                       15 min · 2/day
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Self-timed refreshment breaks: <strong>{coffeeBreaksUsed} of {COFFEE_BREAK_MAX} used</strong>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Self-timed breaks:{' '}
+                    <span className="font-medium text-foreground">
+                      {coffeeBreaksUsed} of {COFFEE_BREAK_MAX} used
+                    </span>
                   </p>
                 </div>
               </div>
 
-              {/* Slot Indicator Pills */}
+              {/* Slot indicators */}
               <div className="flex items-center gap-1.5 shrink-0">
                 {[1, 2].map((slot) => {
                   const isUsed = coffeeBreaksUsed >= slot;
@@ -743,69 +684,61 @@ export function LivePunchTerminal({
                     <span
                       key={slot}
                       className={cn(
-                        'size-7 rounded-lg flex items-center justify-center text-[10px] font-bold border transition-all',
+                        'size-7 rounded-sm flex items-center justify-center text-xs font-medium border transition-colors',
                         isCurrent
-                          ? 'bg-amber-500 text-white border-amber-600 animate-pulse'
+                          ? 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-700'
                           : isUsed
-                          ? 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700'
-                          : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30'
+                          ? 'bg-muted text-muted-foreground border-border'
+                          : 'bg-card text-foreground border-input'
                       )}
                       title={`Break slot ${slot} (${COFFEE_BREAK_MINUTES}m)`}
                     >
-                      {isUsed && !isCurrent ? <Check className="size-3" /> : `#${slot}`}
+                      {isUsed && !isCurrent ? <Check className="size-3.5" aria-label="Used" /> : `#${slot}`}
                     </span>
                   );
                 })}
               </div>
             </div>
 
-            {/* Coffee Break Action / Live Countdown */}
-            <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            {/* Action / live countdown */}
+            <div className="mt-3 pt-3 border-t flex items-center justify-between gap-3">
               {isCoffeeBreakActive ? (
-                <div className="flex items-center justify-between w-full">
+                <>
                   <div className="flex items-center gap-2">
-                    <span className="size-2 rounded-full bg-amber-500 animate-ping" />
-                    <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
-                      Break Active:
+                    <span className="text-xs font-medium text-amber-700 dark:text-amber-300">
+                      Break active
                     </span>
-                    <span className="font-mono font-black text-sm text-slate-900 dark:text-white">
+                    <span className="font-semibold text-sm tabular-nums text-foreground">
                       {pad(coffeeMins)}:{pad(coffeeSecs)}
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleEndCoffeeBreakEarly}
-                    className="px-3 py-1 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold transition-all hover:opacity-90 cursor-pointer active:scale-95"
-                  >
-                    Resume Work ⚡
-                  </button>
-                </div>
+                  <Button type="button" size="sm" onClick={handleEndCoffeeBreakEarly}>
+                    Resume work
+                  </Button>
+                </>
               ) : (
-                <div className="flex items-center justify-between w-full">
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                <>
+                  <span className="text-xs text-muted-foreground">
                     {coffeeBreaksUsed >= COFFEE_BREAK_MAX
-                      ? 'All coffee allowances used for today'
+                      ? 'All coffee breaks used for today'
                       : `${COFFEE_BREAK_MAX - coffeeBreaksUsed} break${
                           COFFEE_BREAK_MAX - coffeeBreaksUsed > 1 ? 's' : ''
                         } available (15m each)`}
                   </span>
 
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="sm"
                     onClick={handleStartCoffeeBreak}
                     disabled={!hasCheckedIn || hasCheckedOut || coffeeBreaksUsed >= COFFEE_BREAK_MAX}
-                    className={cn(
-                      'px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer active:scale-95',
-                      coffeeBreaksUsed >= COFFEE_BREAK_MAX || !hasCheckedIn || hasCheckedOut
-                        ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed'
-                        : 'bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20'
-                    )}
+                    className="shrink-0"
                   >
                     <Coffee className="size-3.5" />
-                    <span>Take Coffee Break</span>
-                  </button>
-                </div>
+                    <span>Take coffee break</span>
+                  </Button>
+                </>
               )}
             </div>
           </div>

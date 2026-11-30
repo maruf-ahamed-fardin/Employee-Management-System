@@ -3,26 +3,26 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils/format';
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2',
+  'inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2',
   {
     variants: {
       variant: {
         default:
-          'bg-[#252175]/10 text-[#252175] ring-1 ring-inset ring-[#252175]/20 dark:text-[#818cf8] dark:bg-[#4f46e5]/20 dark:ring-[#818cf8]/30',
+          'bg-indigo-50 text-indigo-800 ring-1 ring-inset ring-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-200 dark:ring-indigo-400/25',
         orange:
-          'bg-[#f37021]/10 text-[#ea580c] ring-1 ring-inset ring-[#f37021]/25 dark:text-[#fb923c] dark:bg-[#f37021]/20 dark:ring-[#f37021]/30',
+          'bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:ring-orange-400/25',
         brand:
-          'bg-[#252175] text-white shadow-xs dark:bg-[#4f46e5]',
+          'bg-primary text-primary-foreground',
         secondary:
-          'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700',
+          'bg-muted text-foreground ring-1 ring-inset ring-border',
         success:
-          'bg-emerald-500/10 text-emerald-700 ring-1 ring-inset ring-emerald-500/20 dark:text-emerald-300 dark:bg-emerald-500/20',
+          'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
         warning:
-          'bg-amber-500/10 text-amber-700 ring-1 ring-inset ring-amber-500/20 dark:text-amber-300 dark:bg-amber-500/20',
+          'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25',
         destructive:
-          'bg-rose-500/10 text-rose-700 ring-1 ring-inset ring-rose-500/20 dark:text-rose-300 dark:bg-rose-500/20',
+          'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25',
         outline:
-          'text-slate-700 ring-1 ring-inset ring-slate-300 dark:text-slate-300 dark:ring-slate-700',
+          'text-foreground ring-1 ring-inset ring-input',
       },
     },
     defaultVariants: {

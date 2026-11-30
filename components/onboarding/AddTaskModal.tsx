@@ -11,7 +11,6 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ClipboardCheck, User, Tag } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function AddTaskModal({
@@ -80,40 +79,38 @@ export function AddTaskModal({
     }
   };
 
+  const labelClass = 'block text-xs font-medium text-foreground mb-1.5';
+  const selectClass =
+    'w-full h-9 px-3 rounded-md bg-card border border-input text-foreground text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md bg-slate-900 border-slate-800 text-slate-100">
+      <DialogContent className="max-w-md p-4 sm:p-6">
         <DialogHeader>
-          <div className="flex items-center gap-2.5">
-            <div className="size-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-              <ClipboardCheck className="size-4.5" />
-            </div>
-            <div>
-              <DialogTitle className="text-lg font-bold text-white">Add Lifecycle Task</DialogTitle>
-              <DialogDescription className="text-slate-400 text-xs">
-                Create a checklist milestone for new hire onboarding or exit clearance.
-              </DialogDescription>
-            </div>
-          </div>
+          <DialogTitle>Add Lifecycle Task</DialogTitle>
+          <DialogDescription>
+            Create a checklist milestone for new hire onboarding or exit clearance.
+          </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-3.5 pt-2">
-          {/* Type Selector */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Type Selector (segmented) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1.5">Lifecycle Stage</label>
-            <div className="grid grid-cols-2 gap-2">
+            <label className={labelClass}>Lifecycle Stage</label>
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-md bg-muted border border-border">
               {[
-                { id: 'ONBOARDING', label: '🐣 New Hire Onboarding' },
-                { id: 'OFFBOARDING', label: '🚪 Exit / Offboarding' },
+                { id: 'ONBOARDING', label: 'New Hire Onboarding' },
+                { id: 'OFFBOARDING', label: 'Exit / Offboarding' },
               ].map((item) => (
                 <button
                   key={item.id}
                   type="button"
+                  aria-pressed={type === item.id}
                   onClick={() => setType(item.id)}
-                  className={`p-2 rounded-xl border text-xs font-medium transition-all ${
+                  className={`h-8 px-2 rounded-sm text-xs font-medium transition-colors ${
                     type === item.id
-                      ? 'bg-indigo-600/20 border-indigo-500 text-indigo-300 font-bold'
-                      : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                      ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {item.label}
@@ -124,11 +121,11 @@ export function AddTaskModal({
 
           {/* Employee */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Employee</label>
+            <label className={labelClass}>Employee</label>
             <select
               value={employeeId}
               onChange={(e) => setEmployeeId(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
+              className={selectClass}
             >
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -140,26 +137,25 @@ export function AddTaskModal({
 
           {/* Task Title */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Task Milestone <span className="text-red-400">*</span>
+            <label className={labelClass}>
+              Task Milestone <span className="text-rose-600 dark:text-rose-400">*</span>
             </label>
             <Input
               required
               placeholder="e.g. Issue Workstation & M2 Mac, Collect Signed NDA"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="bg-slate-950 border-slate-700 text-white text-xs focus:border-indigo-500"
             />
           </div>
 
           {/* Category & Assignee */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+              <label className={labelClass}>Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
+                className={selectClass}
               >
                 <option value="HR">HR / Compliance</option>
                 <option value="IT">IT / Equipment</option>
@@ -169,42 +165,32 @@ export function AddTaskModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Assigned Department</label>
+              <label className={labelClass}>Assigned Department</label>
               <Input
                 placeholder="e.g. IT Operations"
                 value={assignedTo}
                 onChange={(e) => setAssignedTo(e.target.value)}
-                className="bg-slate-950 border-slate-700 text-white text-xs focus:border-indigo-500"
               />
             </div>
           </div>
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Notes / Instructions</label>
+            <label className={labelClass}>Notes / Instructions</label>
             <textarea
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Requires serial number logging in Assets registry."
-              className="w-full p-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-none"
+              className="w-full px-3 py-2 rounded-md bg-card border border-input text-foreground text-sm placeholder:text-muted-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 resize-none"
             />
           </div>
 
-          <DialogFooter className="pt-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-              className="border-slate-700 text-slate-300 text-xs"
-            >
+          <DialogFooter className="pt-4">
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <Button
-              type="submit"
-              disabled={submitting}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs shadow-md shadow-indigo-600/25"
-            >
+            <Button type="submit" disabled={submitting}>
               {submitting ? 'Adding...' : 'Add Task'}
             </Button>
           </DialogFooter>

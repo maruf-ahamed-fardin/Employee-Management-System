@@ -158,56 +158,56 @@ export function EmployeeForm({
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Employee Code *</label>
+            <label className="text-sm font-medium text-foreground">Employee Code *</label>
             <Input
               name="employeeCode"
               value={formData.employeeCode}
               onChange={handleChange}
               required
-              className="mt-1 font-mono uppercase"
+              className="mt-1.5 font-mono uppercase"
               placeholder="SX-001"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">First Name *</label>
+            <label className="text-sm font-medium text-foreground">First Name *</label>
             <Input
               name="firstName"
               value={formData.firstName}
               onChange={handleChange}
               required
-              className="mt-1"
+              className="mt-1.5"
               placeholder="e.g. Ashek"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Last Name *</label>
+            <label className="text-sm font-medium text-foreground">Last Name *</label>
             <Input
               name="lastName"
               value={formData.lastName}
               onChange={handleChange}
               required
-              className="mt-1"
+              className="mt-1.5"
               placeholder="e.g. Rabbani"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Date of Birth *</label>
+            <label className="text-sm font-medium text-foreground">Date of Birth *</label>
             <Input
               type="date"
               name="dateOfBirth"
               value={formData.dateOfBirth}
               onChange={handleChange}
               required
-              className="mt-1"
+              className="mt-1.5"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Gender</label>
+            <label className="text-sm font-medium text-foreground">Gender</label>
             <select
               name="gender"
               value={formData.gender}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-10 rounded-md border border-input bg-card px-3 text-sm text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="MALE">Male</option>
               <option value="FEMALE">Female</option>
@@ -215,12 +215,12 @@ export function EmployeeForm({
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Blood Group</label>
+            <label className="text-sm font-medium text-foreground">Blood Group</label>
             <select
               name="bloodGroup"
               value={formData.bloodGroup}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-10 rounded-md border border-input bg-card px-3 text-sm text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
                 <option key={bg} value={bg}>
@@ -240,13 +240,13 @@ export function EmployeeForm({
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Department *</label>
+            <label className="text-sm font-medium text-foreground">Department *</label>
             <select
               name="departmentId"
               value={formData.departmentId}
               onChange={handleChange}
               required
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-10 rounded-md border border-input bg-card px-3 text-sm text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {departments.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -256,13 +256,13 @@ export function EmployeeForm({
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Position / Title *</label>
+            <label className="text-sm font-medium text-foreground">Position / Title *</label>
             <select
               name="positionId"
               value={formData.positionId}
               onChange={handleChange}
               required
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-10 rounded-md border border-input bg-card px-3 text-sm text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
               {positions.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -272,12 +272,12 @@ export function EmployeeForm({
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Reporting Manager</label>
+            <label className="text-sm font-medium text-foreground">Reporting Manager</label>
             <select
               name="managerId"
               value={formData.managerId}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-10 rounded-md border border-input bg-card px-3 text-sm text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="">None (Self / Executive)</option>
               {managers.map((m) => (
@@ -288,23 +288,23 @@ export function EmployeeForm({
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Joining Date *</label>
+            <label className="text-sm font-medium text-foreground">Joining Date *</label>
             <Input
               type="date"
               name="joiningDate"
               value={formData.joiningDate}
               onChange={handleChange}
               required
-              className="mt-1"
+              className="mt-1.5"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Employment Type</label>
+            <label className="text-sm font-medium text-foreground">Employment Type</label>
             <select
               name="employmentType"
               value={formData.employmentType}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-10 rounded-md border border-input bg-card px-3 text-sm text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="FULL_TIME">Full Time</option>
               <option value="PART_TIME">Part Time</option>
@@ -313,33 +313,33 @@ export function EmployeeForm({
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Base Salary ($) *</label>
+            <label className="text-sm font-medium text-foreground">Base Salary ($) *</label>
             <Input
               type="number"
               name="salary"
               value={formData.salary}
               onChange={handleChange}
               required
-              className="mt-1"
+              className="mt-1.5"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Work Location</label>
+            <label className="text-sm font-medium text-foreground">Work Location</label>
             <Input
               name="workLocation"
               value={formData.workLocation}
               onChange={handleChange}
-              className="mt-1"
+              className="mt-1.5"
               placeholder="e.g. Dhaka HQ, Bangladesh"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Status</label>
+            <label className="text-sm font-medium text-foreground">Status</label>
             <select
               name="status"
               value={formData.status}
               onChange={handleChange}
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-10 rounded-md border border-input bg-card px-3 text-sm text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="ACTIVE">Active</option>
               <option value="PROBATION">Probation</option>
@@ -357,76 +357,76 @@ export function EmployeeForm({
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Work Email *</label>
+            <label className="text-sm font-medium text-foreground">Work Email *</label>
             <Input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               required
-              className="mt-1"
+              className="mt-1.5"
               placeholder="name@selorax.test"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Personal Phone *</label>
+            <label className="text-sm font-medium text-foreground">Personal Phone *</label>
             <Input
               name="phone"
               value={formData.phone}
               onChange={handleChange}
               required
-              className="mt-1"
+              className="mt-1.5"
               placeholder="+8801711204318"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Business / Direct Phone</label>
+            <label className="text-sm font-medium text-foreground">Business / Direct Phone</label>
             <Input
               name="businessPhone"
               value={formData.businessPhone}
               onChange={handleChange}
-              className="mt-1"
+              className="mt-1.5"
               placeholder="+88029876543"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Digital Card Headline</label>
+            <label className="text-sm font-medium text-foreground">Digital Card Headline</label>
             <Input
               name="headline"
               value={formData.headline}
               onChange={handleChange}
               maxLength={120}
-              className="mt-1"
+              className="mt-1.5"
               placeholder="e.g. Building next-gen software & design systems"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Street Address</label>
+            <label className="text-sm font-medium text-foreground">Street Address</label>
             <Input
               name="addressLine1"
               value={formData.addressLine1}
               onChange={handleChange}
-              className="mt-1"
+              className="mt-1.5"
               placeholder="Street address"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Emergency Contact Name</label>
+            <label className="text-sm font-medium text-foreground">Emergency Contact Name</label>
             <Input
               name="emergencyName"
               value={formData.emergencyName}
               onChange={handleChange}
-              className="mt-1"
+              className="mt-1.5"
               placeholder="Full name"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Emergency Contact Phone</label>
+            <label className="text-sm font-medium text-foreground">Emergency Contact Phone</label>
             <Input
               name="emergencyPhone"
               value={formData.emergencyPhone}
               onChange={handleChange}
-              className="mt-1"
+              className="mt-1.5"
               placeholder="+8801900000000"
             />
           </div>

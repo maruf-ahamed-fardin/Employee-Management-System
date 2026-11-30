@@ -51,42 +51,39 @@ export function ScanDialog({
       <Button
         variant="outline"
         onClick={() => setOpen(true)}
-        className={`gap-2 font-medium border-border/80 hover:bg-accent hover:text-accent-foreground ${className}`}
+        className={`gap-2 ${className}`}
       >
-        <ScanLine className="size-4 text-primary" />
+        <ScanLine className="size-4" />
         <span>Scan / Look up</span>
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-md p-6 bg-card border-border shadow-2xl">
+        <DialogContent className="sm:max-w-md p-6">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-              <ScanLine className="size-5 text-primary" />
+            <DialogTitle className="text-base font-semibold tracking-tight text-foreground">
               Scan or Look up Card
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-sm text-muted-foreground">
               Enter an employee ID (e.g. SX-001), work email, or paste a card QR link.
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleLookup} className="space-y-4 my-2">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
                 placeholder="e.g. SX-001 or ashek@selorax.com"
-                className="pl-9 h-11 text-sm bg-background border-border"
+                className="pl-9 h-11 text-sm"
                 autoFocus
               />
             </div>
 
-            <div className="rounded-xl border border-dashed border-border/80 p-5 text-center bg-secondary/30">
-              <div className="mx-auto size-12 rounded-full bg-accent/60 flex items-center justify-center text-primary mb-2">
-                <ScanLine className="size-6 text-[#F37021]" />
-              </div>
-              <p className="text-xs font-medium text-foreground">Have a physical NFC card or badge?</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+            <div className="rounded-md border border-dashed border-input p-5 text-center bg-muted/40">
+              <ScanLine className="mx-auto mb-2 size-5 text-muted-foreground" />
+              <p className="text-sm font-medium text-foreground">Have a physical NFC card or badge?</p>
+              <p className="text-xs text-muted-foreground mt-1">
                 Tap your phone to read the NFC tag, or point your phone camera at the QR code.
               </p>
             </div>
@@ -98,7 +95,7 @@ export function ScanDialog({
               <Button
                 type="submit"
                 disabled={!inputVal.trim()}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 gap-1.5"
+                className="gap-1.5"
               >
                 <span>Find Colleague</span>
                 <ArrowRight className="size-4" />

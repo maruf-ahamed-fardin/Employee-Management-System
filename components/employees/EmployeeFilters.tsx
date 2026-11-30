@@ -22,16 +22,16 @@ export function EmployeeFilters({
   } = useEmployeeStore();
 
   return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900/60 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-card p-3 rounded-md border shadow-xs">
       {/* Search Input */}
       <div className="relative flex-1 max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
         <Input
           type="search"
           placeholder="Search by name, email, or code..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="pl-9 h-10 rounded-xl bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700"
+          className="pl-9 h-10 rounded-md"
         />
       </div>
 
@@ -41,7 +41,7 @@ export function EmployeeFilters({
         <select
           value={departmentFilter}
           onChange={(e) => setDepartmentFilter(e.target.value)}
-          className="h-10 rounded-xl border border-slate-200 bg-slate-50 dark:bg-slate-800/60 dark:border-slate-700 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-ring"
+          className="h-10 min-w-0 flex-1 sm:flex-none rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
         >
           <option value="">All Departments</option>
           {departments.map((d) => (
@@ -55,7 +55,7 @@ export function EmployeeFilters({
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-10 rounded-xl border border-slate-200 bg-slate-50 dark:bg-slate-800/60 dark:border-slate-700 px-3 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-ring"
+          className="h-10 min-w-0 flex-1 sm:flex-none rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
         >
           <option value="">All Statuses</option>
           <option value="ACTIVE">Active</option>
@@ -64,16 +64,18 @@ export function EmployeeFilters({
         </select>
 
         {/* Grid vs Table view toggle */}
-        <div className="flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-1">
+        <div className="flex items-center rounded-md border bg-muted p-1">
           <button
             type="button"
             onClick={() => setViewMode('grid')}
             title="Grid view"
+            aria-label="Grid view"
+            aria-pressed={viewMode === 'grid'}
             className={cn(
-              'rounded-lg p-1.5 transition-colors cursor-pointer',
+              'rounded-sm p-1.5 transition-colors cursor-pointer',
               viewMode === 'grid'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+                : 'text-muted-foreground hover:text-foreground'
             )}
           >
             <LayoutGrid className="size-4" />
@@ -82,11 +84,13 @@ export function EmployeeFilters({
             type="button"
             onClick={() => setViewMode('table')}
             title="Table view"
+            aria-label="Table view"
+            aria-pressed={viewMode === 'table'}
             className={cn(
-              'rounded-lg p-1.5 transition-colors cursor-pointer',
+              'rounded-sm p-1.5 transition-colors cursor-pointer',
               viewMode === 'table'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                ? 'bg-card text-foreground shadow-xs ring-1 ring-border'
+                : 'text-muted-foreground hover:text-foreground'
             )}
           >
             <List className="size-4" />

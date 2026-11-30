@@ -31,12 +31,12 @@ export function MarkAllReadButton() {
       size="sm"
       onClick={handleClick}
       disabled={loading}
-      className="text-xs font-semibold gap-1.5 border-border"
+      className="gap-1.5"
     >
       {loading ? (
         <Loader2 className="size-3.5 animate-spin" />
       ) : (
-        <CheckCheck className="size-3.5 text-primary" />
+        <CheckCheck className="size-3.5" />
       )}
       <span>Mark all as read</span>
     </Button>

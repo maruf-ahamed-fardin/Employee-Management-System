@@ -5,11 +5,7 @@ import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
   ShieldCheck,
-  User,
   Clock,
-  Globe,
-  Monitor,
-  Layers,
   ArrowRight,
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
@@ -67,36 +63,36 @@ export default async function AuditLogDetailPage({
       <nav aria-label="Breadcrumb">
         <Link
           href="/audit-logs"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeft className="size-4" />
           <span>Back to Audit Logs</span>
         </Link>
       </nav>
 
       {/* Header Card */}
-      <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-md bg-primary/10 px-2.5 py-1 text-sm font-mono font-bold text-primary">
+      <div className="space-y-4 rounded-md border bg-card p-4 shadow-xs sm:p-6">
+        <div className="flex flex-col justify-between gap-4 border-b pb-5 sm:flex-row sm:items-center">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-sm bg-accent px-2 py-0.5 font-mono text-sm font-semibold text-accent-foreground">
                 {log.action}
               </span>
-              <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold uppercase text-muted-foreground">
+              <span className="rounded-sm border bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                 {log.entityType}
               </span>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground font-mono">
+            <p className="mt-2 break-all font-mono text-xs text-muted-foreground">
               Entity ID: {log.entityId || 'N/A'}
             </p>
           </div>
 
-          <div className="text-right sm:text-right">
+          <div className="sm:text-right">
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
               <Clock className="size-3.5" />
               {log.createdAt.toUTCString()}
             </span>
-            <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 justify-end">
+            <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 sm:justify-end">
               <ShieldCheck className="size-4" />
               <span>Verified Audit Record</span>
             </div>
@@ -104,28 +100,26 @@ export default async function AuditLogDetailPage({
         </div>
 
         {/* Actor & Device Metadata */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1 text-xs">
-          <div className="flex items-start gap-2.5">
-            <User className="size-4 text-primary shrink-0 mt-0.5" />
+        <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-3">
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-muted-foreground">Actor</p>
             <div>
-              <p className="font-semibold text-foreground">{actorName}</p>
-              <p className="text-muted-foreground">{log.actor?.email || 'Internal System User'}</p>
+              <p className="mt-0.5 text-sm font-medium text-foreground">{actorName}</p>
+              <p className="truncate text-xs text-muted-foreground">{log.actor?.email || 'Internal System User'}</p>
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5">
-            <Globe className="size-4 text-primary shrink-0 mt-0.5" />
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-muted-foreground">IP Address</p>
             <div>
-              <p className="font-semibold text-foreground">IP Address</p>
-              <p className="font-mono text-muted-foreground">{log.ip || '127.0.0.1 (Internal)'}</p>
+              <p className="mt-0.5 font-mono text-sm text-foreground">{log.ip || '127.0.0.1 (Internal)'}</p>
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5">
-            <Monitor className="size-4 text-primary shrink-0 mt-0.5" />
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-muted-foreground">User Agent</p>
             <div>
-              <p className="font-semibold text-foreground">User Agent</p>
-              <p className="truncate text-muted-foreground max-w-[200px]" title={log.userAgent || ''}>
+              <p className="mt-0.5 truncate text-sm text-foreground" title={log.userAgent || ''}>
                 {log.userAgent || 'Server Process'}
               </p>
             </div>
@@ -134,23 +128,20 @@ export default async function AuditLogDetailPage({
       </div>
 
       {/* Field-by-Field Diff Comparison */}
-      <div className="rounded-3xl border border-border/80 bg-card overflow-hidden shadow-sm">
-        <div className="border-b border-border/60 bg-muted/40 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Layers className="size-4 text-primary" />
-            <h2 className="font-bold text-sm text-foreground">State Mutation Diff</h2>
-          </div>
-          <span className="text-xs text-muted-foreground font-mono">
+      <div className="overflow-hidden rounded-md border bg-card shadow-xs">
+        <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
+          <h2 className="text-sm font-semibold text-foreground">State Mutation Diff</h2>
+          <span className="text-xs tabular-nums text-muted-foreground">
             {allKeys.length} {allKeys.length === 1 ? 'property' : 'properties'} evaluated
           </span>
         </div>
 
         {allKeys.length === 0 ? (
-          <div className="p-8 text-center text-xs text-muted-foreground">
+          <div className="p-8 text-center text-sm text-muted-foreground">
             No object properties to compare for this event.
           </div>
         ) : (
-          <div className="divide-y divide-border/60">
+          <div className="divide-y">
             {allKeys.map((key) => {
               const beforeVal = beforeObj ? beforeObj[key] : undefined;
               const afterVal = afterObj ? afterObj[key] : undefined;
@@ -159,19 +150,19 @@ export default async function AuditLogDetailPage({
               return (
                 <div
                   key={key}
-                  className={`p-4 sm:px-6 grid grid-cols-1 md:grid-cols-[180px_1fr_auto_1fr] items-center gap-3 transition-colors ${
-                    isChanged ? 'bg-amber-500/5 dark:bg-amber-500/10' : ''
+                  className={`grid grid-cols-1 items-center gap-3 p-4 sm:px-6 md:grid-cols-[180px_1fr_auto_1fr] ${
+                    isChanged ? 'bg-amber-50/70 dark:bg-amber-950/25' : ''
                   }`}
                 >
-                  <div className="font-mono text-xs font-bold text-foreground">
+                  <div className="font-mono text-xs font-semibold text-foreground">
                     {key}
                     {isChanged && (
-                      <span className="ml-1.5 inline-block size-1.5 rounded-full bg-[#F37021]" />
+                      <span className="ml-1.5 inline-block size-1.5 rounded-full bg-amber-500" aria-label="Changed" />
                     )}
                   </div>
 
                   {/* Before */}
-                  <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-2.5 font-mono text-xs text-rose-700 dark:text-rose-300 overflow-x-auto">
+                  <div className="overflow-x-auto rounded-sm border border-rose-200 bg-rose-50 p-2.5 font-mono text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
                     {beforeVal !== undefined ? (
                       typeof beforeVal === 'object' ? (
                         JSON.stringify(beforeVal)
@@ -186,7 +177,7 @@ export default async function AuditLogDetailPage({
                   <ArrowRight className="hidden md:block size-4 text-muted-foreground mx-auto" />
 
                   {/* After */}
-                  <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-2.5 font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
+                  <div className="overflow-x-auto rounded-sm border border-emerald-200 bg-emerald-50 p-2.5 font-mono text-xs text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
                     {afterVal !== undefined ? (
                       typeof afterVal === 'object' ? (
                         JSON.stringify(afterVal)
@@ -206,16 +197,16 @@ export default async function AuditLogDetailPage({
 
       {/* Raw JSON Payloads */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-border/80 bg-card p-4 space-y-2">
-          <p className="text-xs font-bold text-rose-600 dark:text-rose-400">Raw Before Snapshot</p>
-          <pre className="p-3 rounded-xl bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
+        <div className="min-w-0 space-y-2 rounded-md border bg-card p-4 shadow-xs">
+          <p className="text-sm font-semibold text-foreground">Raw Before Snapshot</p>
+          <pre className="max-h-60 overflow-x-auto rounded-sm border bg-muted p-3 font-mono text-xs text-foreground">
             {JSON.stringify(beforeObj, null, 2) || '// null (creation event)'}
           </pre>
         </div>
 
-        <div className="rounded-2xl border border-border/80 bg-card p-4 space-y-2">
-          <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Raw After Snapshot</p>
-          <pre className="p-3 rounded-xl bg-muted/60 text-[11px] font-mono overflow-x-auto text-muted-foreground max-h-60">
+        <div className="min-w-0 space-y-2 rounded-md border bg-card p-4 shadow-xs">
+          <p className="text-sm font-semibold text-foreground">Raw After Snapshot</p>
+          <pre className="max-h-60 overflow-x-auto rounded-sm border bg-muted p-3 font-mono text-xs text-foreground">
             {JSON.stringify(afterObj, null, 2) || '// null (deletion event)'}
           </pre>
         </div>

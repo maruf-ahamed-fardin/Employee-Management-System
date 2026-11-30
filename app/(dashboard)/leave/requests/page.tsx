@@ -47,13 +47,13 @@ export default async function LeaveRequestsPage() {
           <nav aria-label="Breadcrumb" className="mb-2">
             <Link
               href="/leave"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
-              <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+              <ArrowLeft className="size-4" />
               <span>Leave Dashboard</span>
             </Link>
           </nav>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             Leave Requests Approval Queue
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -62,7 +62,7 @@ export default async function LeaveRequestsPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="outline" size="sm" className="text-xs font-semibold">
+          <Button asChild variant="outline">
             <Link href="/leave/types">Configure Policies</Link>
           </Button>
         </div>

@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Receipt, DollarSign, Tag, FileText, Upload, Calendar } from 'lucide-react';
+import { Receipt } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function SubmitExpenseModal({
@@ -86,16 +86,12 @@ export function SubmitExpenseModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-card border-border shadow-2xl">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <div className="flex items-center gap-2 text-primary mb-1">
-            <Receipt className="size-5" />
-            <span className="text-xs font-bold tracking-wider uppercase">Reimbursement</span>
-          </div>
-          <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
+          <DialogTitle className="text-lg">
             Claim Business Expense
           </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground">
+          <DialogDescription>
             Submit receipts for business travel, client meals, certifications, or equipment.
           </DialogDescription>
         </DialogHeader>
@@ -103,12 +99,12 @@ export function SubmitExpenseModal({
         <form onSubmit={handleSubmit} className="space-y-3.5 pt-2">
           {/* Employee Selector (if multiple available) */}
           <div>
-            <label className="text-xs font-bold text-foreground">Claiming Employee *</label>
+            <label className="text-sm font-medium text-foreground">Claiming Employee *</label>
             <select
               value={employeeId}
               onChange={(e) => setEmployeeId(e.target.value)}
               required
-              className="mt-1 w-full h-10 rounded-xl border border-border bg-background px-3 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
             >
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -120,21 +116,21 @@ export function SubmitExpenseModal({
 
           {/* Title */}
           <div>
-            <label className="text-xs font-bold text-foreground">Expense Title / Purpose *</label>
+            <label className="text-sm font-medium text-foreground">Expense Title / Purpose *</label>
             <Input
               type="text"
               required
               placeholder="e.g. Uber rides for client visit, AWS certification voucher..."
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 text-xs"
+              className="mt-1.5"
             />
           </div>
 
           {/* Amount & Category */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-foreground">Amount (BDT) *</label>
+              <label className="text-sm font-medium text-foreground">Amount (BDT) *</label>
               <Input
                 type="number"
                 required
@@ -143,18 +139,18 @@ export function SubmitExpenseModal({
                 placeholder="e.g. 4500"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="mt-1 font-mono text-xs"
+                className="mt-1.5 tabular-nums"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-foreground">Category</label>
+              <label className="text-sm font-medium text-foreground">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1 w-full h-10 rounded-xl border border-border bg-background px-3 text-xs"
+                className="mt-1.5 w-full h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
               >
-                <option value="TRAVEL">✈️ Travel & Commute</option>
+                <option value="TRAVEL">Travel & Commute</option>
                 <option value="MEALS">🍽️ Client / Team Meals</option>
                 <option value="TRAINING">🎓 Training & Certifications</option>
                 <option value="EQUIPMENT">💻 Equipment & Hardware</option>
@@ -166,19 +162,18 @@ export function SubmitExpenseModal({
 
           {/* Receipt Attachment Name */}
           <div>
-            <label className="text-xs font-bold text-foreground flex items-center gap-1.5">
-              <Upload className="size-3.5 text-muted-foreground" />
+            <label className="text-sm font-medium text-foreground">
               Receipt / Invoice Voucher
             </label>
-            <div className="mt-1 flex items-center gap-2">
+            <div className="mt-1.5 flex items-center gap-2">
               <Input
                 type="text"
                 placeholder="e.g. receipt-sep-2026.pdf (or cash-memo.jpg)"
                 value={receiptName}
                 onChange={(e) => setReceiptName(e.target.value)}
-                className="text-xs flex-1 font-mono"
+                className="flex-1"
               />
-              <span className="text-[11px] text-muted-foreground bg-secondary px-2 py-2 rounded-lg shrink-0">
+              <span className="h-9 inline-flex items-center text-xs font-medium text-muted-foreground bg-muted px-2.5 rounded-sm shrink-0">
                 PDF / JPG
               </span>
             </div>
@@ -186,13 +181,13 @@ export function SubmitExpenseModal({
 
           {/* Notes */}
           <div>
-            <label className="text-xs font-bold text-foreground">Justification / Details</label>
+            <label className="text-sm font-medium text-foreground">Justification / Details</label>
             <textarea
               rows={2}
               placeholder="Provide context on why this business expense was incurred..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-border bg-background p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
             />
           </div>
 
@@ -200,14 +195,13 @@ export function SubmitExpenseModal({
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => onOpenChange(false)}
               disabled={submitting}
             >
               Cancel
             </Button>
-            <Button type="submit" size="sm" disabled={submitting} className="font-semibold gap-1.5">
-              <Receipt className="size-3.5" />
+            <Button type="submit" disabled={submitting}>
+              <Receipt className="size-4" />
               {submitting ? 'Submitting...' : 'Submit Claim'}
             </Button>
           </DialogFooter>

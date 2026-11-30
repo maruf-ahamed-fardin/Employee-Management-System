@@ -20,8 +20,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
 
   if (!canManageSettings(session?.role)) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed bg-card px-6 py-16 text-center">
-        <div className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+      <div className="flex flex-col items-center gap-3 rounded-md border border-dashed bg-card px-6 py-16 text-center">
+        <div className="flex size-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
           <ShieldAlert className="size-5" />
         </div>
         <p className="text-sm font-semibold text-foreground">You don&apos;t have access to settings</p>

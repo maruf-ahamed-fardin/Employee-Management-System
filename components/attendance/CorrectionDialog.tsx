@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Pencil, Clock, Plus, Loader2 } from 'lucide-react';
+import { Plus, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface EmployeeOption {
@@ -109,7 +109,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
         {trigger ? (
           trigger
         ) : (
-          <Button variant="outline" size="sm" className="gap-2 border-[#252175]/30 text-[#252175] dark:text-[#F37021] hover:bg-[#252175]/10">
+          <Button variant="outline" size="sm">
             <Plus className="size-4" />
             Manual Log / Correction
           </Button>
@@ -118,8 +118,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-[#252175] dark:text-white flex items-center gap-2">
-              <Pencil className="size-5 text-[#F37021]" />
+            <DialogTitle className="text-lg">
               {record?.id ? 'Attendance Time Correction' : 'Log Manual Attendance'}
             </DialogTitle>
             <DialogDescription>
@@ -129,14 +128,14 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
 
           <div className="space-y-4 py-4">
             <div>
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Label>
                 Employee
               </Label>
               <select
                 disabled={Boolean(record?.id)}
                 value={employeeId}
                 onChange={(e) => setEmployeeId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#252175] disabled:opacity-60"
+                className="mt-1.5 w-full h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 disabled:opacity-50"
                 required
               >
                 {employees.map((emp) => (
@@ -149,7 +148,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <Label>
                   Work Date
                 </Label>
                 <Input
@@ -163,13 +162,13 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
               </div>
 
               <div>
-                <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <Label>
                   Status
                 </Label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#252175]"
+                  className="mt-1.5 w-full h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                 >
                   <option value="PRESENT">Present</option>
                   <option value="LATE">Late</option>
@@ -183,8 +182,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
             {status !== 'ABSENT' && status !== 'ON_LEAVE' && (
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <Clock className="size-3.5 text-[#252175] dark:text-[#F37021]" />
+                  <Label>
                     Check In Time
                   </Label>
                   <Input
@@ -196,8 +194,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <Clock className="size-3.5 text-[#252175] dark:text-[#F37021]" />
+                  <Label>
                     Check Out Time
                   </Label>
                   <Input
@@ -211,7 +208,7 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
             )}
 
             <div>
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Label>
                 Correction Reason / Audit Note
               </Label>
               <Textarea
@@ -229,12 +226,8 @@ export function CorrectionDialog({ employees, defaultDate, record, trigger, onSu
             <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={loading}>
               Cancel
             </Button>
-            <Button
-              type="submit"
-              disabled={loading}
-              className="bg-[#252175] hover:bg-[#1d1a5c] text-white"
-            >
-              {loading && <Loader2 className="size-4 mr-2 animate-spin" />}
+            <Button type="submit" disabled={loading}>
+              {loading && <Loader2 className="size-4 animate-spin" />}
               Save Correction
             </Button>
           </DialogFooter>

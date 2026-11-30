@@ -65,9 +65,9 @@ export function HeaderPunchWidget() {
       <Link
         href="/attendance"
         title="Shift completed for today"
-        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 transition-colors"
+        className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-sm border bg-card text-xs font-medium text-foreground hover:bg-muted transition-colors"
       >
-        <CheckCircle2 className="size-3.5 text-emerald-500" />
+        <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400" />
         <span>Completed ({formatDuration(attendance?.workedMinutes || 0)})</span>
       </Link>
     );
@@ -75,18 +75,18 @@ export function HeaderPunchWidget() {
 
   if (isCheckedIn) {
     return (
-      <div className="hidden sm:inline-flex items-center gap-2 p-1 pl-2.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono">
-        <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
-          <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+      <div className="hidden sm:inline-flex items-center gap-2 h-8 pl-2.5 pr-1 rounded-sm border bg-card text-xs">
+        <span className="flex items-center gap-1.5 font-semibold tabular-nums text-foreground">
+          <span aria-hidden className="size-2 rounded-full bg-emerald-500" />
           {elapsed || '00:00:00'}
         </span>
         <button
           onClick={() => punch('CHECK_OUT')}
           disabled={isPunching}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 font-sans font-bold text-[11px] transition-all cursor-pointer border border-rose-500/30"
+          className="flex items-center gap-1 h-6 px-2 rounded-sm bg-muted hover:bg-slate-200 dark:hover:bg-slate-700 text-foreground font-medium text-xs transition-colors cursor-pointer disabled:opacity-50"
           title="Click to Check Out"
         >
-          <LogOut className={`size-3 ${isPunching ? 'animate-spin' : ''}`} />
+          <LogOut className={`size-3.5 ${isPunching ? 'animate-spin' : ''}`} />
           <span>{isPunching ? 'Checking out...' : 'Check Out'}</span>
         </button>
       </div>
@@ -97,7 +97,7 @@ export function HeaderPunchWidget() {
     <button
       onClick={() => punch('CHECK_IN')}
       disabled={isPunching}
-      className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm hover:shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+      className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-xs font-medium bg-primary text-primary-foreground hover:bg-indigo-900 dark:hover:bg-indigo-600 shadow-xs transition-colors cursor-pointer disabled:opacity-50"
       title="Click to Check In for your workday"
     >
       <Clock className={`size-3.5 ${isPunching ? 'animate-spin' : ''}`} />

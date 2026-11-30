@@ -114,62 +114,55 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
         variant="outline"
         size="sm"
         onClick={() => setOpen(true)}
-        className="gap-1.5 text-xs border-slate-300 dark:border-slate-800"
+        className="gap-1.5"
       >
-        <FileSpreadsheet className="size-3.5 text-emerald-500" />
+        <FileSpreadsheet className="size-4 text-muted-foreground" />
         <span>Bulk CSV Import</span>
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-slate-900 border-slate-800 text-slate-100">
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <div className="flex items-center gap-2.5">
-              <div className="size-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <FileSpreadsheet className="size-4.5" />
-              </div>
-              <div>
-                <DialogTitle className="text-lg font-bold text-white">Bulk Employee CSV Import</DialogTitle>
-                <DialogDescription className="text-slate-400 text-xs">
-                  Upload a spreadsheet to bulk-create multiple staff records at once.
-                </DialogDescription>
-              </div>
-            </div>
+            <DialogTitle className="text-base font-semibold text-foreground">Bulk Employee CSV Import</DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
+              Upload a spreadsheet to bulk-create multiple staff records at once.
+            </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 pt-2">
             {/* Template Download Banner */}
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs">
+            <div className="flex flex-col gap-3 rounded-md border bg-muted/50 p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-0.5">
-                <p className="font-semibold text-white">Need a spreadsheet template?</p>
-                <p className="text-slate-400 text-[11px]">Download our standardized CSV format with sample data.</p>
+                <p className="font-medium text-foreground">Need a spreadsheet template?</p>
+                <p className="text-xs text-muted-foreground">Download our standardized CSV format with sample data.</p>
               </div>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleDownloadTemplate}
-                className="h-8 text-xs border-slate-700 text-slate-300 gap-1.5"
+                className="h-8 gap-1.5 shrink-0"
               >
-                <Download className="size-3.5" />
+                <Download className="size-4" />
                 Download CSV Template
               </Button>
             </div>
 
             {/* File Upload Zone */}
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Choose CSV File
               </label>
               <input
                 type="file"
                 accept=".csv"
                 onChange={handleFileChange}
-                className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer"
+                className="w-full text-sm text-muted-foreground file:mr-3 file:py-2 file:px-3 file:rounded-md file:border file:border-input file:bg-card file:text-sm file:font-medium file:text-foreground hover:file:bg-muted file:transition-colors cursor-pointer"
               />
             </div>
 
             {/* Or Paste CSV Text */}
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1.5">
+              <label className="block text-sm font-medium text-foreground mb-1.5">
                 Or Paste CSV Text directly
               </label>
               <textarea
@@ -180,7 +173,7 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
                   parseCsv(e.target.value);
                 }}
                 placeholder="Paste CSV rows here..."
-                className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-[11px] focus:outline-none focus:border-indigo-500"
+                className="w-full p-2.5 rounded-md bg-card border border-input text-foreground placeholder:text-muted-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
 
@@ -188,14 +181,14 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
             {parsedRows.length > 0 && (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-bold text-emerald-400 flex items-center gap-1">
+                  <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                     <CheckCircle2 className="size-3.5" />
                     <span>Parsed {parsedRows.length} valid employee records</span>
                   </span>
                 </div>
-                <div className="max-h-40 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/80">
-                  <table className="w-full text-left text-[11px]">
-                    <thead className="bg-slate-900 border-b border-slate-800 text-slate-400">
+                <div className="max-h-40 overflow-auto rounded-md border bg-card">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-muted border-b text-muted-foreground font-medium">
                       <tr>
                         <th className="py-2 px-3">Code</th>
                         <th className="py-2 px-3">Full Name</th>
@@ -204,14 +197,14 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
                         <th className="py-2 px-3">Position</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y">
                       {parsedRows.map((r, idx) => (
-                        <tr key={idx} className="hover:bg-slate-900/50">
-                          <td className="py-1.5 px-3 font-mono text-indigo-400">{r.employeeCode || `SX-${100 + idx}`}</td>
-                          <td className="py-1.5 px-3 font-semibold text-white">{r.firstName} {r.lastName}</td>
-                          <td className="py-1.5 px-3 text-slate-400">{r.email}</td>
-                          <td className="py-1.5 px-3 text-slate-400">{r.department || 'General'}</td>
-                          <td className="py-1.5 px-3 text-slate-400">{r.position || 'Staff'}</td>
+                        <tr key={idx} className="hover:bg-muted/60">
+                          <td className="py-1.5 px-3 font-mono text-foreground">{r.employeeCode || `SX-${100 + idx}`}</td>
+                          <td className="py-1.5 px-3 font-medium text-foreground">{r.firstName} {r.lastName}</td>
+                          <td className="py-1.5 px-3 text-muted-foreground">{r.email}</td>
+                          <td className="py-1.5 px-3 text-muted-foreground">{r.department || 'General'}</td>
+                          <td className="py-1.5 px-3 text-muted-foreground">{r.position || 'Staff'}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -226,7 +219,6 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
               type="button"
               variant="outline"
               onClick={() => setOpen(false)}
-              className="border-slate-700 text-slate-300 text-xs"
             >
               Cancel
             </Button>
@@ -234,9 +226,9 @@ SX-012,Kamrul,Islam,kamrul.islam@selorax.test,+880 1911-889900,HR,HR Officer,550
               type="button"
               disabled={submitting || parsedRows.length === 0}
               onClick={handleImport}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs gap-1.5 shadow-md shadow-emerald-600/25"
+              className="gap-1.5"
             >
-              <Upload className="size-3.5" />
+              <Upload className="size-4" />
               <span>{submitting ? 'Importing...' : `Import ${parsedRows.length} Employees`}</span>
             </Button>
           </DialogFooter>

@@ -4,15 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
-  Building2,
   Users,
-  Briefcase,
-  UserCheck,
-  Mail,
-  Phone,
   ArrowRight,
-  Shield,
-  Layers,
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -85,29 +78,29 @@ export default async function DepartmentDetailPage({
       <nav aria-label="Breadcrumb">
         <Link
           href="/departments"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
-          <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeft className="size-4" />
           <span>Back to Departments</span>
         </Link>
       </nav>
 
       {/* Department Summary Header Card */}
-      <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-7 shadow-xs space-y-6">
+      <div className="rounded-md border bg-card p-4 sm:p-6 shadow-xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {dept.name}
               </h1>
-              <span className="rounded-md bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-bold text-primary">
+              <span className="rounded-sm border bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground">
                 {dept.code}
               </span>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                className={`rounded-sm border px-2 py-0.5 text-xs font-medium ${
                   dept.isActive
-                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-muted text-muted-foreground'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300'
+                    : 'bg-muted text-foreground'
                 }`}
               >
                 {dept.isActive ? 'Active' : 'Inactive'}
@@ -121,63 +114,54 @@ export default async function DepartmentDetailPage({
             )}
           </div>
 
-          <Button asChild variant="outline" size="sm" className="font-semibold text-xs shrink-0">
+          <Button asChild variant="outline" size="sm" className="shrink-0 self-start">
             <Link href={`/employees?departmentId=${dept.id}`}>
-              <Users className="size-3.5 mr-1 text-primary" />
+              <Users className="size-4" />
               <span>Filter All Staff</span>
             </Link>
           </Button>
         </div>
 
         {/* Stats & Department Head Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-border/60 pt-5">
-          <div className="flex items-center gap-3">
-            <span className="size-11 rounded-2xl bg-accent text-accent-foreground flex items-center justify-center shrink-0">
-              <Users className="size-5 text-primary" />
-            </span>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 border-t pt-5">
+          <div>
             <div>
               <p className="text-xs text-muted-foreground">Active Staff</p>
-              <p className="text-xl font-extrabold text-foreground tabular">{activeEmployees.length}</p>
+              <p className="mt-1 text-2xl font-bold text-foreground tabular-nums">{activeEmployees.length}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="size-11 rounded-2xl bg-accent text-accent-foreground flex items-center justify-center shrink-0">
-              <Briefcase className="size-5 text-[#F37021]" />
-            </span>
+          <div>
             <div>
               <p className="text-xs text-muted-foreground">Job Positions</p>
-              <p className="text-xl font-extrabold text-foreground tabular">{dept.positions.length}</p>
+              <p className="mt-1 text-2xl font-bold text-foreground tabular-nums">{dept.positions.length}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="size-11 rounded-2xl bg-accent text-accent-foreground flex items-center justify-center shrink-0">
-              <Layers className="size-5 text-purple-600" />
-            </span>
+          <div>
             <div>
               <p className="text-xs text-muted-foreground">Inactive / On Leave</p>
-              <p className="text-xl font-extrabold text-foreground tabular">{inactiveEmployees.length}</p>
+              <p className="mt-1 text-2xl font-bold text-foreground tabular-nums">{inactiveEmployees.length}</p>
             </div>
           </div>
 
           {/* Department Head */}
-          <div className="flex items-center gap-3 p-2 rounded-2xl bg-secondary/30 border border-border/60">
+          <div className="col-span-2 lg:col-span-1 flex items-center gap-3 p-3 rounded-sm bg-muted/50 border">
             {dept.head ? (
               <>
-                <Avatar className="size-10 ring-2 ring-primary/20 shrink-0">
+                <Avatar className="size-10 rounded-full shrink-0">
                   {dept.head.photoUrl && <AvatarImage src={dept.head.photoUrl} />}
-                  <AvatarFallback className="bg-[#252175] text-[#F37021] font-bold text-xs">
+                  <AvatarFallback className="rounded-full text-xs">
                     {getInitials(`${dept.head.firstName} ${dept.head.lastName}`)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <p className="text-xs font-medium text-muted-foreground">
                     Department Head
                   </p>
                   <Link
                     href={`/team-profile/${dept.head.id}`}
-                    className="block truncate text-xs font-bold text-foreground hover:text-primary hover:underline"
+                    className="block truncate text-sm font-semibold text-foreground hover:text-brand-blue hover:underline"
                   >
                     {dept.head.firstName} {dept.head.lastName}
                   </Link>
@@ -185,10 +169,10 @@ export default async function DepartmentDetailPage({
               </>
             ) : (
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   Department Head
                 </p>
-                <p className="text-xs font-semibold text-muted-foreground italic">Not assigned</p>
+                <p className="text-sm font-medium text-foreground">Not assigned</p>
               </div>
             )}
           </div>
@@ -196,37 +180,34 @@ export default async function DepartmentDetailPage({
       </div>
 
       {/* Positions in Department */}
-      <section className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xs">
-        <div className="border-b border-border/60 bg-muted/40 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Briefcase className="size-4 text-primary" />
-            <h2 className="font-bold text-sm text-foreground">Positions & Job Titles</h2>
-          </div>
-          <span className="text-xs text-muted-foreground font-mono">{dept.positions.length} titles</span>
+      <section className="overflow-hidden rounded-md border bg-card shadow-xs">
+        <div className="border-b px-4 py-3.5 sm:px-6 flex items-center justify-between gap-3">
+          <h2 className="font-semibold text-base text-foreground">Positions & Job Titles</h2>
+          <span className="text-xs text-muted-foreground tabular-nums">{dept.positions.length} titles</span>
         </div>
 
         {dept.positions.length === 0 ? (
-          <p className="p-8 text-center text-xs text-muted-foreground">No positions assigned to this department yet.</p>
+          <p className="p-8 text-center text-sm text-muted-foreground">No positions assigned to this department yet.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-[10px] font-bold tracking-wider">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b bg-muted/50 text-muted-foreground uppercase text-xs tracking-wide">
                 <tr>
-                  <th className="py-3 pl-6 pr-4">Job Title</th>
-                  <th className="py-3 px-4">Level</th>
-                  <th className="py-3 px-4">Base Salary</th>
-                  <th className="py-3 pr-6 pl-4 text-right">Active Holders</th>
+                  <th className="py-2.5 pl-4 sm:pl-6 pr-4 font-medium">Job Title</th>
+                  <th className="py-2.5 px-4 font-medium">Level</th>
+                  <th className="py-2.5 px-4 font-medium whitespace-nowrap">Base Salary</th>
+                  <th className="py-2.5 pr-4 sm:pr-6 pl-4 text-right font-medium whitespace-nowrap">Active Holders</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/60">
+              <tbody className="divide-y">
                 {dept.positions.map((pos) => (
-                  <tr key={pos.id} className="hover:bg-muted/30 transition-colors">
-                    <td className="py-3.5 pl-6 pr-4 font-bold text-foreground">{pos.title}</td>
-                    <td className="py-3.5 px-4 text-muted-foreground">{pos.level || 'Standard'}</td>
-                    <td className="py-3.5 px-4 font-mono font-medium text-foreground">
+                  <tr key={pos.id} className="hover:bg-muted/50 transition-colors">
+                    <td className="py-3 pl-4 sm:pl-6 pr-4 font-medium text-foreground">{pos.title}</td>
+                    <td className="py-3 px-4 text-muted-foreground">{pos.level || 'Standard'}</td>
+                    <td className="py-3 px-4 tabular-nums text-foreground whitespace-nowrap">
                       ৳{pos.baseSalary.toLocaleString()}
                     </td>
-                    <td className="py-3.5 pr-6 pl-4 text-right font-bold text-primary tabular">
+                    <td className="py-3 pr-4 sm:pr-6 pl-4 text-right font-medium text-foreground tabular-nums">
                       {pos._count.employees}
                     </td>
                   </tr>
@@ -238,30 +219,27 @@ export default async function DepartmentDetailPage({
       </section>
 
       {/* Department Team Members Roster */}
-      <section className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xs">
-        <div className="border-b border-border/60 bg-muted/40 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Users className="size-4 text-primary" />
-            <h2 className="font-bold text-sm text-foreground">Staff & Colleague Roster</h2>
-          </div>
-          <span className="text-xs text-muted-foreground font-mono">{dept.employees.length} people</span>
+      <section className="overflow-hidden rounded-md border bg-card shadow-xs">
+        <div className="border-b px-4 py-3.5 sm:px-6 flex items-center justify-between gap-3">
+          <h2 className="font-semibold text-base text-foreground">Staff & Colleague Roster</h2>
+          <span className="text-xs text-muted-foreground tabular-nums">{dept.employees.length} people</span>
         </div>
 
         {dept.employees.length === 0 ? (
-          <p className="p-8 text-center text-xs text-muted-foreground">No employees currently in this department.</p>
+          <p className="p-8 text-center text-sm text-muted-foreground">No employees currently in this department.</p>
         ) : (
-          <div className="divide-y divide-border/60">
+          <div className="divide-y">
             {dept.employees.map((emp) => {
               const fullName = `${emp.firstName} ${emp.lastName}`;
               return (
                 <div
                   key={emp.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 px-6 hover:bg-muted/30 transition-colors"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 sm:px-6 hover:bg-muted/50 transition-colors"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <Avatar className="size-10 ring-2 ring-border shrink-0">
+                    <Avatar className="size-10 rounded-full shrink-0">
                       {emp.photoUrl && <AvatarImage src={emp.photoUrl} />}
-                      <AvatarFallback className="bg-[#252175] text-[#F37021] font-bold text-xs">
+                      <AvatarFallback className="rounded-full text-xs">
                         {getInitials(fullName)}
                       </AvatarFallback>
                     </Avatar>
@@ -270,11 +248,11 @@ export default async function DepartmentDetailPage({
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/team-profile/${emp.id}`}
-                          className="font-bold text-sm text-foreground hover:text-primary hover:underline truncate"
+                          className="font-medium text-sm text-foreground hover:text-brand-blue hover:underline truncate"
                         >
                           {fullName}
                         </Link>
-                        <span className="rounded-md bg-secondary px-2 py-0.2 font-mono text-[10px] text-muted-foreground">
+                        <span className="rounded-sm border bg-muted px-1.5 py-px font-mono text-xs text-foreground shrink-0">
                           {emp.employeeCode}
                         </span>
                       </div>
@@ -285,13 +263,13 @@ export default async function DepartmentDetailPage({
                   <div className="flex items-center gap-4 text-xs text-muted-foreground shrink-0">
                     <div className="hidden md:flex flex-col items-end">
                       <span className="text-foreground">{emp.email}</span>
-                      <span className="text-[11px]">{emp.phone}</span>
+                      <span>{emp.phone}</span>
                     </div>
 
-                    <Button asChild variant="outline" size="sm" className="h-8 text-xs font-semibold gap-1">
+                    <Button asChild variant="outline" size="sm" className="h-8 gap-1 self-start sm:self-auto">
                       <Link href={`/team-profile/${emp.id}`}>
                         <span>Digital Card</span>
-                        <ArrowRight className="size-3" />
+                        <ArrowRight className="size-3.5" />
                       </Link>
                     </Button>
                   </div>

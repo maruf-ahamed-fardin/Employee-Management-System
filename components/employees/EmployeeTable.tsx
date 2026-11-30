@@ -40,7 +40,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-md border bg-card overflow-hidden shadow-xs">
       <Table>
         <TableHeader>
           <TableRow>
@@ -56,7 +56,7 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
         <TableBody>
           {employees.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={7} className="h-32 text-center text-slate-400">
+              <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
                 No employees found matching criteria.
               </TableCell>
             </TableRow>
@@ -69,25 +69,25 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
               const topTask = activeTasks[0] || tasks[0];
 
               return (
-                <TableRow key={emp.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <TableRow key={emp.id} className="hover:bg-muted/60">
                   <TableCell>
                     <div className="flex items-center gap-3">
                       <Avatar initials={initials} src={emp.photoUrl} size="sm" />
                       <div className="min-w-0">
                         <Link
                           href={`/employees/${emp.id}`}
-                          className="font-bold text-slate-900 dark:text-white hover:text-primary transition-colors block truncate"
+                          className="font-medium text-foreground hover:text-brand-blue hover:underline transition-colors block truncate"
                         >
                           {fullName}
                         </Link>
-                        <p className="text-xs text-slate-400 truncate">{emp.position?.title || emp.email}</p>
+                        <p className="text-xs text-muted-foreground truncate">{emp.position?.title || emp.email}</p>
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <TableCell className="font-mono text-xs text-foreground">
                     {emp.employeeCode}
                   </TableCell>
-                  <TableCell className="text-xs text-slate-700 dark:text-slate-300">
+                  <TableCell className="text-sm text-foreground">
                     {emp.department?.name || 'General'}
                   </TableCell>
                   <TableCell>
@@ -96,41 +96,41 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                         <p className="text-xs font-medium text-foreground truncate" title={topTask.title}>
                           {topTask.title}
                         </p>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {activeTasks.length} active {activeTasks.length === 1 ? 'task' : 'tasks'}
                         </span>
                       </div>
                     ) : (
-                      <span className="text-xs text-muted-foreground italic">No active tasks</span>
+                      <span className="text-xs text-muted-foreground">No active tasks</span>
                     )}
                   </TableCell>
                   <TableCell>
                     <div className="w-28 space-y-1">
-                      <div className="flex items-center justify-between text-[10px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span
-                          className={`font-semibold ${
+                          className={`font-medium ${
                             activeTasks.length === 0
-                              ? 'text-emerald-600 dark:text-emerald-400'
+                              ? 'text-emerald-700 dark:text-emerald-400'
                               : activeTasks.length <= 2
-                              ? 'text-sky-600 dark:text-sky-400'
-                              : 'text-amber-600 dark:text-amber-400'
+                              ? 'text-blue-700 dark:text-blue-400'
+                              : 'text-amber-700 dark:text-amber-400'
                           }`}
                         >
                           {activeTasks.length === 0
                             ? 'Available'
                             : `${activeTasks.length} active`}
                         </span>
-                        <span className="font-mono text-muted-foreground font-bold">
+                        <span className="tabular-nums text-muted-foreground">
                           {Math.min(100, Math.round((activeTasks.length / 5) * 100))}%
                         </span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-secondary/80 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-300 ${
+                          className={`h-full rounded-full transition-[width] duration-300 ${
                             activeTasks.length === 0
                               ? 'bg-emerald-500'
                               : activeTasks.length <= 2
-                              ? 'bg-sky-500'
+                              ? 'bg-blue-500'
                               : 'bg-amber-500'
                           }`}
                           style={{
@@ -153,7 +153,8 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                         size="sm"
                         onClick={() => onAssignTask?.(emp)}
                         title="Assign Task"
-                        className="h-8 gap-1 px-2 text-xs font-semibold text-primary hover:text-primary hover:bg-primary/10"
+                        aria-label="Assign Task"
+                        className="h-8 gap-1 px-2 text-xs font-medium text-foreground"
                       >
                         <Plus className="size-3.5" />
                         <span className="hidden sm:inline">Assign</span>
@@ -162,7 +163,8 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                       <Link
                         href={`/employees/${emp.id}`}
                         title="View Profile"
-                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        aria-label="View Profile"
+                        className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                       >
                         <Eye className="size-4" />
                       </Link>
@@ -170,7 +172,8 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                       <Link
                         href={`/employees/${emp.id}/edit`}
                         title="Edit Record"
-                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        aria-label="Edit Record"
+                        className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                       >
                         <Edit3 className="size-4" />
                       </Link>
@@ -179,7 +182,8 @@ export function EmployeeTable({ employees = [], onDelete, onAssignTask }: Employ
                         type="button"
                         onClick={() => handleDelete(emp.id, fullName)}
                         title="Delete Employee"
-                        className="rounded-lg p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                        aria-label="Delete Employee"
+                        className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-500/15 dark:hover:text-rose-300 cursor-pointer"
                       >
                         <Trash2 className="size-4" />
                       </button>

@@ -36,12 +36,12 @@ export function AlertDialogContent({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-slate-950/50 transition-opacity"
         onClick={() => onOpenChange(false)}
       />
       <div
         className={cn(
-          'relative z-50 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4',
+          'relative z-50 w-full max-w-md rounded-md border border-border bg-card p-6 shadow-lg space-y-4',
           className
         )}
       >
@@ -56,7 +56,7 @@ export function AlertDialogHeader({ className, ...props }: React.HTMLAttributes<
 }
 
 export function AlertDialogTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 className={cn('text-lg font-bold text-foreground', className)} {...props} />;
+  return <h2 className={cn('text-base font-semibold text-foreground', className)} {...props} />;
 }
 
 export function AlertDialogDescription({
@@ -115,7 +115,7 @@ export function AlertDialogAction({
     <Button
       type="button"
       disabled={disabled}
-      className={cn('bg-[#252175] text-white hover:bg-[#1d1a5c]', className)}
+      className={cn('bg-indigo-800 text-white hover:bg-indigo-900', className)}
       onClick={onClick}
     >
       {children}

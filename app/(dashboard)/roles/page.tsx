@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { RoleEditor } from '@/components/roles/RoleEditor';
-import { Shield, KeyRound, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Roles & Permissions - SeloraX EMS',
@@ -59,7 +59,7 @@ export default async function RolesPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
           Roles & Access Permissions
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -68,23 +68,23 @@ export default async function RolesPage({
       </div>
 
       {/* Role Navigation Tabs */}
-      <nav aria-label="Roles" className="flex items-center gap-2 overflow-x-auto pb-1">
+      <nav aria-label="Roles" className="flex items-center gap-5 overflow-x-auto border-b scrollbar-none">
         {roles.map((r) => {
           const isSelected = r.id === activeRole?.id;
           return (
             <Link
               key={r.id}
               href={`/roles?role=${r.key}`}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`-mb-px inline-flex h-10 shrink-0 items-center gap-2 border-b-2 text-sm font-medium transition-colors ${
                 isSelected
-                  ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
-                  : 'bg-card text-muted-foreground border border-border hover:bg-secondary hover:text-foreground'
+                  ? 'border-primary text-foreground dark:border-indigo-300'
+                  : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'
               }`}
             >
               <span>{r.name}</span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground'
+                className={`rounded-sm px-1.5 py-0.5 text-xs tabular-nums ${
+                  isSelected ? 'bg-accent text-accent-foreground' : 'bg-muted text-muted-foreground'
                 }`}
               >
                 {r.userCount} {r.userCount === 1 ? 'user' : 'users'}
@@ -96,22 +96,21 @@ export default async function RolesPage({
 
       {/* Selected Role Meta */}
       {activeRole && (
-        <div className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-xs">
+        <div className="flex flex-col gap-3 rounded-md border bg-card p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-              <KeyRound className="size-4 text-primary" />
+            <h2 className="flex flex-wrap items-baseline gap-2 text-base font-semibold text-foreground">
               <span>{activeRole.name}</span>
               <span className="font-mono text-xs font-normal text-muted-foreground">
                 ({activeRole.key})
               </span>
             </h2>
             {activeRole.description && (
-              <p className="text-xs text-muted-foreground">{activeRole.description}</p>
+              <p className="text-sm text-muted-foreground">{activeRole.description}</p>
             )}
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Users className="size-4 text-primary" />
+          <div className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
+            <Users className="size-4" />
             <span className="font-semibold text-foreground">{activeRole.userCount}</span>
             <span>active members assigned</span>
           </div>

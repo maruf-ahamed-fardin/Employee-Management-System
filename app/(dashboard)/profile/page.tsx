@@ -43,9 +43,9 @@ export default async function MyProfilePage() {
 
   if (!emp) {
     return (
-      <div className="rounded-2xl border border-dashed border-border p-12 text-center bg-card">
-        <h2 className="text-base font-bold text-foreground">No employee record linked</h2>
-        <p className="text-xs text-muted-foreground mt-1">
+      <div className="rounded-md border border-dashed border-border p-12 text-center bg-card">
+        <h2 className="text-base font-semibold text-foreground">No employee record linked</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
           Your sign-in account is active, but HR hasn&apos;t connected it to an employee record.
         </p>
       </div>

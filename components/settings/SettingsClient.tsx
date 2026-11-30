@@ -18,7 +18,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Database,
   FileStack,
   FolderTree,
   KeyRound,
@@ -30,8 +29,6 @@ import {
   Save,
   ScrollText,
   Server,
-  Settings2,
-  ShieldCheck,
   Trash2,
   UserCog,
   Briefcase,
@@ -113,11 +110,11 @@ const TIMEZONES = [
   'UTC',
 ];
 
-const cardClass = 'rounded-2xl border bg-card shadow-[var(--shadow-panel)]';
-const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
-const hintClass = 'mt-1.5 text-[11px] leading-snug text-muted-foreground';
+const cardClass = 'rounded-md border bg-card shadow-xs';
+const labelClass = 'text-sm font-medium text-foreground';
+const hintClass = 'mt-1.5 text-xs leading-snug text-muted-foreground';
 const selectClass =
-  'h-10 w-full appearance-none rounded-xl border border-input bg-background pl-3 pr-9 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring';
+  'h-9 w-full appearance-none rounded-md border border-input bg-card pl-3 pr-9 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
 
 const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
 const toClock = (minutes: number) => {
@@ -131,14 +128,12 @@ const formatBytes = (bytes: number) =>
   bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : bytes < 1024 ** 3 ? `${(bytes / 1024 ** 2).toFixed(1)} MB` : `${(bytes / 1024 ** 3).toFixed(2)} GB`;
 
 function SectionCard({
-  icon: Icon,
   title,
   description,
   action,
   children,
   footer,
 }: {
-  icon: LucideIcon;
   title: string;
   description: string;
   action?: React.ReactNode;
@@ -147,19 +142,14 @@ function SectionCard({
 }) {
   return (
     <section className={cardClass}>
-      <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div className="flex items-center gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-brand-blue">
-            <Icon className="size-5" />
-          </div>
-          <div>
-            <h2 className="text-base font-bold tracking-tight text-foreground">{title}</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
-          </div>
+      <div className="flex flex-col gap-3 border-b px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="min-w-0">
+          <h2 className="text-base font-semibold text-foreground">{title}</h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>
         </div>
         {action}
       </div>
-      <div className="px-5 pb-5 sm:px-6 sm:pb-6">{children}</div>
+      <div className="p-4 sm:p-6">{children}</div>
       {footer}
     </section>
   );
@@ -168,8 +158,8 @@ function SectionCard({
 /** Footer shown under a form: tells the user whether there is anything to save. */
 function SaveBar({ dirty, saving, onReset, label }: { dirty: boolean; saving: boolean; onReset: () => void; label: string }) {
   return (
-    <div className="flex flex-col gap-3 rounded-b-2xl border-t bg-muted/30 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-      <p className={cn('flex items-center gap-2 text-xs font-medium', dirty ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground')}>
+    <div className="flex flex-col gap-3 rounded-b-md border-t bg-muted/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p className={cn('flex items-center gap-2 text-sm font-medium', dirty ? 'text-amber-700 dark:text-amber-400' : 'text-muted-foreground')}>
         <span className={cn('size-1.5 rounded-full', dirty ? 'bg-amber-500' : 'bg-emerald-500')} />
         {dirty ? 'You have unsaved changes' : 'All changes saved'}
       </p>
@@ -373,26 +363,18 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* Hero header */}
-      <div className="relative isolate rounded-3xl border bg-card shadow-[var(--shadow-card)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl">
-          <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'var(--brand-gradient)' }} />
-          <div className="absolute -right-20 -top-28 size-72 rounded-full bg-primary/20 blur-3xl" />
-          <div className="absolute -bottom-32 left-1/4 size-64 rounded-full bg-brand-orange/10 blur-3xl" />
-        </div>
-        <div className="p-5 sm:p-7">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
-            <Settings2 className="size-3" />
-            Administration
-          </span>
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-foreground sm:text-3xl">Settings</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Company profile, attendance policy, holidays and system administration.</p>
-        </div>
+      {/* Page header */}
+      <div>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Settings</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Company profile, attendance policy, holidays and system administration.</p>
       </div>
 
       <div className="grid gap-4 sm:gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
-        {/* Section navigation: side rail on desktop, scrollable pills on phones */}
-        <nav aria-label="Settings sections" className={cn(cardClass, 'flex gap-1 overflow-x-auto p-1.5 [scrollbar-width:none] lg:sticky lg:top-4 lg:flex-col lg:p-2')}>
+        {/* Section navigation: side rail on desktop, underline tabs on phones */}
+        <nav
+          aria-label="Settings sections"
+          className="flex gap-5 overflow-x-auto border-b [scrollbar-width:none] lg:sticky lg:top-4 lg:flex-col lg:gap-0.5 lg:rounded-md lg:border lg:bg-card lg:p-1.5 lg:shadow-xs"
+        >
           {TABS.map(({ key, label, hint, icon: Icon }) => {
             const active = tab === key;
             const dirty = (key === 'organization' && orgDirty) || (key === 'attendance' && attendanceDirty);
@@ -403,17 +385,19 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 onClick={() => selectTab(key)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  active ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  '-mb-px flex h-10 shrink-0 items-center gap-3 border-b-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:mb-0 lg:h-auto lg:rounded-sm lg:border-b-0 lg:px-3 lg:py-2',
+                  active
+                    ? 'border-primary text-foreground dark:border-indigo-300 lg:bg-accent lg:text-accent-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground lg:hover:bg-muted'
                 )}
               >
-                <Icon className="size-4 shrink-0" />
+                <Icon className="hidden size-4 shrink-0 lg:block" />
                 <span className="min-w-0">
-                  <span className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold">
+                  <span className="flex items-center gap-2 whitespace-nowrap text-sm font-medium">
                     {label}
-                    {dirty && <span className="size-1.5 rounded-full bg-amber-400" title="Unsaved changes" />}
+                    {dirty && <span className="size-1.5 rounded-full bg-amber-500" title="Unsaved changes" aria-label="Unsaved changes" />}
                   </span>
-                  <span className={cn('hidden text-[11px] lg:block', active ? 'text-primary-foreground/75' : 'text-muted-foreground')}>{hint}</span>
+                  <span className="hidden text-xs text-muted-foreground lg:block">{hint}</span>
                 </span>
               </button>
             );
@@ -425,13 +409,12 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
           <div hidden={tab !== 'organization'}>
             <form onSubmit={handleSaveOrg}>
               <SectionCard
-                icon={Building2}
                 title="Organization profile"
                 description="Your company's identity. The name appears in the sidebar."
                 footer={<SaveBar dirty={orgDirty} saving={savingOrg} onReset={() => { setOrg(savedOrg); setOrgError(''); }} label="Save Profile" />}
               >
                 {orgError && (
-                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
                     <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                     {orgError}
                   </p>
@@ -472,7 +455,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                       value={org.address}
                       onChange={(e) => setOrg({ ...org, address: e.target.value })}
                       placeholder="Street, city, postcode, country"
-                      className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      className="mt-1.5 w-full resize-none rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                     />
                   </div>
                 </div>
@@ -484,7 +467,6 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
           <div hidden={tab !== 'attendance'}>
             <form onSubmit={handleSaveAttendance}>
               <SectionCard
-                icon={Clock}
                 title="Attendance & shift policy"
                 description="Decides who is marked late at check-in, and which days count as absences in reports."
                 footer={
@@ -497,7 +479,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 }
               >
                 {attendanceError && (
-                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+                  <p role="alert" className="mb-4 flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
                     <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                     {attendanceError}
                   </p>
@@ -540,8 +522,8 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                           aria-pressed={on}
                           aria-label={day}
                           className={cn(
-                            'rounded-xl border py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4',
-                            on ? 'border-transparent bg-primary text-primary-foreground shadow-sm shadow-primary/25' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                            'h-9 rounded-md border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 sm:text-sm',
+                            on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
                           )}
                         >
                           {day.slice(0, 3)}
@@ -568,18 +550,18 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                 </div>
 
                 {/* What the policy means, in plain words */}
-                <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-blue">In practice</p>
+                <div className="mt-6 rounded-md border bg-muted/50 p-4">
+                  <p className="text-sm font-semibold text-foreground">In practice</p>
                   <ul className="mt-2 space-y-1.5 text-sm text-foreground">
                     <li className="flex gap-2">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                       <span>
                         The shift runs <strong>{attendance.workStartTime}–{attendance.workEndTime}</strong> ({Math.floor(shiftMinutes / 60)}h
                         {shiftMinutes % 60 ? ` ${shiftMinutes % 60}m` : ''}), {attendance.workingDays.length} day{attendance.workingDays.length === 1 ? '' : 's'} a week.
                       </span>
                     </li>
                     <li className="flex gap-2">
-                      <Clock className="mt-0.5 size-4 shrink-0 text-amber-500" />
+                      <Clock className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                       <span>
                         A check-in after <strong>{lateAfter}</strong> is marked late.
                       </span>
@@ -593,16 +575,15 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
           {/* ── Holidays ─────────────────────────────────────────────────── */}
           <div hidden={tab !== 'holidays'}>
             <SectionCard
-              icon={CalendarDays}
               title="Public holidays"
               description="Holidays are never counted as late or absent."
               action={
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center rounded-xl border bg-background p-0.5">
+                  <div className="flex items-center rounded-md border bg-card p-0.5 shadow-xs">
                     <Button variant="ghost" size="icon" className="size-8" aria-label="Previous year" disabled={loadingYear} onClick={() => changeYear(year - 1)}>
                       <ChevronLeft className="size-4" />
                     </Button>
-                    <span className="w-12 text-center text-sm font-bold tabular-nums text-foreground">
+                    <span className="w-12 text-center text-sm font-semibold tabular-nums text-foreground">
                       {loadingYear ? <Loader2 className="mx-auto size-4 animate-spin" /> : year}
                     </span>
                     <Button variant="ghost" size="icon" className="size-8" aria-label="Next year" disabled={loadingYear} onClick={() => changeYear(year + 1)}>
@@ -623,18 +604,18 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
               }
             >
               {holidays.length === 0 ? (
-                <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-12 text-center">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+                <div className="flex flex-col items-center gap-3 rounded-md border border-dashed px-6 py-12 text-center">
+                  <div className="flex size-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
                     <CalendarDays className="size-5" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-foreground">No holidays recorded for {year}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">Add the public holidays your company observes.</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Add the public holidays your company observes.</p>
                   </div>
                 </div>
               ) : (
                 <>
-                  <p className="mb-3 text-xs text-muted-foreground">
+                  <p className="mb-3 text-sm text-muted-foreground">
                     <span className="font-semibold text-foreground">{holidays.length}</span> holiday{holidays.length === 1 ? '' : 's'} in {year}
                     {nextHoliday && (
                       <>
@@ -650,31 +631,31 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                         <li
                           key={h.id}
                           className={cn(
-                            'group flex items-center gap-3 rounded-2xl border bg-background/40 p-3 transition-colors hover:bg-muted/40',
-                            isNext && 'border-primary/40 bg-primary/5'
+                            'flex items-center gap-3 rounded-sm border bg-card p-3 transition-colors hover:bg-muted/50',
+                            isNext && 'border-indigo-300 dark:border-indigo-500/60'
                           )}
                         >
                           <div
                             className={cn(
-                              'flex size-12 shrink-0 flex-col items-center justify-center rounded-xl',
-                              past ? 'bg-muted text-muted-foreground' : 'bg-primary/10 text-brand-blue'
+                              'flex size-12 shrink-0 flex-col items-center justify-center rounded-sm',
+                              past ? 'bg-muted text-muted-foreground' : 'bg-accent text-accent-foreground'
                             )}
                           >
-                            <span className="text-[10px] font-bold uppercase tracking-wider">{formatHoliday(h.date, { month: 'short' })}</span>
-                            <span className="text-lg font-black leading-none">{formatHoliday(h.date, { day: 'numeric' })}</span>
+                            <span className="text-xs font-medium uppercase">{formatHoliday(h.date, { month: 'short' })}</span>
+                            <span className="text-lg font-semibold leading-none">{formatHoliday(h.date, { day: 'numeric' })}</span>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className={cn('truncate text-sm font-semibold', past ? 'text-muted-foreground' : 'text-foreground')}>{h.name}</p>
+                            <p className={cn('truncate text-sm font-medium', past ? 'text-muted-foreground' : 'text-foreground')}>{h.name}</p>
                             <p className="mt-0.5 text-xs text-muted-foreground">
                               {formatHoliday(h.date, { weekday: 'long' })}
-                              {isNext && <span className="ml-1.5 font-semibold text-brand-blue">· Next</span>}
+                              {isNext && <span className="ml-1.5 font-semibold text-orange-700 dark:text-orange-400">· Next</span>}
                             </p>
                           </div>
                           <div className="flex shrink-0 items-center">
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="size-8 text-muted-foreground hover:bg-primary/10 hover:text-brand-blue"
+                              className="size-8 text-muted-foreground hover:bg-muted hover:text-foreground"
                               aria-label={`Edit ${h.name}`}
                               onClick={() => {
                                 setHolidayError('');
@@ -687,7 +668,7 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
                               variant="ghost"
                               size="icon"
                               disabled={deletingId === h.id}
-                              className="size-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                              className="size-8 text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
                               aria-label={`Remove ${h.name}`}
                               onClick={() => handleDeleteHoliday(h)}
                             >
@@ -705,26 +686,24 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
 
           {/* ── Administration ───────────────────────────────────────────── */}
           <div hidden={tab !== 'administration'}>
-            <SectionCard icon={UserCog} title="Administration" description="Everything else you manage for the company lives in these areas.">
+            <SectionCard title="Administration" description="Everything else you manage for the company lives in these areas.">
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {adminLinks.map(({ href, label, description, icon: Icon, count, unit }) => (
                   <li key={href}>
                     <Link
                       href={href}
-                      className="group flex h-full items-center gap-3 rounded-2xl border bg-background/40 p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group flex h-full items-center gap-3 rounded-sm border bg-card p-3.5 transition-colors hover:border-input hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-brand-blue">
-                        <Icon className="size-5" />
-                      </div>
+                      <Icon className="size-4 shrink-0 text-muted-foreground" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-foreground">{label}</p>
+                        <p className="truncate text-sm font-medium text-foreground">{label}</p>
                         <p className="mt-0.5 truncate text-xs text-muted-foreground">{description}</p>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="text-sm font-bold tabular-nums text-foreground">{count}</p>
-                        <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{unit}</p>
+                        <p className="text-sm font-semibold tabular-nums text-foreground">{count}</p>
+                        <p className="text-xs text-muted-foreground">{unit}</p>
                       </div>
-                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-blue" />
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
                     </Link>
                   </li>
                 ))}
@@ -734,33 +713,33 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
 
           {/* ── System ───────────────────────────────────────────────────── */}
           <div hidden={tab !== 'system'} className="space-y-4 sm:space-y-5">
-            <SectionCard icon={ShieldCheck} title="Security" description="How sign-in sessions are protected.">
+            <SectionCard title="Security" description="How sign-in sessions are protected.">
               <ul className="space-y-3">
-                <li className="flex items-start gap-3 rounded-2xl border bg-background/40 p-4">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-500" />
+                <li className="flex items-start gap-3 rounded-sm border bg-card p-4">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                   <div>
                     <p className="text-sm font-semibold text-foreground">Sessions are signed</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
+                    <p className="mt-0.5 text-sm text-muted-foreground">
                       Sign-in cookies are tamper-proof and expire after {system.sessionDays} days.
                     </p>
                   </div>
                 </li>
                 <li
                   className={cn(
-                    'flex items-start gap-3 rounded-2xl border p-4',
-                    system.usingSampleSecret ? 'border-amber-500/40 bg-amber-500/5' : 'bg-background/40'
+                    'flex items-start gap-3 rounded-sm border p-4',
+                    system.usingSampleSecret ? 'border-amber-300 bg-amber-50 dark:border-amber-800/70 dark:bg-amber-950/30' : 'bg-card'
                   )}
                 >
                   {system.usingSampleSecret ? (
-                    <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-500" />
+                    <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" />
                   ) : (
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                   )}
                   <div>
                     <p className="text-sm font-semibold text-foreground">
                       {system.usingSampleSecret ? 'Signing secret is the sample value' : 'Signing secret is set'}
                     </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
+                    <p className="mt-0.5 text-sm text-muted-foreground">
                       {system.usingSampleSecret
                         ? 'AUTH_SECRET still matches the example shipped with the code. Set a private random value before going live, or sessions can be forged.'
                         : 'AUTH_SECRET is a private value, different from the example shipped with the code.'}
@@ -770,12 +749,12 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
               </ul>
             </SectionCard>
 
-            <SectionCard icon={Database} title="System information" description="A read-only snapshot of this installation.">
+            <SectionCard title="System information" description="A read-only snapshot of this installation.">
               <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {systemFacts.map((fact) => (
-                  <div key={fact.label} className="rounded-2xl border bg-background/40 p-4">
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{fact.label}</dt>
-                    <dd className="mt-1.5 truncate text-sm font-bold text-foreground">{fact.value}</dd>
+                  <div key={fact.label} className="min-w-0 rounded-sm border bg-card p-3.5">
+                    <dt className="text-xs font-medium text-muted-foreground">{fact.label}</dt>
+                    <dd className="mt-1 truncate text-sm font-semibold text-foreground">{fact.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -790,15 +769,14 @@ export function SettingsClient({ initialTab, initialOrganization, initialAttenda
           {holidayForm && (
             <form onSubmit={handleSaveHoliday}>
               <DialogHeader>
-                <DialogTitle className="flex items-center gap-2 text-xl font-bold text-foreground">
-                  <CalendarDays className="size-5 text-brand-orange" />
+                <DialogTitle className="text-lg font-semibold text-foreground">
                   {holidayForm.id ? 'Edit Holiday' : 'Add Public Holiday'}
                 </DialogTitle>
                 <DialogDescription>Staff are not expected to check in on this day.</DialogDescription>
               </DialogHeader>
 
               {holidayError && (
-                <p role="alert" className="flex items-start gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+                <p role="alert" className="flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                   {holidayError}
                 </p>

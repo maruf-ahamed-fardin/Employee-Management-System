@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Laptop, Monitor, Smartphone, Headphones, Armchair, Box, Tag, DollarSign, MapPin, User, FileText } from 'lucide-react';
+import { Laptop, Monitor, Smartphone, Headphones, Armchair, Box } from 'lucide-react';
 import { toast } from 'sonner';
 
 const CATEGORIES = [
@@ -22,6 +22,10 @@ const CATEGORIES = [
   { value: 'FURNITURE', label: 'Office Furniture', icon: Armchair },
   { value: 'OTHER', label: 'Other Equipment', icon: Box },
 ];
+
+const LABEL_CLASS = 'block text-xs font-medium text-foreground mb-1.5';
+const SELECT_CLASS =
+  'w-full h-9 px-3 rounded-md bg-card border border-input text-foreground text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
 
 const CONDITIONS = [
   { value: 'NEW', label: 'Brand New (Mint)' },
@@ -114,28 +118,19 @@ export function AddAssetModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-slate-900 border-slate-800 text-slate-100">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
         <DialogHeader>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-              <Laptop className="w-5 h-5" />
-            </div>
-            <div>
-              <DialogTitle className="text-xl font-bold text-white">Register Hardware Asset</DialogTitle>
-              <DialogDescription className="text-slate-400 text-sm">
-                Add corporate devices, workstations, and equipment to the company inventory.
-              </DialogDescription>
-            </div>
-          </div>
+          <DialogTitle>Register Hardware Asset</DialogTitle>
+          <DialogDescription>
+            Add corporate devices, workstations, and equipment to the company inventory.
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           {/* Category Selector */}
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">
-              Asset Category
-            </label>
-            <div className="grid grid-cols-3 gap-2">
+            <label className={LABEL_CLASS}>Asset category</label>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {CATEGORIES.map((cat) => {
                 const Icon = cat.icon;
                 const isSelected = category === cat.value;
@@ -144,13 +139,14 @@ export function AddAssetModal({
                     key={cat.value}
                     type="button"
                     onClick={() => setCategory(cat.value)}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-all text-left ${
+                    aria-pressed={isSelected}
+                    className={`flex h-10 items-center gap-2 px-2.5 rounded-md border text-xs font-medium transition-colors text-left ${
                       isSelected
-                        ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-300 shadow-sm shadow-indigo-500/10'
-                        : 'bg-slate-800/50 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                        ? 'bg-accent border-indigo-800 text-accent-foreground ring-1 ring-inset ring-indigo-800 dark:border-indigo-400 dark:ring-indigo-400'
+                        : 'bg-card border-input text-foreground hover:bg-muted'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-indigo-400' : 'text-slate-500'}`} />
+                    <Icon className={`size-4 shrink-0 ${isSelected ? '' : 'text-muted-foreground'}`} />
                     <span className="truncate">{cat.label}</span>
                   </button>
                 );
@@ -161,57 +157,52 @@ export function AddAssetModal({
           {/* Asset Name & Tag */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
-                Asset Name <span className="text-red-400">*</span>
+              <label className={LABEL_CLASS}>
+                Asset Name <span className="text-rose-600 dark:text-rose-400">*</span>
               </label>
               <Input
                 placeholder="e.g. MacBook Pro 16'' M3 Max"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="bg-slate-950/60 border-slate-800 text-white placeholder:text-slate-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
+              <label className={LABEL_CLASS}>
                 Asset Tag / Code (Optional)
               </label>
-              <div className="relative">
-                <Tag className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-                <Input
-                  placeholder="Auto-generated if blank (e.g. AST-LPT-009)"
-                  value={assetTag}
-                  onChange={(e) => setAssetTag(e.target.value)}
-                  className="bg-slate-950/60 border-slate-800 text-white placeholder:text-slate-500 pl-9 font-mono text-xs focus:border-indigo-500"
-                />
-              </div>
+              <Input
+                placeholder="Auto-generated if blank (e.g. AST-LPT-009)"
+                value={assetTag}
+                onChange={(e) => setAssetTag(e.target.value)}
+                className="font-mono"
+              />
             </div>
           </div>
 
           {/* Model Specification & Serial Number */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
+              <label className={LABEL_CLASS}>
                 Model / Specification
               </label>
               <Input
                 placeholder="e.g. Apple Silicon 36GB / 1TB SSD"
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
-                className="bg-slate-950/60 border-slate-800 text-white placeholder:text-slate-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
+              <label className={LABEL_CLASS}>
                 Serial Number
               </label>
               <Input
                 placeholder="e.g. C02G9988MD6T"
                 value={serialNumber}
                 onChange={(e) => setSerialNumber(e.target.value)}
-                className="bg-slate-950/60 border-slate-800 text-white placeholder:text-slate-500 font-mono text-xs focus:border-indigo-500"
+                className="font-mono"
               />
             </div>
           </div>
@@ -219,11 +210,11 @@ export function AddAssetModal({
           {/* Purchase Cost & Purchase Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
+              <label className={LABEL_CLASS}>
                 Purchase Cost (BDT)
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm pointer-events-none">
                   ৳
                 </span>
                 <Input
@@ -233,20 +224,19 @@ export function AddAssetModal({
                   placeholder="e.g. 275000"
                   value={purchaseCost}
                   onChange={(e) => setPurchaseCost(e.target.value)}
-                  className="bg-slate-950/60 border-slate-800 text-white placeholder:text-slate-500 pl-8 focus:border-indigo-500"
+                  className="pl-8"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
+              <label className={LABEL_CLASS}>
                 Purchase Date
               </label>
               <Input
                 type="date"
                 value={purchaseDate}
                 onChange={(e) => setPurchaseDate(e.target.value)}
-                className="bg-slate-950/60 border-slate-800 text-white focus:border-indigo-500"
               />
             </div>
           </div>
@@ -254,13 +244,13 @@ export function AddAssetModal({
           {/* Condition & Storage Location */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
+              <label className={LABEL_CLASS}>
                 Physical Condition
               </label>
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg bg-slate-950/60 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500"
+                className={SELECT_CLASS}
               >
                 {CONDITIONS.map((c) => (
                   <option key={c.value} value={c.value}>
@@ -271,35 +261,30 @@ export function AddAssetModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-1">
+              <label className={LABEL_CLASS}>
                 Storage / Office Location
               </label>
-              <div className="relative">
-                <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-                <Input
-                  placeholder="e.g. Dhaka HQ - IT Storage"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className="bg-slate-950/60 border-slate-800 text-white placeholder:text-slate-500 pl-9 focus:border-indigo-500"
-                />
-              </div>
+              <Input
+                placeholder="e.g. Dhaka HQ - IT Storage"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+              />
             </div>
           </div>
 
           {/* Assignment Dropdown */}
-          <div className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-800/80">
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+          <div className="p-3.5 rounded-sm bg-muted/60 border border-border">
+            <label className={LABEL_CLASS}>
               Assign to Employee (Optional)
             </label>
-            <p className="text-xs text-slate-500 mb-2">
+            <p className="text-xs text-muted-foreground mb-2">
               Leave unassigned if this hardware is kept in storage/inventory for future deployment.
             </p>
-            <div className="relative">
-              <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <div>
               <select
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
-                className="w-full h-10 pl-9 pr-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500"
+                className={SELECT_CLASS}
               >
                 <option value="">Keep in IT Stock (Available)</option>
                 {employees.map((emp) => (
@@ -313,7 +298,7 @@ export function AddAssetModal({
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1">
+            <label className={LABEL_CLASS}>
               Handover Remarks / Accessories Included
             </label>
             <textarea
@@ -321,7 +306,7 @@ export function AddAssetModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Includes original 140W charger, USB-C cable, and laptop case."
-              className="w-full p-2.5 rounded-lg bg-slate-950/60 border border-slate-800 text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-indigo-500 resize-none"
+              className="w-full px-3 py-2 rounded-md bg-card border border-input text-foreground placeholder:text-muted-foreground text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 resize-none"
             />
           </div>
 
@@ -330,14 +315,12 @@ export function AddAssetModal({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="border-slate-700 text-slate-300 hover:bg-slate-800"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25"
             >
               {submitting ? 'Registering...' : 'Register Asset'}
             </Button>

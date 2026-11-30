@@ -74,67 +74,66 @@ export function CheckInCard({
   };
 
   return (
-    <Card className="overflow-hidden border-[#252175]/20 dark:border-[#4f46e5]/30 bg-gradient-to-br from-[#252175]/5 via-[#f37021]/5 to-transparent">
-      <CardContent className="p-5 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="p-3.5 rounded-2xl bg-gradient-to-tr from-[#252175] to-[#f37021] text-white shadow-md shadow-[#252175]/25">
-            <Clock className="size-6" />
+    <Card className="overflow-hidden">
+      <CardContent className="p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="size-10 rounded-sm bg-muted text-muted-foreground flex items-center justify-center shrink-0">
+            <Clock className="size-5" />
           </div>
           <div>
-            <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
+            <h3 className="font-semibold text-base text-foreground">
               Today’s Attendance Punch
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Standard shift 09:00 AM – 05:00 PM
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-6 text-center">
-          <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">First In</span>
-            <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100 font-mono">
+        <dl className="grid grid-cols-3 divide-x rounded-sm border text-center">
+          <div className="px-4 py-2">
+            <dt className="text-xs text-muted-foreground">First in</dt>
+            <dd className="text-sm font-semibold text-foreground tabular-nums">
               {formatTime(attendance?.firstInAt)}
-            </p>
+            </dd>
           </div>
-          <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
-          <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">Last Out</span>
-            <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100 font-mono">
+          <div className="px-4 py-2">
+            <dt className="text-xs text-muted-foreground">Last out</dt>
+            <dd className="text-sm font-semibold text-foreground tabular-nums">
               {formatTime(attendance?.lastOutAt)}
-            </p>
+            </dd>
           </div>
-          <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
-          <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase">Worked</span>
-            <p className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+          <div className="px-4 py-2">
+            <dt className="text-xs text-muted-foreground">Worked</dt>
+            <dd className="text-sm font-semibold text-foreground tabular-nums">
               {formatDuration(attendance?.workedMinutes || 0)}
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
 
         <div className="flex items-center gap-2.5">
           {!hasCheckedIn ? (
             <Button
               onClick={() => handlePunch('CHECK_IN')}
               disabled={punching}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="w-full md:w-auto"
             >
-              <LogIn className="size-4 mr-1.5" />
+              <LogIn className="size-4" />
               Check In
             </Button>
           ) : !hasCheckedOut ? (
             <Button
               onClick={() => handlePunch('CHECK_OUT')}
               disabled={punching}
-              variant="destructive"
+              variant="outline"
+              className="w-full md:w-auto"
             >
-              <LogOut className="size-4 mr-1.5" />
+              <LogOut className="size-4" />
               Check Out
             </Button>
           ) : (
-            <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-2 rounded-xl">
-              <CheckCircle2 className="size-4" />
+            <div className="flex items-center gap-1.5 h-9 px-3 rounded-md border bg-muted text-sm font-medium text-foreground">
+              <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
               Shift Completed
             </div>
           )}

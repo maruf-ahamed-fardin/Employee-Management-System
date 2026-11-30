@@ -2,8 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
-import { ArrowLeft, Lock, FileText, Check, X, ShieldAlert } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowLeft, Lock, Check } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Document Types & Compliance - SeloraX EMS',
@@ -28,13 +27,13 @@ export default async function DocumentTypesPage() {
           <nav aria-label="Breadcrumb" className="mb-2">
             <Link
               href="/employees"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+              <ArrowLeft className="size-4" />
               <span>Back to Employees</span>
             </Link>
           </nav>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             Document Classifications & Policies
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -44,53 +43,50 @@ export default async function DocumentTypesPage() {
       </div>
 
       {/* Document Types Table */}
-      <div className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xs">
-        <div className="border-b border-border/60 bg-muted/40 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <FileText className="size-4 text-primary" />
-            <h2 className="font-bold text-sm text-foreground">Active Document Categories</h2>
-          </div>
-          <span className="text-xs text-muted-foreground font-mono">{types.length} types</span>
+      <div className="overflow-hidden rounded-md border bg-card shadow-xs">
+        <div className="flex items-center justify-between border-b px-4 py-3 sm:px-6">
+          <h2 className="text-sm font-semibold text-foreground">Active Document Categories</h2>
+          <span className="text-xs tabular-nums text-muted-foreground">{types.length} types</span>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-border/60 bg-secondary/30 text-muted-foreground uppercase text-[10px] font-bold tracking-wider">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b bg-muted/60 text-xs font-medium uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th className="py-3.5 pl-6 pr-4">Type Name</th>
-                <th className="py-3.5 px-4">Code</th>
-                <th className="py-3.5 px-4">Confidentiality</th>
-                <th className="py-3.5 px-4">Expiration Tracking</th>
-                <th className="py-3.5 pr-6 pl-4 text-right">Documents Uploaded</th>
+                <th className="py-2.5 pl-4 pr-4 font-medium sm:pl-6">Type Name</th>
+                <th className="px-4 py-2.5 font-medium">Code</th>
+                <th className="px-4 py-2.5 font-medium">Confidentiality</th>
+                <th className="px-4 py-2.5 font-medium">Expiration Tracking</th>
+                <th className="py-2.5 pl-4 pr-4 text-right font-medium sm:pr-6">Documents Uploaded</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/60">
+            <tbody className="divide-y">
               {types.map((type) => (
-                <tr key={type.id} className="hover:bg-muted/30 transition-colors">
-                  <td className="py-4 pl-6 pr-4">
-                    <p className="font-bold text-sm text-foreground">{type.name}</p>
+                <tr key={type.id} className="transition-colors hover:bg-muted/50">
+                  <td className="py-3 pl-4 pr-4 sm:pl-6">
+                    <p className="font-medium text-foreground">{type.name}</p>
                   </td>
-                  <td className="py-4 px-4 font-mono font-bold text-primary">{type.code}</td>
-                  <td className="py-4 px-4">
+                  <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{type.code}</td>
+                  <td className="px-4 py-3">
                     {type.isSensitive ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20 px-2.5 py-0.5 text-xs font-bold">
-                        <Lock className="size-3" />
+                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300">
+                        <Lock className="size-3.5" />
                         <span>Confidential (HR Only)</span>
                       </span>
                     ) : (
-                      <span className="text-muted-foreground text-xs">Standard (Team Visible)</span>
+                      <span className="text-muted-foreground">Standard (Team Visible)</span>
                     )}
                   </td>
-                  <td className="py-4 px-4">
+                  <td className="px-4 py-3">
                     {type.hasExpiry ? (
-                      <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
+                      <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
                         <Check className="size-3.5" /> Tracked with 30-day alerts
                       </span>
                     ) : (
-                      <span className="text-muted-foreground text-xs">No Expiration Date</span>
+                      <span className="text-muted-foreground">No Expiration Date</span>
                     )}
                   </td>
-                  <td className="py-4 pr-6 pl-4 text-right font-bold tabular text-foreground">
+                  <td className="py-3 pl-4 pr-4 text-right font-semibold tabular-nums text-foreground sm:pr-6">
                     {type._count.documents}
                   </td>
                 </tr>

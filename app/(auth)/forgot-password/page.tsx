@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Mail, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { SeloraLogo } from '@/components/brand/SeloraLogo';
 import { resetPassword, isFirebaseConfigured } from '@/lib/firebase/client';
@@ -33,64 +33,65 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 bg-background">
-      <div className="w-full max-w-md space-y-6">
-        <div className="flex justify-center pb-2">
-          <Link href="/login">
-            <SeloraLogo size="md" subtitle="EMS Enterprise" />
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 sm:py-16">
+      <div className="w-full max-w-[400px]">
+        <div className="mb-8 flex justify-center">
+          <Link href="/login" aria-label="Back to sign in" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <SeloraLogo size="lg" subtitle="EMS Enterprise" />
           </Link>
         </div>
 
-        <Card className="border-border shadow-xl bg-card">
-          <CardHeader>
-            <CardTitle>Reset your password</CardTitle>
+        <Card className="shadow-xs">
+          <CardHeader className="p-5 sm:p-6 sm:pb-5">
+            <CardTitle className="text-xl font-semibold tracking-tight text-foreground">
+              Reset your password
+            </CardTitle>
             <CardDescription>
               We’ll send password recovery instructions to your registered email
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-5 pt-0 sm:p-6 sm:pt-0">
             {submitted ? (
-              <div className="text-center py-6 space-y-3">
-                <CheckCircle2 className="size-12 text-emerald-500 mx-auto" />
-                <h3 className="font-bold text-slate-900 dark:text-white">Check your inbox</h3>
-                <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                  If an account matches <span className="font-semibold text-foreground">{email}</span>, you will receive a link to choose a new password.
+              <div className="space-y-3 py-4 text-center">
+                <CheckCircle2 className="mx-auto size-8 text-emerald-700 dark:text-emerald-400" aria-hidden />
+                <h3 className="text-base font-semibold text-foreground">Check your inbox</h3>
+                <p className="mx-auto max-w-xs text-sm text-muted-foreground">
+                  If an account matches <span className="font-medium text-foreground">{email}</span>, you will receive a link to choose a new password.
                 </p>
-                <div className="pt-4">
-                  <Link href="/login">
-                    <Button variant="outline" size="sm">Back to Login</Button>
-                  </Link>
+                <div className="pt-3">
+                  <Button asChild variant="outline">
+                    <Link href="/login">Back to Login</Link>
+                  </Button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="space-y-1.5">
+                  <label htmlFor="reset-email" className="text-sm font-medium text-foreground">
                     Registered Work Email
                   </label>
-                  <div className="relative mt-1">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                    <Input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      placeholder="name@company.com"
-                      className="pl-9"
-                    />
-                  </div>
+                  <Input
+                    id="reset-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    autoComplete="email"
+                    placeholder="name@company.com"
+                    className="h-10"
+                  />
                 </div>
 
-                <Button type="submit" disabled={loading} className="w-full h-10 font-bold">
+                <Button type="submit" disabled={loading} className="h-10 w-full">
                   {loading ? 'Sending...' : 'Send reset instructions'}
                 </Button>
 
-                <div className="text-center pt-2">
+                <div className="text-center">
                   <Link
                     href="/login"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <ArrowLeft className="size-3.5" />
+                    <ArrowLeft className="size-4" aria-hidden />
                     Back to Sign In
                   </Link>
                 </div>

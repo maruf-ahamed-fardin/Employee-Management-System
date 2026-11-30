@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, MapPin, Phone, UserRound, ArrowRight, QrCode as QrIcon, RotateCw, Sparkles, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Phone, UserRound, ArrowRight, QrCode as QrIcon, RotateCw, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { CardActions } from './CardActions';
 import { ProfileLinks } from './ProfileLinks';
@@ -27,17 +27,9 @@ export interface TeamProfilePerson {
   links: { kind: string; url: string }[];
 }
 
-const DEPARTMENT_TONES: Record<string, string> = {
-  Engineering: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20',
-  Design: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20',
-  Marketing: 'bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/20',
-  Sales: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
-  HR: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20',
-  Finance: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20',
-};
-
-function getDepartmentClass(dept: string): string {
-  return DEPARTMENT_TONES[dept] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20';
+// Department is a label, not a status: one neutral tag style for every department.
+function getDepartmentClass(_dept: string): string {
+  return 'bg-accent text-accent-foreground border-indigo-200 dark:border-indigo-400/25';
 }
 
 function getInitials(name: string): string {
@@ -66,16 +58,11 @@ export function ProfileCardTile({
         }`}
       >
         {/* ─── FRONT SIDE OF DIGITAL CARD ─────────────────────────────────────── */}
-        <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/40 [backface-visibility:hidden]">
-          {/* Brand Header Banner with SeloraX Navy & Orange Spark Gradient */}
-          <div className="relative h-28 overflow-hidden bg-gradient-to-br from-[#1b1754] via-[#252175] to-[#3a34a8]">
-            <div
-              aria-hidden
-              className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:12px_12px]"
-            />
-            <div aria-hidden className="absolute -top-10 -right-8 size-32 rounded-full bg-[#F37021]/30 blur-2xl" />
+        <article className="relative flex h-full flex-col overflow-hidden rounded-md border bg-card shadow-xs transition-colors hover:border-input [backface-visibility:hidden]">
+          {/* Brand header strip — solid SeloraX navy (ID card object, same in both themes) */}
+          <div className="relative h-24 overflow-hidden bg-indigo-800 dark:bg-indigo-900">
             <div className="relative flex items-start justify-between px-4 pt-3 text-white">
-              <span className="text-[10px] font-bold tracking-[0.2em] uppercase opacity-90">
+              <span className="text-xs font-semibold tracking-wide text-white">
                 SeloraX · Team
               </span>
 
@@ -84,75 +71,76 @@ export function ProfileCardTile({
                 type="button"
                 onClick={() => setIsFlipped(true)}
                 title="Flip to view QR code"
-                className="flex items-center gap-1 rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold ring-1 ring-white/20 backdrop-blur hover:bg-white/25 transition-all cursor-pointer active:scale-95"
+                aria-label={`Show QR code for ${person.employeeCode}`}
+                className="flex items-center gap-1 rounded-sm bg-white/15 px-2 py-0.5 font-mono text-xs font-medium text-white ring-1 ring-white/25 hover:bg-white/25 transition-colors cursor-pointer"
               >
-                <QrIcon className="size-3 text-[#F37021]" />
+                <QrIcon className="size-3.5 text-orange-300" />
                 <span>{person.employeeCode}</span>
               </button>
             </div>
           </div>
 
           <div className="flex flex-1 flex-col px-5 pb-5">
-            {/* Floating Avatar with Active Glow */}
-            <div className="relative z-10 -mt-11 flex justify-center">
+            {/* Avatar overlapping the brand strip */}
+            <div className="relative z-10 -mt-10 flex justify-center">
               <div className="relative">
-                <Avatar className="size-20 ring-4 ring-card shadow-lg bg-card">
+                <Avatar className="size-20 rounded-full ring-4 ring-card bg-card">
                   {person.photoUrl && <AvatarImage src={person.photoUrl} alt={person.fullName} />}
-                  <AvatarFallback className="bg-[#252175] text-[#F37021] font-bold text-lg">
+                  <AvatarFallback className="rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-100 font-semibold text-lg">
                     {getInitials(person.fullName)}
                   </AvatarFallback>
                 </Avatar>
-                <span className="absolute bottom-1 right-1 size-3.5 rounded-full bg-emerald-500 ring-2 ring-card shadow-xs" title="Verified Member" />
+                <span className="absolute bottom-1 right-1 size-3.5 rounded-full bg-emerald-500 ring-2 ring-card" title="Verified Member" />
               </div>
             </div>
 
             {/* Name & Title */}
-            <h2 className="mt-3.5 text-center text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+            <h2 className="mt-3 text-center text-base font-semibold tracking-tight text-foreground">
               <Link href={`/team-profile/${person.employeeId}`} className="hover:underline">
                 {person.fullName}
               </Link>
             </h2>
-            <p className="mt-0.5 truncate text-center text-xs font-medium text-muted-foreground">
+            <p className="mt-0.5 truncate text-center text-sm text-muted-foreground">
               {person.position}
             </p>
 
             {/* Badges */}
             <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
               <span
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${getDepartmentClass(
+                className={`rounded-sm border px-2 py-0.5 text-xs font-medium ${getDepartmentClass(
                   person.department
                 )}`}
               >
                 {person.department}
               </span>
-              <span className="flex items-center gap-1 rounded-full border border-border/80 bg-secondary/70 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                <MapPin className="size-3 text-primary/80" />
+              <span className="flex items-center gap-1 rounded-sm border bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+                <MapPin className="size-3.5 text-muted-foreground" />
                 <span className="truncate max-w-[120px]">{person.workLocation}</span>
               </span>
             </div>
 
             {/* Headline */}
             {person.headline && (
-              <p className="mt-3 line-clamp-2 text-center text-xs text-muted-foreground italic">
-                "{person.headline}"
+              <p className="mt-3 line-clamp-2 text-center text-sm text-muted-foreground">
+                {person.headline}
               </p>
             )}
 
             {/* Contact details */}
-            <div className="mt-4 space-y-2 border-t border-border/60 pt-3 text-xs">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Mail className="size-3.5 text-primary/80 shrink-0" />
-                <a href={`mailto:${person.email}`} className="truncate hover:text-foreground hover:underline">
+            <div className="mt-4 space-y-2 border-t pt-3 text-sm">
+              <div className="flex items-center gap-2 text-foreground">
+                <Mail className="size-4 text-muted-foreground shrink-0" />
+                <a href={`mailto:${person.email}`} className="truncate hover:text-brand-blue hover:underline">
                   {person.email}
                 </a>
               </div>
 
               {(person.businessPhone || person.phone) && (
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Phone className="size-3.5 text-primary/80 shrink-0" />
+                <div className="flex items-center gap-2 text-foreground">
+                  <Phone className="size-4 text-muted-foreground shrink-0" />
                   <a
                     href={`tel:${person.businessPhone || person.phone}`}
-                    className="truncate hover:text-foreground hover:underline"
+                    className="truncate hover:text-brand-blue hover:underline"
                   >
                     {person.businessPhone || person.phone}
                   </a>
@@ -161,7 +149,7 @@ export function ProfileCardTile({
 
               {person.managerName && (
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <UserRound className="size-3.5 text-muted-foreground shrink-0" />
+                  <UserRound className="size-4 text-muted-foreground shrink-0" />
                   <span className="truncate">Reports to {person.managerName}</span>
                 </div>
               )}
@@ -189,25 +177,25 @@ export function ProfileCardTile({
                   links: person.links,
                 }}
                 employeeId={person.employeeId}
-                className="border-t border-border/60 pt-3"
+                className="border-t pt-3"
               />
 
               <div className="mt-3 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setIsFlipped(true)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 >
-                  <RotateCw className="size-3 text-[#F37021]" />
+                  <RotateCw className="size-4" />
                   <span>Flip for QR</span>
                 </button>
 
                 <Link
                   href={`/team-profile/${person.employeeId}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors"
+                  className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-brand-blue hover:underline transition-colors"
                 >
                   <span>View Card</span>
-                  <ArrowRight className="size-3" />
+                  <ArrowRight className="size-4" />
                 </Link>
               </div>
             </div>
@@ -215,58 +203,60 @@ export function ProfileCardTile({
         </article>
 
         {/* ─── BACK SIDE OF DIGITAL CARD (QR CODE & VERIFICATION) ─────────────── */}
-        <article className="absolute inset-0 flex h-full flex-col overflow-hidden rounded-2xl border border-[#252175]/30 bg-gradient-to-b from-[#0f1424] to-[#0a0d18] text-white p-5 shadow-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+        <article className="absolute inset-0 flex h-full flex-col overflow-hidden rounded-md border border-indigo-950 bg-indigo-900 text-white p-5 shadow-xs [transform:rotateY(180deg)] [backface-visibility:hidden]">
           {/* Card Top */}
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="flex items-center justify-between border-b border-white/15 pb-3">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-emerald-400" />
-              <span className="text-xs font-bold text-slate-300">Verified Corporate vCard</span>
+              <ShieldCheck className="size-4 text-emerald-300" />
+              <span className="text-xs font-semibold text-white">Verified Corporate vCard</span>
             </div>
             <button
               type="button"
               onClick={() => setIsFlipped(false)}
-              className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
+              className="rounded-md p-1.5 text-indigo-100 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               title="Flip back to front"
+              aria-label="Flip back to front"
             >
-              <RotateCw className="size-3.5" />
+              <RotateCw className="size-4" />
             </button>
           </div>
 
-          {/* QR Code Presentation - Pure QR Code with no background */}
+          {/* QR Code on a white tile so it scans reliably */}
           <div className="flex-1 flex flex-col items-center justify-center py-4 text-center">
-            <QrCode
-              value={cardUrl}
-              label={`${person.fullName} QR Code`}
-              className="size-40"
-              showLogo={true}
-              transparentBg={true}
-            />
+            <div className="rounded-sm bg-white p-2">
+              <QrCode
+                value={cardUrl}
+                label={`${person.fullName} QR Code`}
+                className="size-36"
+                showLogo={true}
+              />
+            </div>
 
-            <p className="mt-3 font-mono font-bold text-sm text-white">
+            <p className="mt-3 font-mono font-semibold text-sm text-white">
               {person.employeeCode}
             </p>
-            <p className="text-xs font-semibold text-slate-200 mt-0.5">
+            <p className="text-sm font-medium text-white mt-0.5">
               {person.fullName}
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-indigo-100">
               {person.position} · {person.department}
             </p>
 
-            <p className="mt-3 text-[10px] text-slate-400 max-w-[200px] leading-tight">
+            <p className="mt-3 text-xs text-indigo-200 max-w-[220px]">
               Scan with phone camera to instantly save contact details into your address book.
             </p>
           </div>
 
           {/* Flip Back Action */}
-          <div className="pt-2 border-t border-slate-800/80">
+          <div className="pt-3 border-t border-white/15">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setIsFlipped(false)}
-              className="w-full h-8 text-xs border-slate-700 text-slate-300 hover:bg-slate-800 gap-1.5"
+              className="w-full h-9 gap-1.5 border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white"
             >
-              <RotateCw className="size-3" />
+              <RotateCw className="size-4" />
               <span>Flip Back to Front</span>
             </Button>
           </div>

@@ -3,18 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  CheckSquare,
-  Clock,
   Plus,
   ArrowRight,
-  User,
-  Calendar,
-  AlertCircle,
   CheckCircle2,
   Circle,
-  MapPin,
-  Mail,
-  Building2,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -73,27 +65,27 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
     if (count === 0) {
       return {
         label: 'Available',
-        className: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',
+        className: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25',
         dot: 'bg-emerald-500',
       };
     }
     if (count <= 2) {
       return {
         label: `${count} Active ${count === 1 ? 'Task' : 'Tasks'}`,
-        className: 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20',
+        className: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25',
         dot: 'bg-blue-500',
       };
     }
     if (count <= 4) {
       return {
         label: `${count} Tasks (Moderate)`,
-        className: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20',
+        className: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25',
         dot: 'bg-amber-500',
       };
     }
     return {
       label: `${count} Tasks (High Load)`,
-      className: 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/20',
+      className: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25',
       dot: 'bg-rose-500',
     };
   };
@@ -102,12 +94,12 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
   const capacityPercent = Math.min(100, Math.round((activeTasks.length / 5) * 100));
   const capacityColor =
     capacityPercent === 0
-      ? 'from-emerald-500 to-teal-400'
+      ? 'bg-emerald-500'
       : capacityPercent <= 40
-      ? 'from-sky-500 to-indigo-500'
+      ? 'bg-blue-500'
       : capacityPercent <= 80
-      ? 'from-amber-500 to-orange-400'
-      : 'from-rose-500 to-red-500';
+      ? 'bg-amber-500'
+      : 'bg-rose-500';
 
   // Toggle task status
   const handleToggleTaskStatus = async (task: TaskItem) => {
@@ -156,13 +148,13 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
   const getPriorityBadge = (p: string) => {
     switch (p.toUpperCase()) {
       case 'URGENT':
-        return 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20';
+        return 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25';
       case 'HIGH':
-        return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20';
+        return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25';
       case 'MEDIUM':
-        return 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20';
+        return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25';
       default:
-        return 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20';
+        return 'bg-muted text-foreground border-border';
     }
   };
 
@@ -173,16 +165,16 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
   };
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/40">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-md border bg-card p-4 shadow-xs transition-colors hover:border-input sm:p-5">
       {/* Header Bar with Code & Workload Badge */}
-      <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-3.5">
-        <span className="font-mono text-xs font-bold text-muted-foreground bg-secondary/80 px-2 py-0.5 rounded-md">
+      <div className="flex items-center justify-between gap-2 border-b pb-3.5">
+        <span className="font-mono text-xs font-medium text-foreground bg-muted px-2 py-0.5 rounded-sm">
           {employee.employeeCode}
         </span>
 
         {/* Workload Status Pill */}
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${workload.className}`}
+          className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-medium ${workload.className}`}
         >
           <span className={`size-1.5 rounded-full ${workload.dot}`} />
           {workload.label}
@@ -192,9 +184,9 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
       {/* Employee Profile Identity */}
       <div className="mt-4 flex items-center gap-3.5">
         <div className="relative">
-          <Avatar className="size-12 ring-2 ring-primary/20 bg-card">
+          <Avatar className="size-12">
             {employee.photoUrl && <AvatarImage src={employee.photoUrl} alt={fullName} />}
-            <AvatarFallback className="bg-[#252175] text-[#F37021] font-bold text-sm">
+            <AvatarFallback className="text-sm">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -202,44 +194,42 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
         </div>
 
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+          <h3 className="truncate text-base font-semibold tracking-tight text-foreground">
             <Link href={`/employees/${employee.id}`} className="hover:underline">
               {fullName}
             </Link>
           </h3>
-          <p className="truncate text-xs font-medium text-muted-foreground">
+          <p className="truncate text-sm text-muted-foreground">
             {employee.position?.title || 'Staff Position'}
           </p>
-          <div className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-            <Building2 className="size-3 shrink-0" />
-            <span className="truncate">{employee.department?.name || 'Department'}</span>
-          </div>
+          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+            {employee.department?.name || 'Department'}
+          </p>
         </div>
       </div>
 
       {/* Visual Workload Capacity Gauge */}
-      <div className="mt-3.5 pt-2.5 border-t border-border/50">
-        <div className="flex items-center justify-between text-[11px] mb-1.5">
-          <span className="text-muted-foreground font-medium">Workload Meter</span>
-          <span className="font-mono font-bold text-foreground">{capacityPercent}% capacity</span>
+      <div className="mt-3.5 pt-3 border-t">
+        <div className="flex items-center justify-between text-xs mb-1.5">
+          <span className="text-muted-foreground font-medium">Workload</span>
+          <span className="font-medium tabular-nums text-foreground">{capacityPercent}% capacity</span>
         </div>
-        <div className="h-1.5 w-full rounded-full bg-secondary/80 overflow-hidden">
+        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
           <div
-            className={`h-full rounded-full bg-gradient-to-r ${capacityColor} transition-all duration-500`}
+            className={`h-full rounded-full ${capacityColor} transition-[width] duration-500`}
             style={{ width: `${Math.max(5, capacityPercent)}%` }}
           />
         </div>
       </div>
 
       {/* Assigned Tasks Section */}
-      <div className="mt-3.5 flex-1 rounded-xl border border-border/60 bg-secondary/20 p-3 flex flex-col">
+      <div className="mt-3.5 flex-1 rounded-sm border bg-muted/40 p-3 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-            <CheckSquare className="size-3.5 text-primary" />
-            <span>Assigned Tasks ({localTasks.length})</span>
+          <div className="text-xs font-semibold text-foreground">
+            Assigned Tasks ({localTasks.length})
           </div>
           {completedCount > 0 && (
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-medium">
               {completedCount} completed
             </span>
           )}
@@ -249,7 +239,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
         {localTasks.length === 0 ? (
           <div className="my-auto py-5 text-center">
             <p className="text-xs text-muted-foreground">No tasks currently assigned</p>
-            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
+            <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">
               Ready for new assignments
             </p>
           </div>
@@ -262,21 +252,22 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
               return (
                 <div
                   key={task.id}
-                  className={`group/task flex items-start gap-2 rounded-lg border p-2 text-xs transition-all ${
+                  className={`flex items-start gap-2 rounded-sm border p-2 text-xs transition-colors ${
                     isDone
-                      ? 'border-border/40 bg-card/40 opacity-60'
-                      : 'border-border bg-card shadow-2xs hover:border-primary/30'
+                      ? 'bg-muted/60'
+                      : 'bg-card hover:border-input'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => handleToggleTaskStatus(task)}
                     disabled={isUpdating}
-                    className="mt-0.5 text-muted-foreground hover:text-primary transition-colors cursor-pointer shrink-0"
+                    className="mt-0.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
                     title={isDone ? 'Mark as In Progress' : 'Mark as Done'}
+                    aria-label={isDone ? 'Mark as In Progress' : 'Mark as Done'}
                   >
                     {isDone ? (
-                      <CheckCircle2 className="size-3.5 text-emerald-600" />
+                      <CheckCircle2 className="size-3.5 text-emerald-700 dark:text-emerald-400" />
                     ) : (
                       <Circle className="size-3.5" />
                     )}
@@ -292,9 +283,9 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
                       {task.title}
                     </p>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
                       <span
-                        className={`rounded px-1.5 py-0.2 font-semibold uppercase border ${getPriorityBadge(
+                        className={`rounded-sm px-1.5 py-px font-medium border ${getPriorityBadge(
                           task.priority
                         )}`}
                       >
@@ -308,9 +299,8 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
                       )}
 
                       {task.dueDate && (
-                        <span className="inline-flex items-center gap-0.5 text-muted-foreground ml-auto">
-                          <Calendar className="size-2.5" />
-                          <span>{formatDueDate(task.dueDate)}</span>
+                        <span className="ml-auto text-muted-foreground">
+                          Due {formatDueDate(task.dueDate)}
                         </span>
                       )}
                     </div>
@@ -320,7 +310,7 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
             })}
 
             {localTasks.length > 3 && (
-              <p className="text-[11px] text-center font-medium text-muted-foreground pt-1">
+              <p className="text-xs text-center font-medium text-muted-foreground pt-1">
                 + {localTasks.length - 3} more assigned tasks
               </p>
             )}
@@ -329,14 +319,14 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
       </div>
 
       {/* Card Action Footer */}
-      <div className="mt-4 pt-3 border-t border-border/60 flex items-center gap-2">
+      <div className="mt-4 pt-3 border-t flex items-center gap-2">
         <Button
           type="button"
           size="sm"
           onClick={() => onAssignTask?.(employee)}
-          className="flex-1 font-semibold text-xs h-9 gap-1.5 shadow-xs"
+          className="flex-1 h-9 gap-1.5"
         >
-          <Plus className="size-3.5" />
+          <Plus className="size-4" />
           <span>Assign Task</span>
         </Button>
 
@@ -345,10 +335,10 @@ export function EmployeeCard({ employee, onAssignTask, onTaskStatusChange }: Emp
             type="button"
             variant="outline"
             size="sm"
-            className="text-xs h-9 px-3 font-medium border-border/80 hover:bg-accent"
+            className="h-9 px-3"
           >
             <span>Profile</span>
-            <ArrowRight className="size-3 ml-1" />
+            <ArrowRight className="size-4" />
           </Button>
         </Link>
       </div>

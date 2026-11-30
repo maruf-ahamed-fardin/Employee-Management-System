@@ -16,17 +16,15 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-[#090d16]">
-      <div className="p-4 rounded-3xl bg-rose-500/10 text-rose-500 mb-4">
-        <AlertTriangle className="size-10" />
-      </div>
-      <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-6 text-center">
+      <AlertTriangle className="mb-4 size-8 text-rose-700 dark:text-rose-400" aria-hidden />
+      <h2 className="text-xl font-semibold tracking-tight text-foreground">
         Something unexpected happened
       </h2>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+      <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
         {error.message || 'An error occurred while loading this page'}
       </p>
-      <Button onClick={() => reset()} className="mt-5">
+      <Button onClick={() => reset()} className="mt-6">
         Try again
       </Button>
     </div>
